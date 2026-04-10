@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AMST 2000 · Paradox of Progress Walkthrough</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@300;400;500;600&family=Courier+Prime:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1A2744;
+    --navy-mid: #243562;
+    --navy-light: #2e4280;
+    --crimson: #8B1C3F;
+    --crimson-light: #a82550;
+    --gold: #F0C040;
+    --gold-dark: #c99a1a;
+    --teal: #1a7a6e;
+    --teal-light: #22998a;
+    --amber: #d4820a;
+    --terracotta: #b04a2a;
+    --terracotta-light: #d05c34;
+    --sage: #4a7a5a;
+    --parchment: #f5f0e8;
+    --parchment-dark: #ede6d6;
+    --ink: #1c1a16;
+    --ink-mid: #3a3630;
+    --ink-light: #6b6458;
+    --border: rgba(26,39,68,0.15);
+    --shadow: 0 2px 20px rgba(26,39,68,0.12);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    background: var(--parchment);
+    color: var(--ink);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--navy);
+    color: white;
+    padding: 2rem 2.5rem 1.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--terracotta), var(--gold), var(--teal));
+  }
+  .header-eyebrow {
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 0.4rem;
+  }
+  header p { font-size: 0.88rem; color: rgba(255,255,255,0.6); font-weight: 300; }
+  .step-dots {
+    display: flex; gap: 6px; justify-content: center; margin: 1rem 0 0;
+  }
+  .dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: rgba(255,255,255,0.2); transition: all 0.3s; cursor: pointer;
+  }
+  .dot.active { background: var(--gold); width: 22px; border-radius: 4px; }
+  .dot.visited { background: rgba(255,255,255,0.45); }
+
+  /* ── FRAMING NOTICE ── */
+  .framing-notice {
+    background: var(--navy-mid);
+    border-left: 4px solid var(--gold);
+    padding: 0.75rem 1.5rem;
+    display: flex; align-items: flex-start; gap: 0.75rem;
+  }
+  .framing-notice p {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.8);
+    line-height: 1.55;
+    font-style: italic;
+  }
+  .framing-notice strong { color: var(--gold); font-style: normal; }
+
+  /* ── PROGRESS ── */
+  .progress-wrap {
+    background: var(--navy-mid);
+    padding: 0.65rem 2.5rem;
+    display: flex; align-items: center; gap: 1rem;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .progress-label {
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.72rem; letter-spacing: 0.1em; color: var(--gold); white-space: nowrap;
+  }
+  .progress-bar-bg {
+    flex: 1; height: 4px; background: rgba(255,255,255,0.12); border-radius: 2px; overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%; background: var(--gold); border-radius: 2px;
+    transition: width 0.5s cubic-bezier(0.4,0,0.2,1); width: 0%;
+  }
+  .step-counter {
+    font-family: 'Courier Prime', monospace; font-size: 0.72rem;
+    color: rgba(255,255,255,0.5); white-space: nowrap;
+  }
+
+  main { max-width: 860px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+  /* ── STEPS ── */
+  .step { display: none; animation: fadeSlide 0.35s ease forwards; }
+  .step.active { display: block; }
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── QUESTION BANNER ── */
+  .question-banner {
+    background: var(--navy);
+    color: white; border-radius: 10px 10px 0 0;
+    padding: 1.25rem 1.75rem; border-bottom: 3px solid var(--terracotta);
+  }
+  .question-banner.teal-band { border-bottom-color: var(--teal); }
+  .question-banner.gold-band { border-bottom-color: var(--gold); }
+  .q-label {
+    font-family: 'Courier Prime', monospace; font-size: 0.68rem;
+    letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.4rem;
+  }
+  .question-banner p {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem; line-height: 1.55; font-style: italic;
+  }
+
+  .content-panel {
+    background: white; border-radius: 0 0 10px 10px;
+    padding: 1.75rem; box-shadow: var(--shadow); margin-bottom: 1.5rem;
+  }
+
+  .section-heading {
+    font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 700;
+    color: var(--navy); margin-bottom: 0.9rem; padding-bottom: 0.45rem;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  .marker { display: inline-block; width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .marker-crimson { background: var(--crimson); }
+  .marker-teal { background: var(--teal); }
+  .marker-terracotta { background: var(--terracotta); }
+  .marker-gold { background: var(--gold-dark); }
+
+  /* ── CLAIM CARDS ── */
+  .claims-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 1rem; margin: 1rem 0;
+  }
+  .claim-card {
+    border: 1.5px solid var(--border); border-radius: 8px;
+    padding: 1.1rem 1.2rem; cursor: pointer; transition: all 0.2s ease;
+    background: var(--parchment); position: relative;
+  }
+  .claim-card:hover { border-color: var(--navy-light); transform: translateY(-2px); box-shadow: 0 4px 14px rgba(26,39,68,0.1); }
+  .claim-card.revealed-strong { border-color: var(--teal); background: #f0f9f7; cursor: default; box-shadow: 0 0 0 3px rgba(26,122,110,0.12); }
+  .claim-card.revealed-partial { border-color: var(--amber); background: #fff8ec; cursor: default; }
+  .claim-card.revealed-weak { border-color: var(--terracotta); background: #fdf0ec; cursor: default; }
+  .claim-card.dimmed { opacity: 0.38; pointer-events: none; }
+  .card-tag {
+    font-family: 'Courier Prime', monospace; font-size: 0.65rem;
+    letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; margin-bottom: 0.35rem;
+  }
+  .claim-card:not(.revealed-strong):not(.revealed-partial):not(.revealed-weak) .card-tag { color: var(--ink-light); }
+  .claim-card.revealed-strong .card-tag { color: var(--teal); }
+  .claim-card.revealed-partial .card-tag { color: var(--amber); }
+  .claim-card.revealed-weak .card-tag { color: var(--terracotta); }
+  .card-title {
+    font-family: 'Playfair Display', serif; font-size: 0.93rem; font-weight: 700;
+    color: var(--navy); margin-bottom: 0.25rem;
+  }
+  .card-desc { font-size: 0.82rem; color: var(--ink-mid); line-height: 1.5; }
+  .card-badge {
+    display: inline-flex; align-items: center; gap: 0.3rem;
+    margin-top: 0.55rem; padding: 0.18rem 0.5rem; border-radius: 20px;
+    font-size: 0.68rem; font-weight: 600; font-family: 'Courier Prime', monospace;
+    letter-spacing: 0.05em;
+  }
+  .badge-strong { background: rgba(26,122,110,0.12); color: var(--teal); border: 1px solid rgba(26,122,110,0.25); }
+  .badge-partial { background: rgba(212,130,10,0.1); color: var(--amber); border: 1px solid rgba(212,130,10,0.2); }
+  .badge-weak { background: rgba(176,74,42,0.1); color: var(--terracotta); border: 1px solid rgba(176,74,42,0.2); }
+  .badge-hidden { display: none; }
+
+  /* ── REVEAL ZONES ── */
+  .reveal-zone {
+    margin-top: 1.1rem; padding: 1.1rem 1.4rem; border-radius: 8px;
+    border-left: 4px solid var(--teal); background: #f0f9f7; display: none;
+  }
+  .reveal-zone.show { display: block; animation: fadeSlide 0.3s ease; }
+  .reveal-zone.amber-zone { border-left-color: var(--amber); background: #fff8ec; }
+  .reveal-zone.terra-zone { border-left-color: var(--terracotta); background: #fdf0ec; }
+  .reveal-label {
+    font-family: 'Courier Prime', monospace; font-size: 0.68rem;
+    letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; margin-bottom: 0.55rem;
+  }
+  .reveal-zone:not(.amber-zone):not(.terra-zone) .reveal-label { color: var(--teal); }
+  .reveal-zone.amber-zone .reveal-label { color: var(--amber); }
+  .reveal-zone.terra-zone .reveal-label { color: var(--terracotta); }
+  .reveal-zone p { font-size: 0.87rem; line-height: 1.65; color: var(--ink-mid); }
+  .reveal-zone strong { color: var(--ink); }
+
+  /* ── SOURCE QUOTE ── */
+  .source-quote {
+    margin: 0.9rem 0; padding: 0.9rem 1.1rem 0.9rem 1.4rem;
+    border-left: 3px solid var(--crimson); background: var(--parchment); border-radius: 0 6px 6px 0;
+  }
+  .source-quote blockquote {
+    font-family: 'Courier Prime', monospace; font-style: italic;
+    font-size: 0.84rem; line-height: 1.65; color: var(--ink); margin-bottom: 0.35rem;
+  }
+  .source-quote cite {
+    font-size: 0.7rem; color: var(--ink-light); font-style: normal;
+    font-family: 'Source Sans 3', sans-serif; letter-spacing: 0.04em;
+  }
+  .source-quote.teal-quote { border-left-color: var(--teal); }
+  .source-quote.gold-quote { border-left-color: var(--gold-dark); }
+
+  /* ── DATA PILL ROW ── */
+  .data-row {
+    display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 0.9rem 0;
+  }
+  .data-pill {
+    background: var(--parchment-dark); border: 1px solid var(--border);
+    border-radius: 8px; padding: 0.6rem 1rem; flex: 1; min-width: 140px;
+  }
+  .pill-num {
+    font-family: 'Playfair Display', serif; font-size: 1.4rem;
+    font-weight: 700; color: var(--navy); line-height: 1; margin-bottom: 0.2rem;
+  }
+  .pill-label { font-size: 0.74rem; color: var(--ink-light); line-height: 1.4; }
+
+  /* ── MECHANISM LIST ── */
+  .mech-list { list-style: none; display: flex; flex-direction: column; gap: 0.65rem; margin: 0.75rem 0; }
+  .mech-list li { display: flex; gap: 0.75rem; align-items: flex-start; font-size: 0.86rem; line-height: 1.55; color: var(--ink-mid); }
+  .mech-num {
+    flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%;
+    background: var(--navy); color: white; font-family: 'Courier Prime', monospace;
+    font-size: 0.7rem; display: flex; align-items: center; justify-content: center; margin-top: 1px;
+  }
+  .mech-num.terra { background: var(--terracotta); }
+  .mech-num.teal { background: var(--teal); }
+  .mech-num.gold { background: var(--gold-dark); }
+  .mech-text strong { color: var(--navy); }
+
+  /* ── COMPARE TABLE ── */
+  .compare-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; margin: 0.75rem 0; }
+  .compare-table th {
+    background: var(--navy); color: white; padding: 0.55rem 0.85rem;
+    text-align: left; font-weight: 600; font-size: 0.76rem; letter-spacing: 0.04em;
+  }
+  .compare-table th:first-child { border-radius: 6px 0 0 0; }
+  .compare-table th:last-child { border-radius: 0 6px 0 0; }
+  .compare-table td {
+    padding: 0.6rem 0.85rem; border-bottom: 1px solid var(--border);
+    vertical-align: top; line-height: 1.5; color: var(--ink-mid);
+  }
+  .compare-table tr:last-child td { border-bottom: none; }
+  .compare-table tr:nth-child(even) td { background: var(--parchment); }
+  .compare-table td strong { color: var(--ink); }
+  .tag-pill {
+    display: inline-block; padding: 0.15rem 0.45rem; border-radius: 4px;
+    font-size: 0.68rem; font-weight: 600; font-family: 'Courier Prime', monospace;
+    letter-spacing: 0.05em;
+  }
+  .tag-konstruktiv { background: rgba(26,122,110,0.1); color: var(--teal); }
+  .tag-contested { background: rgba(212,130,10,0.1); color: var(--amber); }
+  .tag-empirical { background: rgba(26,39,68,0.08); color: var(--navy-mid); }
+
+  /* ── ANSWER BOX ── */
+  .answer-box {
+    background: var(--navy); color: white; border-radius: 10px;
+    padding: 1.4rem 1.7rem; margin: 1.2rem 0; position: relative; overflow: hidden;
+  }
+  .answer-box::before {
+    content: '✦'; position: absolute; right: 1.5rem; top: 1.2rem;
+    font-size: 1.4rem; color: var(--gold); opacity: 0.45;
+  }
+  .answer-box .ans-label {
+    font-family: 'Courier Prime', monospace; font-size: 0.68rem;
+    letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.55rem;
+  }
+  .answer-box p { font-size: 0.9rem; line-height: 1.65; color: rgba(255,255,255,0.87); }
+  .answer-box strong { color: white; }
+
+  /* ── BRIDGE BOX ── */
+  .bridge-box {
+    background: var(--crimson); color: white; border-radius: 10px;
+    padding: 1.4rem 1.7rem; margin: 1.2rem 0;
+  }
+  .bridge-label {
+    font-family: 'Courier Prime', monospace; font-size: 0.68rem;
+    letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.7rem;
+  }
+  .bridge-box ol { padding-left: 1.2rem; display: flex; flex-direction: column; gap: 0.5rem; }
+  .bridge-box li { font-size: 0.9rem; line-height: 1.6; color: rgba(255,255,255,0.9); }
+
+  /* ── WRITE FIELD ── */
+  .write-field {
+    width: 100%; min-height: 110px; margin-top: 0.75rem;
+    background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 6px; padding: 0.7rem 0.9rem; color: white;
+    font-family: 'Source Sans 3', sans-serif; font-size: 0.88rem;
+    resize: vertical; outline: none; transition: border-color 0.2s;
+  }
+  .write-field::placeholder { color: rgba(255,255,255,0.38); }
+  .write-field:focus { border-color: var(--gold); }
+
+  /* ── CHAR COUNT ── */
+  .char-count {
+    font-family: 'Courier Prime', monospace; font-size: 0.65rem;
+    color: rgba(255,255,255,0.4); text-align: right; margin-top: 0.3rem;
+    transition: color 0.2s;
+  }
+  .char-count.ready { color: var(--gold); }
+
+  /* ── SUBMIT ROW ── */
+  .submit-row {
+    display: flex; align-items: center; gap: 1rem; margin-top: 0.85rem; flex-wrap: wrap;
+  }
+
+  /* ── AI FEEDBACK PANEL ── */
+  .ai-feedback-panel {
+    display: none;
+    margin-top: 1.4rem;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 24px rgba(26,39,68,0.22);
+    animation: fadeSlide 0.4s ease;
+  }
+  .ai-feedback-panel.visible { display: block; }
+
+  .ai-panel-header {
+    background: #0f1e38;
+    padding: 0.85rem 1.4rem;
+    display: flex; align-items: center; gap: 0.75rem;
+    border-bottom: 2px solid var(--gold);
+  }
+  .ai-dot {
+    width: 9px; height: 9px; border-radius: 50%;
+    background: var(--gold);
+    animation: pulse 1.8s ease infinite;
+  }
+  @keyframes pulse {
+    0%,100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.7); }
+  }
+  .ai-dot.done { animation: none; background: var(--teal); }
+  .ai-panel-title {
+    font-family: 'Courier Prime', monospace; font-size: 0.72rem;
+    letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold);
+  }
+  .ai-panel-subtitle {
+    font-size: 0.72rem; color: rgba(255,255,255,0.45); margin-left: auto;
+    font-style: italic;
+  }
+
+  .ai-panel-body {
+    background: #162035;
+    padding: 1.4rem 1.6rem;
+  }
+
+  /* Streaming text */
+  .ai-stream-text {
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 0.88rem; line-height: 1.75;
+    color: rgba(255,255,255,0.88);
+    min-height: 40px;
+    white-space: pre-wrap;
+  }
+
+  .ai-stream-text .criteria-block {
+    margin: 0.85rem 0;
+    padding: 0.75rem 1rem;
+    border-radius: 6px;
+    border-left: 3px solid;
+    font-size: 0.85rem;
+    line-height: 1.6;
+  }
+  .criteria-block.pass { border-color: var(--teal); background: rgba(26,122,110,0.12); }
+  .criteria-block.partial { border-color: var(--amber); background: rgba(212,130,10,0.1); }
+  .criteria-block.miss { border-color: var(--terracotta); background: rgba(176,74,42,0.1); }
+
+  .criteria-block .crit-label {
+    font-family: 'Courier Prime', monospace; font-size: 0.65rem;
+    letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700;
+    margin-bottom: 0.35rem;
+  }
+  .criteria-block.pass .crit-label { color: var(--teal-light); }
+  .criteria-block.partial .crit-label { color: var(--amber); }
+  .criteria-block.miss .crit-label { color: var(--terracotta-light); }
+  .criteria-block p { color: rgba(255,255,255,0.8); }
+
+  /* Score bar */
+  .score-row {
+    display: flex; align-items: center; gap: 1rem;
+    margin-top: 1.1rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  .score-label {
+    font-family: 'Courier Prime', monospace; font-size: 0.7rem;
+    letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.5);
+    white-space: nowrap;
+  }
+  .score-bar-bg {
+    flex: 1; height: 6px; background: rgba(255,255,255,0.08); border-radius: 3px; overflow: hidden;
+  }
+  .score-bar-fill {
+    height: 100%; border-radius: 3px;
+    transition: width 1s cubic-bezier(0.4,0,0.2,1) 0.3s;
+  }
+  .score-num {
+    font-family: 'Playfair Display', serif; font-size: 1.1rem;
+    font-weight: 700; white-space: nowrap; min-width: 60px; text-align: right;
+  }
+
+  /* Loading shimmer */
+  .loading-shimmer {
+    display: flex; flex-direction: column; gap: 0.6rem;
+  }
+  .shimmer-line {
+    height: 12px; border-radius: 4px;
+    background: linear-gradient(90deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.1) 50%, rgba(255,255,255,0.04) 100%);
+    background-size: 200% 100%;
+    animation: shimmer 1.4s ease infinite;
+  }
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+  .shimmer-line:nth-child(2) { width: 80%; animation-delay: 0.15s; }
+  .shimmer-line:nth-child(3) { width: 92%; animation-delay: 0.3s; }
+  .shimmer-line:nth-child(4) { width: 65%; animation-delay: 0.45s; }
+
+  /* Retry / resubmit */
+  .retry-row {
+    display: flex; gap: 0.75rem; margin-top: 1rem; flex-wrap: wrap;
+  }
+
+  /* ── NAVIGATION ── */
+  .nav-row {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 1.5rem; gap: 1rem;
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    padding: 0.62rem 1.35rem; border-radius: 6px;
+    font-family: 'Source Sans 3', sans-serif; font-size: 0.85rem; font-weight: 600;
+    cursor: pointer; border: none; transition: all 0.18s ease; letter-spacing: 0.02em;
+  }
+  .btn-primary { background: var(--navy); color: white; }
+  .btn-primary:hover { background: var(--navy-light); }
+  .btn-secondary { background: transparent; color: var(--ink-mid); border: 1.5px solid var(--border); }
+  .btn-secondary:hover { border-color: var(--navy-mid); color: var(--navy); }
+  .btn-gold { background: var(--gold); color: var(--navy); }
+  .btn-gold:hover { background: var(--gold-dark); color: white; }
+  .btn-teal { background: var(--teal); color: white; }
+  .btn-teal:hover { background: var(--teal-light); }
+  .btn-sm { padding: 0.45rem 0.95rem; font-size: 0.78rem; }
+  .btn:disabled { opacity: 0.35; cursor: default; pointer-events: none; }
+
+  /* ── UTILITY ── */
+  .hidden { display: none !important; }
+  .text-muted { color: var(--ink-light); font-size: 0.8rem; line-height: 1.5; }
+  .mt-1 { margin-top: 0.5rem; }
+  .mt-2 { margin-top: 1.1rem; }
+  .body-text { font-size: 0.88rem; line-height: 1.65; color: var(--ink-mid); margin-bottom: 0.85rem; }
+
+  /* ── DISCLAIMER ── */
+  .ai-disclaimer {
+    font-size: 0.72rem; color: rgba(255,255,255,0.35); font-style: italic;
+    margin-top: 0.7rem; line-height: 1.5;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-eyebrow">AMST 2000 · Module 9.5 · Gender &amp; Sexuality</div>
+  <h1>The Paradox of Progress:<br>Did feminism's victories create new problems?</h1>
+  <p>Lecture 15 · Second Wave consequences · Komisar · Biological vs. constructionist arguments</p>
+  <div class="step-dots" id="stepDots"></div>
+</header>
+
+<div class="framing-notice">
+  <p><strong>Framing note:</strong> The analysis that follows is not a wholesale rejection of the Women's Rights or Feminist Movements. It is designed to enable critical examination of multiple perspectives on how these movements have shaped American culture — including consequences that proponents did not intend and that remain genuinely debated.</p>
+</div>
+
+<div class="progress-wrap">
+  <span class="progress-label">Progress</span>
+  <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressFill"></div></div>
+  <span class="step-counter" id="stepCounter">Step 1 of 8</span>
+</div>
+
+<main>
+
+<!-- ═══════════ STEP 1 ═══════════ -->
+<div class="step active" id="step-1">
+  <div class="question-banner">
+    <div class="q-label">Central question · Module 9.5</div>
+    <p>Second Wave Feminism achieved major legal victories. But did dismantling traditional gender norms produce unintended consequences — for women, for men, and for American society? And if so, what does that tell us about how gender systems actually work?</p>
+  </div>
+  <div class="content-panel">
+    <div class="section-heading"><span class="marker marker-crimson"></span>The paradox, defined</div>
+    <p class="body-text">First Wave Feminism (1840–1920) targeted <em>legal exclusions</em> — the hard infrastructure we analyzed in Module 9. It was reformist, broadly supported even by many traditional women, and produced measurable victories: the 19th Amendment, property rights, access to education.</p>
+    <p class="body-text">Second Wave Feminism (1960s–1980s) shifted targets. Formal equality was no longer the metric — <em>equality of lived experience</em> was. This meant dismantling patriarchal cultural norms themselves: gender roles, the sexual double standard, domestic expectations. The Women's Liberation Movement argued the patriarchy was embedded in <em>every aspect of life.</em></p>
+    <p class="body-text">The paradox: some of these victories appear to have produced outcomes that neither architects nor opponents anticipated. Before we evaluate Komisar's argument, let's map where students most commonly go wrong.</p>
+    <div class="section-heading mt-2"><span class="marker marker-terracotta"></span>Three initial positions — which is yours?</div>
+    <div class="claims-grid" id="q1-options">
+      <div class="claim-card" onclick="selectQ1(this,'naive')">
+        <div class="card-tag">Position A</div>
+        <div class="card-title">Progress is linear</div>
+        <div class="card-desc">The Women's Rights Movement delivered equality. Any remaining disparities are residual effects of historical oppression that will resolve over time.</div>
+        <div class="card-badge badge-hidden">—</div>
+      </div>
+      <div class="claim-card" onclick="selectQ1(this,'backlash')">
+        <div class="card-tag">Position B</div>
+        <div class="card-title">Progress created backlash</div>
+        <div class="card-desc">Legal and cultural gains triggered predictable resistance. Unintended consequences are the result of incomplete progress — the solution is more reform, not less.</div>
+        <div class="card-badge badge-hidden">—</div>
+      </div>
+      <div class="claim-card" onclick="selectQ1(this,'paradox')">
+        <div class="card-tag">Position C · Strongest ✦</div>
+        <div class="card-title">Progress produced paradoxes</div>
+        <div class="card-desc">Some consequences were structural, not merely oppositional. The dismantling of certain gender norms may have created new pressures that affected both men and women in ways not reducible to simple backlash.</div>
+        <div class="card-badge badge-hidden">—</div>
+      </div>
+    </div>
+    <div class="reveal-zone terra-zone" id="q1-naive">
+      <div class="reveal-label">Partial answer — here's the complication</div>
+      <p>The linear-progress model can't explain why <strong>1972 survey data</strong> shows only 29% of American women supported the Women's Liberation Movement — even after major legal victories. Or why rates of reported female anxiety, burnout, and loneliness have risen alongside expanded opportunities. "Residual effects resolving over time" is not a predictive model, it's an assumption.</p>
+    </div>
+    <div class="reveal-zone amber-zone" id="q1-backlash">
+      <div class="reveal-label">Closer — but still incomplete</div>
+      <p>The backlash model explains male resistance well. It struggles with female ambivalence — data showing women themselves reporting increased stress from dual expectations, or the pattern of women in progressive/feminist cohorts reporting lower life satisfaction than moderate or traditional-identifying women. If these are backlash, who is doing the backlashing?</p>
+    </div>
+    <div class="reveal-zone" id="q1-paradox">
+      <div class="reveal-label">Strongest framing ✦</div>
+      <p>The paradox model holds that gender systems are <strong>deeply interconnected</strong> — change one component and you alter incentive structures, identity frameworks, and behavioral norms throughout the system, often in directions nobody planned. This is the structural insight that makes Komisar's argument worth engaging seriously.</p>
+    </div>
+  </div>
+  <div class="nav-row">
+    <button class="btn btn-secondary" disabled>← Back</button>
+    <button class="btn btn-primary" onclick="goTo(2)">Consequences for Women →</button>
+  </div>
+</div>
+
+<!-- ═══════════ STEP 2 ═══════════ -->
+<div class="step" id="step-2">
+  <div class="question-banner teal-band">
+    <div class="q-label">Module 9.5 · Part I</div>
+    <p>What unintended consequences of Second Wave feminism affected women specifically — and how do we evaluate claims about them?</p>
+  </div>
+  <div class="content-panel">
+    <div class="section-heading"><span class="marker marker-teal"></span>Three documented consequences — engage the evidence</div>
+    <ul class="mech-list">
+      <li>
+        <div class="mech-num teal">1</div>
+        <div class="mech-text"><strong>Dual expectations burden.</strong> The "have it all" framework encouraged women to pursue professional careers <em>without</em> dismantling domestic expectations at equivalent speed. A 2020 Pew Research study found women more likely than men to report difficulty balancing work and family. The analytical question is whether it indicts feminism specifically or the partial implementation of feminist goals.</div>
+      </li>
+      <li>
+        <div class="mech-num teal">2</div>
+        <div class="mech-text"><strong>Devaluation of traditional roles.</strong> By framing fulfillment primarily through economic and public-sphere participation, critics argue second-wave discourse inadvertently devalued homemaking, caregiving, and domestic labor. Note: this critique was made by feminist scholars as well, not only conservatives.</div>
+      </li>
+      <li>
+        <div class="mech-num teal">3</div>
+        <div class="mech-text"><strong>Satisfaction and loneliness data.</strong> The 2024 American Family Survey found only 12% of women identifying as feminist or progressive reported being "completely satisfied" with their lives, compared to 37% of women with moderate or traditional views. These women were also nearly three times more likely to report frequent loneliness. Evaluate this carefully before deploying it.</div>
+      </li>
+    </ul>
+    <div class="section-heading mt-2"><span class="marker marker-terracotta"></span>Critical evaluation — strongest and weakest version?</div>
+    <div class="claims-grid" id="q2-eval">
+      <div class="claim-card" onclick="showEval('dismiss')">
+        <div class="card-tag">Evaluation A</div>
+        <div class="card-title">Dismiss as reactionary</div>
+        <div class="card-desc">These data points are cherry-picked or manufactured to oppose feminist gains. Correlation isn't causation.</div>
+        <div class="card-badge badge-hidden">—</div>
+      </div>
+      <div class="claim-card" onclick="showEval('accept')">
+        <div class="card-tag">Evaluation B</div>
+        <div class="card-title">Accept as indictment</div>
+        <div class="card-desc">The data proves feminism made women less happy. Traditional gender roles were better for female wellbeing.</div>
+        <div class="card-badge badge-hidden">—</div>
+      </div>
+      <div class="claim-card" onclick="showEval('analyze')">
+        <div class="card-tag">Evaluation C · Strongest ✦</div>
+        <div class="card-title">Analyze structurally</div>
+        <div class="card-desc">The data raises real questions about what equality actually requires and whether the current implementation is complete. Neither dismiss nor accept — interrogate.</div>
+        <div class="card-badge badge-hidden">—</div>
+      </div>
+    </div>
+    <div class="reveal-zone terra-zone hidden" id="eval-dismiss">
+      <div class="reveal-label">Weak response — here's why</div>
+      <p>Dismissing data without engaging it is not analysis — it's avoidance. Even if some sources are biased, the dual-expectations burden and the satisfaction gap are documented across multiple independent research streams. A historian engaging Komisar seriously doesn't ignore the data; they interrogate the causal claims.</p>
+    </div>
+    <div class="reveal-zone terra-zone hidden" id="eval-accept">
+      <div class="reveal-label">Also weak — here's why</div>
+      <p>Correlation causation confusion cuts both ways. That progressive-identifying women report lower satisfaction doesn't tell us whether feminist <em>beliefs</em> cause dissatisfaction, whether both are products of a third variable, or whether traditional women's reported satisfaction reflects acceptance of constraints rather than genuine flourishing.</p>
+    </div>
+    <div class="reveal-zone hidden" id="eval-analyze">
+      <div class="reveal-label">Strongest evaluation ✦</div>
+      <p>The structural question: did Second Wave feminism change <em>opportunity structures</em> without equivalently changing <em>expectation structures</em>? Women entered the workforce — but domestic labor, childcare, and emotional labor remained disproportionately female. This is a more sophisticated critique than either "feminism failed" or "feminism succeeded" — it asks what the movement actually transformed and what it left untouched.</p>
+    </div>
+  </div>
+  <div class="nav-row">
+    <button class="btn btn-secondary" onclick="goTo(1)">← Back</button>
+    <button class="btn btn-primary" onclick="goTo(3)">Consequences for Men →</button>
+  </div>
+</div>
+
+<!-- ═══════════ STEP 3 ═══════════ -->
+<div class="step" id="step-3">
+  <div class="question-banner">
+    <div class="q-label">Module 9.5 · Part II</div>
+    <p>Komisar argues "something is happening to men." What does the data show — and what argument does it support?</p>
+  </div>
+  <div class="content-panel">
+    <div class="section-heading"><span class="marker marker-crimson"></span>The data — assess before you argue</div>
+    <div class="data-row">
+      <div class="data-pill"><div class="pill-num">47%</div><div class="pill-label">Men 30+ who were single or unmarried by 2020, up from 15% in 1990</div></div>
+      <div class="data-pill"><div class="pill-num">27%</div><div class="pill-label">Men with 6+ close friends in 2021, down from 55% in 1990</div></div>
+      <div class="data-pill"><div class="pill-num">63%</div><div class="pill-label">Men under 30 who were single in 2022, many with no interest in dating</div></div>
+      <div class="data-pill"><div class="pill-num">1 in 4</div><div class="pill-label">Children in U.S. living without a father in the home</div></div>
+    </div>
+    <div class="section-heading mt-2"><span class="marker marker-terracotta"></span>Three causal arguments — most defensible?</div>
+    <div class="claims-grid" id="q3-cause">
+      <div class="claim-card" onclick="selectCause(this,'culture')">
+        <div class="card-tag">Argument A</div>
+        <div class="card-title">Cultural suppression</div>
+        <div class="card-desc">Feminist discourse stigmatized traditional masculine behaviors as "toxic," leaving men without validated identity frameworks.</div>
+        <div class="card-badge badge-hidden">—</div>
+      </div>
+      <div class="claim-card" onclick="selectCause(this,'economic')">
+        <div class="card-tag">Argument B</div>
+        <div class="card-title">Economic displacement</div>
+        <div class="card-desc">As women outpaced men in college graduation and early-career income, traditional male-provider identity lost material grounding.</div>
+        <div class="card-badge badge-hidden">—</div>
+      </div>
+      <div class="claim-card" onclick="selectCause(this,'both')">
+        <div class="card-tag">Argument C · Strongest ✦</div>
+        <div class="card-title">Structural + cultural together</div>
+        <div class="card-desc">Economic shifts changed the material basis of male identity while cultural shifts changed the legitimacy of expressing it. Both operated simultaneously.</div>
+        <div class="card-badge badge-hidden">—</div>
+      </div>
+    </div>
+    <div class="reveal-zone terra-zone hidden" id="cause-culture">
+      <div class="reveal-label">Partial — what it misses</div>
+      <p>Cultural suppression alone can't explain the geographic variation in male decline — the sharpest drops are concentrated in working-class, post-industrial communities where feminist discourse has the least cultural saturation.</p>
+    </div>
+    <div class="reveal-zone amber-zone hidden" id="cause-economic">
+      <div class="reveal-label">Closer — but incomplete</div>
+      <p>Economic displacement is a stronger argument and has more empirical support. But it doesn't explain the friendship collapse data. The social withdrawal pattern suggests a cultural identity crisis layered on top of the economic one.</p>
+    </div>
+    <div class="reveal-zone hidden" id="cause-both">
+      <div class="reveal-label">Strongest argument ✦</div>
+      <p>Male identity had two foundations: <strong>material</strong> (breadwinner, provider) and <strong>symbolic</strong> (protector, civic leader). Deindustrialization eroded the material. Feminist cultural critique delegitimized the symbolic. Facing both simultaneously, with no replacement framework, explains the Surgeon General's 2023 declaration of male loneliness as a public health crisis.</p>
+    </div>
+  </div>
+  <div class="nav-row">
+    <button class="btn btn-secondary" onclick="goTo(2)">← Back</button>
+    <button class="btn btn-primary" onclick="goTo(4)">Komisar's Argument →</button>
+  </div>
+</div>
+
+<!-- ═══════════ STEP 4 ═══════════ -->
+<div class="step" id="step-4">
+  <div class="question-banner teal-band">
+    <div class="q-label">Primary source · Komisar</div>
+    <p>"Something Is Happening to Men" — what is Komisar actually claiming, and is it the same as saying feminism was wrong?</p>
+  </div>
+  <div class="content-panel">
+    <div class="section-heading"><span class="marker marker-teal"></span>Komisar's argument — three components</div>
+    <ul class="mech-list">
+      <li><div class="mech-num teal">1</div><div class="mech-text"><strong>Biological behavior suppression.</strong> Evolutionary masculine traits — aggression, risk-taking, dominance, status-seeking — were adaptive over 100,000 years. Culturally labeling <em>all</em> such behaviors "toxic" created a no-man's-land: be confident but not arrogant, strong but not dominant, protective but not controlling.</div></li>
+      <li><div class="mech-num teal">2</div><div class="mech-text"><strong>Mating market disruption.</strong> Women consistently rank financial stability and status as primary long-term partner traits. Women now outperform men in college graduation and early-career income. Fewer men meet criteria women have consistently indicated they prefer, while those criteria haven't shifted at the same speed.</div></li>
+      <li><div class="mech-num teal">3</div><div class="mech-text"><strong>Withdrawal and crisis.</strong> Directionlessness, declining fatherhood, male loneliness declared a public health crisis — Komisar argues these are <em>systemic outcomes</em> of a society that dismantled old male identity frameworks without constructing new ones.</div></li>
+    </ul>
+    <div class="section-heading mt-2"><span class="marker marker-gold"></span>The critical distinction — don't confuse these</div>
+    <div class="claims-grid" id="q4-komisar">
+      <div class="claim-card" onclick="showKomisar('conflation')">
+        <div class="card-tag">Reading A</div>
+        <div class="card-title">Komisar opposes feminism</div>
+        <div class="card-desc">Her argument implies women's gains caused male decline, therefore the movement went too far.</div>
+        <div class="card-badge badge-hidden">—</div>
+      </div>
+      <div class="claim-card" onclick="showKomisar('strongest')">
+        <div class="card-tag">Reading B · Strongest ✦</div>
+        <div class="card-title">Komisar identifies a structural gap</div>
+        <div class="card-desc">Her argument is that progress for women was not matched by equivalent attention to how men would adapt. The problem is incompleteness, not direction.</div>
+        <div class="card-badge badge-hidden">—</div>
+      </div>
+      <div class="claim-card" onclick="showKomisar('dismiss')">
+        <div class="card-tag">Reading C</div>
+        <div class="card-title">Komisar is irrelevant</div>
+        <div class="card-desc">Male discomfort with gender equality is not a scholarly concern — it's resistance dressed in data.</div>
+        <div class="card-badge badge-hidden">—</div>
+      </div>
+    </div>
+    <div class="reveal-zone terra-zone hidden" id="komisar-conflation">
+      <div class="reveal-label">Misreading — here's why</div>
+      <p>Komisar is not arguing women's gains should be reversed. She argues that <em>a gender system affects all members</em> — which is Lorber's core claim. If you accept Lorber's stratification model, you must accept that destabilizing one component affects all others.</p>
+    </div>
+    <div class="reveal-zone hidden" id="komisar-strongest">
+      <div class="reveal-label">Strongest reading ✦</div>
+      <p>Komisar's most defensible claim: American society focused enormous energy on expanding female opportunity structures without equivalent attention to what would happen to male identity when traditional roles were delegitimized without replacement. This is not anti-feminist — it argues the <strong>project of gender reform was incomplete.</strong></p>
+    </div>
+    <div class="reveal-zone terra-zone hidden" id="komisar-dismiss">
+      <div class="reveal-label">Weak response — here's why</div>
+      <p>Dismissing documented social data as merely "resistance" is the same epistemological error as dismissing feminist data on the wage gap. Scholarly engagement requires engaging evidence on its merits. The Surgeon General doesn't declare public health crises based on reactionary sentiment.</p>
+    </div>
+  </div>
+  <div class="nav-row">
+    <button class="btn btn-secondary" onclick="goTo(3)">← Back</button>
+    <button class="btn btn-primary" onclick="goTo(5)">Lorber as Meta-Frame →</button>
+  </div>
+</div>
+
+<!-- ═══════════ STEP 5 ═══════════ -->
+<div class="step" id="step-5">
+  <div class="question-banner gold-band">
+    <div class="q-label">Synthesis · Lorber + Komisar</div>
+    <p>How does Lorber's stratification model predict exactly what Komisar is observing — and what does that tell us about how gender systems change?</p>
+  </div>
+  <div class="content-panel">
+    <div class="section-heading"><span class="marker marker-gold"></span>The connection most students miss</div>
+    <p class="body-text">Students who engaged Lorber's "Night to His Day" earlier this module have the analytical framework to explain Komisar's data theoretically — but rarely make the connection without prompting.</p>
+    <div class="source-quote gold-quote">
+      <blockquote>"As part of a stratification system, gender ranks men above women of the same race and class. Women and men could be different but equal. In practice, the process of creating difference depends to a great extent on differential evaluation."</blockquote>
+      <cite>— Lorber, p. 32</cite>
+    </div>
+    <p class="body-text">Lorber's key insight: gender is a <em>system</em>, not just a set of roles. Systems are interconnected — change one component and the whole structure adjusts. Dismantle the differential evaluation that put men's work above women's work and you don't automatically get equality — you get instability while the system recalibrates.</p>
+    <div class="source-quote teal-quote">
+      <blockquote>"Gendered norms and expectations are enforced through informal sanctions of gender-inappropriate behavior by peers and by formal punishment or threat of punishment by those in authority should behavior deviate too far from socially imposed standards."</blockquote>
+      <cite>— Lorber, p. 32</cite>
+    </div>
+    <div class="answer-box">
+      <div class="ans-label">The synthesis claim ✦</div>
+      <p>Lorber gives us the theory: gender systems are stratification structures that rank and evaluate. Komisar gives us contemporary evidence that dismantling the ranking structure without replacing it creates systemic instability for <em>all</em> participants. <strong>These two arguments are not in tension — Komisar is an empirical case study of what Lorber's theory predicts.</strong></p>
+    </div>
+  </div>
+  <div class="nav-row">
+    <button class="btn btn-secondary" onclick="goTo(4)">← Back</button>
+    <button class="btn btn-primary" onclick="goTo(6)">Socratic Debrief →</button>
+  </div>
+</div>
+
+<!-- ═══════════ STEP 6 ═══════════ -->
+<div class="step" id="step-6">
+  <div class="question-banner">
+    <div class="q-label">Instructor · Socratic Debrief</div>
+    <p>Discussion questions for whole-class debrief — push past surface reactions in both directions</p>
+  </div>
+  <div class="content-panel">
+    <div class="section-heading"><span class="marker marker-crimson"></span>For students dismissing Komisar</div>
+    <div class="source-quote">
+      <blockquote>If you accept Lorber's argument that gender is a system affecting all its members, can you also argue that dismantling part of the system has no effect on those who held higher rank? What would that require you to believe about how systems work?</blockquote>
+      <cite>— Target: Intellectual consistency with the Lorber framework</cite>
+    </div>
+    <div class="section-heading mt-2"><span class="marker marker-crimson"></span>For students accepting Komisar uncritically</div>
+    <div class="source-quote">
+      <blockquote>Komisar documents what happened to men. Does she establish what caused it? Could deindustrialization, declining union wages, and the disappearance of working-class male employment account for most of the data — independent of feminist cultural influence entirely?</blockquote>
+      <cite>— Target: Causation vs. correlation; economic structural analysis as alternative</cite>
+    </div>
+    <div class="section-heading mt-2"><span class="marker marker-teal"></span>For students citing satisfaction data</div>
+    <div class="source-quote">
+      <blockquote>Three possible explanations: (1) feminist beliefs cause unhappiness; (2) women with heightened awareness of injustice correctly perceive more of it; (3) both are products of a third variable. How would you design a study to distinguish between these?</blockquote>
+      <cite>— Target: Methodological literacy; correlation ≠ causation</cite>
+    </div>
+    <div class="section-heading mt-2"><span class="marker marker-gold"></span>Whole-class synthesis question</div>
+    <div class="answer-box">
+      <div class="ans-label">The final push</div>
+      <p>If Lorber is right that gender is a stratification system — and Komisar is right that dismantling it produced instability — what would a <strong>complete</strong> redesign of gender actually require? Is it possible to build a gender system with neither ranking nor the instability that follows from removing the ranking?</p>
+    </div>
+    <p class="text-muted mt-1">No correct answer. Designed to anchor the Step 3 assignment.</p>
+  </div>
+  <div class="nav-row">
+    <button class="btn btn-secondary" onclick="goTo(5)">← Back</button>
+    <button class="btn btn-primary" onclick="goTo(7)">Compare Table →</button>
+  </div>
+</div>
+
+<!-- ═══════════ STEP 7 ═══════════ -->
+<div class="step" id="step-7">
+  <div class="question-banner teal-band">
+    <div class="q-label">Synthesis · All three texts</div>
+    <p>What each text explains — and where each requires the others</p>
+  </div>
+  <div class="content-panel">
+    <div class="section-heading"><span class="marker marker-teal"></span>Three-text comparison</div>
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th>Analytical question</th>
+          <th>Lorber explains…</th>
+          <th>Welter/Declaration explain…</th>
+          <th>Komisar explains…</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>How does gender inequality persist?</strong></td>
+          <td>Ranking system + invisible hegemony make alternatives unthinkable</td>
+          <td>Dual-lock: law + culture working together</td>
+          <td>Contradictory expectations + identity vacuum for men</td>
+        </tr>
+        <tr>
+          <td><strong>Who enforces gender norms?</strong></td>
+          <td>Everyone — system is self-reproducing</td>
+          <td>State (law) + women (culture) simultaneously</td>
+          <td>Cultural discourse + social isolation</td>
+        </tr>
+        <tr>
+          <td><strong>What does change require?</strong></td>
+          <td>Dismantling the ranking mechanism</td>
+          <td>Legal reform + cultural shift in parallel</td>
+          <td>New identity frameworks, not just removal of old ones</td>
+        </tr>
+        <tr>
+          <td><strong>What is this text's limit?</strong></td>
+          <td>Doesn't predict what happens after ranking is disrupted</td>
+          <td>19th-century focus; limited predictive power</td>
+          <td>Identifies problems; less clear on structural solutions</td>
+        </tr>
+        <tr>
+          <td><strong>Epistemic status</strong></td>
+          <td><span class="tag-pill tag-empirical">Sociological theory</span></td>
+          <td><span class="tag-pill tag-empirical">Historical record</span></td>
+          <td><span class="tag-pill tag-contested">Empirically grounded, causally contested</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="answer-box">
+      <div class="ans-label">The module's core claim ✦</div>
+      <p>Gender systems are <strong>total social structures</strong>. Lorber gives the theoretical framework, the 19th-century texts give the historical case, and Komisar gives contemporary evidence of what systemic gender change looks like from <em>inside</em> the transition. A student who dismisses Komisar because her conclusions are uncomfortable has abandoned the analytical framework they applied to Lorber without noticing the inconsistency.</p>
+    </div>
+  </div>
+  <div class="nav-row">
+    <button class="btn btn-secondary" onclick="goTo(6)">← Back</button>
+    <button class="btn btn-gold" onclick="goTo(8)">Step 3 Bridge + AI Feedback →</button>
+  </div>
+</div>
+
+<!-- ═══════════ STEP 8 — AI POWERED ═══════════ -->
+<div class="step" id="step-8">
+  <div class="question-banner gold-band">
+    <div class="q-label">Before you leave class · AI-Assisted Reflection</div>
+    <p>Step 3 bridge — write this now. Submit for immediate formative feedback from Claude before you leave.</p>
+  </div>
+  <div class="content-panel">
+
+    <div class="bridge-box">
+      <div class="bridge-label">Step 3 bridge note — complete both prompts below</div>
+      <ol>
+        <li><strong>Your position on the central paradox in one sentence.</strong> Does Komisar's data support the claim that Second Wave feminism produced unintended structural consequences — and if so, does that constitute a critique of the movement, an argument for its incompleteness, or something else?</li>
+        <li><strong>One argument from class discussion that genuinely challenged your position</strong> — specifically the strongest version of the view you disagree with, not a strawman.</li>
+      </ol>
+      <textarea
+        class="write-field"
+        id="bridgeNote"
+        placeholder="Write your bridge note here — your position on the Komisar paradox, then the strongest challenge to your view that emerged in discussion today…"
+        rows="6"
+        oninput="updateCharCount()"
+      ></textarea>
+      <div class="char-count" id="charCount">0 words — write at least 40 words to unlock feedback</div>
+
+      <div class="submit-row">
+        <button class="btn btn-gold" id="submitBtn" onclick="submitForFeedback()" disabled>
+          ✦ Get AI Feedback
+        </button>
+        <span class="text-muted" style="color:rgba(255,255,255,0.45); font-size:0.75rem; font-style:italic;">
+          Feedback is formative only — not graded or submitted to your professor
+        </span>
+      </div>
+    </div>
+
+    <!-- AI FEEDBACK PANEL -->
+    <div class="ai-feedback-panel" id="aiFeedbackPanel">
+      <div class="ai-panel-header">
+        <div class="ai-dot" id="aiDot"></div>
+        <div class="ai-panel-title">AI Formative Feedback · AMST 2000</div>
+        <div class="ai-panel-subtitle">Powered by Claude · Not submitted to instructor</div>
+      </div>
+      <div class="ai-panel-body">
+        <div id="loadingShimmer" class="loading-shimmer">
+          <div class="shimmer-line"></div>
+          <div class="shimmer-line"></div>
+          <div class="shimmer-line"></div>
+          <div class="shimmer-line"></div>
+        </div>
+        <div id="feedbackContent" class="ai-stream-text" style="display:none;"></div>
+        <div class="score-row hidden" id="scoreRow">
+          <span class="score-label">Readiness score</span>
+          <div class="score-bar-bg"><div class="score-bar-fill" id="scoreBarFill" style="width:0%;"></div></div>
+          <span class="score-num" id="scoreNum"></span>
+        </div>
+        <div class="retry-row hidden" id="retryRow">
+          <button class="btn btn-teal btn-sm" onclick="reviseAndResubmit()">↺ Revise &amp; resubmit</button>
+          <button class="btn btn-secondary btn-sm" onclick="goTo(1)">↺ Start walkthrough over</button>
+        </div>
+        <p class="ai-disclaimer" id="aiDisclaimer" style="display:none;">
+          This is formative, automated feedback generated by AI to help you develop your argument before the final assignment. It is not a grade and has not been submitted to your instructor. Strong responses will use this feedback to refine their Step 3 submission.
+        </p>
+      </div>
+    </div>
+
+    <div class="section-heading mt-2"><span class="marker marker-teal"></span>What a strong Step 3 response looks like</div>
+    <ul class="mech-list">
+      <li><div class="mech-num teal">✓</div><div class="mech-text"><strong>Uses Lorber's framework</strong> to explain <em>why</em> gender system disruption produces instability — not just that it does.</div></li>
+      <li><div class="mech-num teal">✓</div><div class="mech-text"><strong>Distinguishes between "feminism was wrong" and "reform was incomplete"</strong> — these are categorically different claims.</div></li>
+      <li><div class="mech-num teal">✓</div><div class="mech-text"><strong>Engages the satisfaction/loneliness data methodologically</strong> — names at least one alternative causal explanation before accepting or rejecting Komisar's interpretation.</div></li>
+      <li><div class="mech-num teal">✓</div><div class="mech-text"><strong>References the framing note</strong> — strongest responses acknowledge the difference between critical analysis of consequences and opposition to women's rights.</div></li>
+    </ul>
+  </div>
+  <div class="nav-row">
+    <button class="btn btn-secondary" onclick="goTo(7)">← Back</button>
+    <button class="btn btn-gold" onclick="goTo(1)" style="opacity:0.65;font-size:0.8rem">↺ Start over</button>
+  </div>
+</div>
+
+</main>
+
+<script>
+  const TOTAL = 8;
+  let current = 1;
+
+  /* ─── NAVIGATION ─── */
+  function buildDots() {
+    const wrap = document.getElementById('stepDots');
+    wrap.innerHTML = '';
+    for (let i = 1; i <= TOTAL; i++) {
+      const d = document.createElement('div');
+      d.className = 'dot' + (i === 1 ? ' active' : '');
+      d.id = 'dot-' + i;
+      d.onclick = () => goTo(i);
+      wrap.appendChild(d);
+    }
+  }
+
+  function updateProgress() {
+    const pct = ((current - 1) / (TOTAL - 1)) * 100;
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('stepCounter').textContent = 'Step ' + current + ' of ' + TOTAL;
+    for (let i = 1; i <= TOTAL; i++) {
+      const d = document.getElementById('dot-' + i);
+      if (!d) continue;
+      d.className = 'dot' + (i === current ? ' active' : i < current ? ' visited' : '');
+    }
+  }
+
+  function goTo(n) {
+    if (n < 1 || n > TOTAL) return;
+    document.getElementById('step-' + current).classList.remove('active');
+    current = n;
+    document.getElementById('step-' + current).classList.add('active');
+    updateProgress();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  /* ─── INTERACTIVE CARDS ─── */
+  function lockCards(containerId) {
+    document.querySelectorAll('#' + containerId + ' .claim-card').forEach(c => { c.onclick = null; });
+  }
+
+  function selectQ1(el, val) {
+    const badgeMap = { naive: 'weak', backlash: 'partial', paradox: 'strong' };
+    const labelMap = { naive: '⚠ Partial answer', backlash: '→ Closer, but incomplete', paradox: '✦ Strongest framing' };
+    lockCards('q1-options');
+    document.querySelectorAll('#q1-options .claim-card').forEach(c => {
+      if (c === el) {
+        const type = badgeMap[val];
+        c.classList.add('revealed-' + type);
+        const badge = c.querySelector('.card-badge');
+        badge.className = 'card-badge badge-' + type;
+        badge.textContent = labelMap[val];
+        badge.style.display = 'inline-flex';
+      } else { c.classList.add('dimmed'); }
+    });
+    const zones = { naive: 'q1-naive', backlash: 'q1-backlash', paradox: 'q1-paradox' };
+    document.getElementById(zones[val]).classList.add('show');
+  }
+
+  function showEval(val) {
+    ['dismiss','accept','analyze'].forEach(id => {
+      const el = document.getElementById('eval-' + id);
+      el.classList.remove('hidden');
+      if (id === val) { el.classList.add('show'); el.scrollIntoView({ behavior:'smooth', block:'nearest' }); }
+    });
+    document.querySelectorAll('#q2-eval .claim-card').forEach(c => {
+      c.onclick = null;
+      const tag = c.querySelector('.card-tag').textContent;
+      const badge = c.querySelector('.card-badge');
+      const isSelected = (val==='analyze'&&tag.includes('C')) || (val==='dismiss'&&tag.includes('A')) || (val==='accept'&&tag.includes('B'));
+      if (isSelected) {
+        c.classList.add(val==='analyze' ? 'revealed-strong' : 'revealed-weak');
+        badge.className = 'card-badge ' + (val==='analyze' ? 'badge-strong' : 'badge-weak');
+        badge.textContent = val==='analyze' ? '✦ Strongest evaluation' : '⚠ See analysis below';
+        badge.style.display = 'inline-flex';
+      } else { c.classList.add('dimmed'); }
+    });
+  }
+
+  function selectCause(el, val) {
+    lockCards('q3-cause');
+    document.querySelectorAll('#q3-cause .claim-card').forEach(c => {
+      if (c === el) {
+        const strong = val==='both', partial = val==='economic';
+        c.classList.add(strong ? 'revealed-strong' : partial ? 'revealed-partial' : 'revealed-weak');
+        const badge = c.querySelector('.card-badge');
+        badge.className = 'card-badge ' + (strong ? 'badge-strong' : partial ? 'badge-partial' : 'badge-weak');
+        badge.textContent = strong ? '✦ Strongest argument' : partial ? '→ Closer — see below' : '⚠ Partial — see below';
+        badge.style.display = 'inline-flex';
+      } else { c.classList.add('dimmed'); }
+    });
+    const z = document.getElementById('cause-' + val);
+    z.classList.remove('hidden'); z.classList.add('show');
+    z.scrollIntoView({ behavior:'smooth', block:'nearest' });
+  }
+
+  function showKomisar(val) {
+    ['conflation','strongest','dismiss'].forEach(id => {
+      const el = document.getElementById('komisar-' + id);
+      el.classList.remove('hidden');
+      if (id === val) { el.classList.add('show'); el.scrollIntoView({ behavior:'smooth', block:'nearest' }); }
+    });
+    document.querySelectorAll('#q4-komisar .claim-card').forEach(c => {
+      c.onclick = null;
+      const tag = c.querySelector('.card-tag').textContent;
+      const badge = c.querySelector('.card-badge');
+      const isSelected = (val==='strongest'&&tag.includes('B')) || (val==='conflation'&&tag.includes('A')) || (val==='dismiss'&&tag.includes('C'));
+      if (isSelected) {
+        c.classList.add(val==='strongest' ? 'revealed-strong' : 'revealed-weak');
+        badge.className = 'card-badge ' + (val==='strongest' ? 'badge-strong' : 'badge-weak');
+        badge.textContent = val==='strongest' ? '✦ Strongest reading' : '⚠ Misreading — see below';
+        badge.style.display = 'inline-flex';
+      } else { c.classList.add('dimmed'); }
+    });
+  }
+
+  /* ─── CHAR COUNT + UNLOCK ─── */
+  function updateCharCount() {
+    const text = document.getElementById('bridgeNote').value.trim();
+    const words = text ? text.split(/\s+/).filter(w => w.length > 0).length : 0;
+    const cc = document.getElementById('charCount');
+    const btn = document.getElementById('submitBtn');
+    cc.textContent = words + ' word' + (words !== 1 ? 's' : '') + (words < 40 ? ' — write at least 40 words to unlock feedback' : ' — ready to submit ✦');
+    if (words >= 40) {
+      cc.classList.add('ready');
+      btn.disabled = false;
+    } else {
+      cc.classList.remove('ready');
+      btn.disabled = true;
+    }
+  }
+
+  /* ─── AI FEEDBACK ─── */
+  async function submitForFeedback() {
+    const text = document.getElementById('bridgeNote').value.trim();
+    if (!text || text.split(/\s+/).length < 40) return;
+
+    // Show panel, loading state
+    const panel = document.getElementById('aiFeedbackPanel');
+    panel.classList.add('visible');
+    document.getElementById('loadingShimmer').style.display = 'flex';
+    document.getElementById('feedbackContent').style.display = 'none';
+    document.getElementById('scoreRow').classList.add('hidden');
+    document.getElementById('retryRow').classList.add('hidden');
+    document.getElementById('aiDisclaimer').style.display = 'none';
+    document.getElementById('aiDot').classList.remove('done');
+    document.getElementById('submitBtn').disabled = true;
+    panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+    const systemPrompt = `You are a formative feedback assistant for AMST 2000 (American Studies interdisciplinary seminar) at Utah Valley University, taught by Professor Jason Clark (PhD History). 
+
+Students have just completed an 8-step interactive walkthrough on Module 9.5: "The Paradox of Progress — Did feminism's victories create new problems?" The walkthrough covered:
+1. Judith Lorber's social constructivist model of gender as a stratification system
+2. Second Wave Feminism's legal victories (Equal Pay Act, Title IX, Roe v. Wade)
+3. Unintended consequences: dual-expectations burden, devaluation of traditional roles, satisfaction/loneliness data
+4. Komisar's argument — "Something Is Happening to Men" — male economic and cultural displacement
+5. The Lorber-Komisar synthesis: Komisar is an empirical case study of what Lorber's theory predicts when a gender stratification system is disrupted without a replacement framework
+
+The Step 3 bridge assignment asked students to write:
+(A) Their position on the central paradox in one sentence: Does Komisar's data constitute a critique of Second Wave feminism, an argument for its incompleteness, or something else?
+(B) One argument from class that genuinely challenged their position — the strongest version of the opposing view, not a strawman.
+
+EVALUATION CRITERIA (score each Pass / Partial / Needs Work):
+1. ARGUMENT CLARITY: Does the student take a clear, specific position? Not "both sides have valid points" — an actual argumentative claim.
+2. LORBER INTEGRATION: Does the response connect to Lorber's stratification framework? Even implicitly — does the student understand gender as a system, not just a set of roles?
+3. KOMISAR ENGAGEMENT: Does the student engage Komisar's argument seriously — neither dismissing it as anti-feminist nor accepting it uncritically? Do they distinguish "feminism was wrong" from "reform was incomplete"?
+4. COUNTER-ARGUMENT QUALITY: Is the opposing argument the STRONGEST version of that view, or a strawman? Strong responses show genuine intellectual honesty.
+
+OUTPUT FORMAT — respond in this exact structure:
+
+OVERALL ASSESSMENT (2-3 sentences: what the response does well + what it needs)
+
+CRITERION 1 — ARGUMENT CLARITY: [Pass/Partial/Needs Work]
+[1-2 sentences of specific, actionable feedback]
+
+CRITERION 2 — LORBER INTEGRATION: [Pass/Partial/Needs Work]  
+[1-2 sentences of specific, actionable feedback]
+
+CRITERION 3 — KOMISAR ENGAGEMENT: [Pass/Partial/Needs Work]
+[1-2 sentences of specific, actionable feedback]
+
+CRITERION 4 — COUNTER-ARGUMENT QUALITY: [Pass/Partial/Needs Work]
+[1-2 sentences of specific, actionable feedback]
+
+ONE THING TO ADD BEFORE YOU SUBMIT:
+[The single most important revision — specific, concrete, actionable. Not a generic "be more specific."]
+
+READINESS: [number 1-4 where 4=ready to submit as-is, 3=minor revision needed, 2=significant revision needed, 1=substantial rethinking needed]
+
+Tone: rigorous but encouraging. Be direct. Do not soften weak work with empty praise. Do not be harsh — be useful. Professor Clark's pedagogical philosophy: students are historical actors capable of genuine intellectual argument. Hold them to that standard.`;
+
+    const userPrompt = `Student bridge note submission:\n\n"${text}"`;
+
+    try {
+      const response = await fetch('https://api.anthropic.com/v1/messages', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          model: 'claude-sonnet-4-20250514',
+          max_tokens: 1000,
+          system: systemPrompt,
+          messages: [{ role: 'user', content: userPrompt }]
+        })
+      });
+
+      const data = await response.json();
+      const rawText = data.content?.map(b => b.text || '').join('') || '';
+
+      // Hide shimmer
+      document.getElementById('loadingShimmer').style.display = 'none';
+      document.getElementById('aiDot').classList.add('done');
+
+      // Parse and render
+      renderFeedback(rawText);
+
+    } catch (err) {
+      document.getElementById('loadingShimmer').style.display = 'none';
+      document.getElementById('feedbackContent').style.display = 'block';
+      document.getElementById('feedbackContent').innerHTML =
+        '<p style="color:rgba(255,100,100,0.8);">⚠ Could not reach the feedback server. Check your connection and try again. Your bridge note has been preserved above.</p>';
+      document.getElementById('submitBtn').disabled = false;
+      document.getElementById('aiDot').classList.add('done');
+    }
+  }
+
+  function renderFeedback(raw) {
+    const container = document.getElementById('feedbackContent');
+    container.style.display = 'block';
+    container.innerHTML = '';
+
+    // Extract readiness score
+    const readinessMatch = raw.match(/READINESS:\s*(\d)/i);
+    const readiness = readinessMatch ? parseInt(readinessMatch[1]) : null;
+
+    // Parse sections
+    const sections = [
+      { key: 'OVERALL ASSESSMENT', label: 'Overall Assessment', type: 'overall' },
+      { key: 'CRITERION 1 — ARGUMENT CLARITY', label: 'Argument Clarity', type: 'criterion' },
+      { key: 'CRITERION 2 — LORBER INTEGRATION', label: 'Lorber Integration', type: 'criterion' },
+      { key: 'CRITERION 3 — KOMISAR ENGAGEMENT', label: 'Komisar Engagement', type: 'criterion' },
+      { key: 'CRITERION 4 — COUNTER-ARGUMENT QUALITY', label: 'Counter-Argument Quality', type: 'criterion' },
+      { key: 'ONE THING TO ADD BEFORE YOU SUBMIT', label: 'One Thing to Add Before You Submit', type: 'action' },
+    ];
+
+    let html = '';
+
+    sections.forEach(sec => {
+      const regex = new RegExp(sec.key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ':?\\s*([\\s\\S]*?)(?=\\n(?:CRITERION|ONE THING|READINESS|$))', 'i');
+      const match = raw.match(regex);
+      if (!match) return;
+
+      let content = match[1].trim();
+
+      if (sec.type === 'overall') {
+        html += `<div style="margin-bottom:1rem; padding-bottom:0.85rem; border-bottom:1px solid rgba(255,255,255,0.08);">
+          <div style="font-family:'Courier Prime',monospace; font-size:0.65rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--gold); margin-bottom:0.45rem;">${sec.label}</div>
+          <p style="font-size:0.88rem; line-height:1.7; color:rgba(255,255,255,0.88);">${escHtml(content)}</p>
+        </div>`;
+      } else if (sec.type === 'criterion') {
+        // Detect Pass/Partial/Needs Work
+        let status = 'partial', statusColor = 'var(--amber)', statusText = 'Partial';
+        if (/\bPass\b/i.test(content)) { status = 'pass'; statusColor = 'var(--teal-light)'; statusText = 'Pass ✓'; }
+        else if (/Needs Work/i.test(content)) { status = 'miss'; statusColor = 'var(--terracotta-light)'; statusText = 'Needs Work'; }
+
+        // Clean status line from content
+        const cleaned = content.replace(/^(Pass|Partial|Needs Work)[:\s]*/i, '').trim();
+
+        html += `<div class="criteria-block ${status}" style="margin-bottom:0.7rem;">
+          <div class="crit-label">${escHtml(sec.label)} — <span style="color:${statusColor}">${statusText}</span></div>
+          <p>${escHtml(cleaned)}</p>
+        </div>`;
+      } else if (sec.type === 'action') {
+        html += `<div style="margin-top:1rem; padding:0.85rem 1.1rem; background:rgba(240,192,64,0.1); border:1px solid rgba(240,192,64,0.25); border-radius:6px;">
+          <div style="font-family:'Courier Prime',monospace; font-size:0.65rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--gold); margin-bottom:0.4rem;">${escHtml(sec.label)}</div>
+          <p style="font-size:0.87rem; line-height:1.65; color:rgba(255,255,255,0.88);">${escHtml(content)}</p>
+        </div>`;
+      }
+    });
+
+    container.innerHTML = html;
+
+    // Score bar
+    if (readiness !== null) {
+      const scoreRow = document.getElementById('scoreRow');
+      scoreRow.classList.remove('hidden');
+      const pct = (readiness / 4) * 100;
+      const colors = { 1: '#b04a2a', 2: '#d4820a', 3: '#1a7a6e', 4: '#F0C040' };
+      const labels = { 1: '1/4 — Substantial rethinking needed', 2: '2/4 — Significant revision needed', 3: '3/4 — Minor revision needed', 4: '4/4 — Ready to submit' };
+      setTimeout(() => {
+        document.getElementById('scoreBarFill').style.width = pct + '%';
+        document.getElementById('scoreBarFill').style.background = colors[readiness] || '#1a7a6e';
+        document.getElementById('scoreNum').textContent = labels[readiness] || '';
+        document.getElementById('scoreNum').style.color = colors[readiness] || '#1a7a6e';
+      }, 100);
+    }
+
+    document.getElementById('retryRow').classList.remove('hidden');
+    document.getElementById('aiDisclaimer').style.display = 'block';
+  }
+
+  function escHtml(str) {
+    return str
+      .replace(/&/g,'&amp;')
+      .replace(/</g,'&lt;')
+      .replace(/>/g,'&gt;')
+      .replace(/\n/g,'<br>');
+  }
+
+  function reviseAndResubmit() {
+    document.getElementById('aiFeedbackPanel').classList.remove('visible');
+    document.getElementById('bridgeNote').focus();
+    document.getElementById('submitBtn').disabled = false;
+    document.getElementById('bridgeNote').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  buildDots();
+  updateProgress();
+</script>
+</body>
+</html>
