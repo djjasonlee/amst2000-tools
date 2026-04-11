@@ -825,10 +825,10 @@
         <li><strong>Your position on the framing question in one sentence.</strong> Was the 1920s a decade of liberation, backlash, or both — and does your answer depend on positionality (who you were and where)? Take a specific, arguable stance.</li>
         <li><strong>One piece of evidence from today's material that most challenged or complicated your initial instinct</strong> — a data point, a primary source quote, or a historical event that forced you to revise or qualify your position.</li>
       </ol>
-      <textarea class="write-field" id="bridgeNote" placeholder="Write your bridge note here — your position on the 1920s paradox, then the specific evidence that challenged or complicated your thinking..." rows="6" oninput="updateCount()"></textarea>
+      <textarea class="write-field" id="bridgeNote" placeholder="Write your bridge note here — your position on the 1920s paradox, then the specific evidence that challenged or complicated your thinking..." rows="6" oninput="updateCount()" onkeyup="updateCount()" onpaste="setTimeout(updateCount,50)"></textarea>
       <div class="char-count" id="charCount">0 words — write at least 40 words to unlock feedback</div>
       <div class="submit-row">
-        <button class="btn btn-gold" id="submitBtn" onclick="getFeedback()" disabled>✦ Get AI Feedback</button>
+        <button class="btn btn-gold" id="submitBtn" onclick="getFeedback()">✦ Get AI Feedback</button>
         <span class="text-sm" style="color:rgba(255,255,255,0.42); font-style:italic;">Formative only — not graded or submitted to professor</span>
       </div>
     </div>
@@ -980,12 +980,14 @@
     const cc = document.getElementById('charCount');
     cc.textContent = w+' word'+(w!==1?'s':'')+(w<40?' — write at least 40 words to unlock feedback':' — ready to submit ✦');
     const btn = document.getElementById('submitBtn');
-    if(w>=40){ cc.classList.add('ready'); btn.disabled=false; }
-    else { cc.classList.remove('ready'); btn.disabled=true; }
+    if(w>=40){ cc.classList.add('ready'); btn.style.opacity='1'; btn.style.pointerEvents='auto'; btn.dataset.ready='1'; }
+    else { cc.classList.remove('ready'); btn.style.opacity='0.35'; btn.style.pointerEvents='none'; btn.dataset.ready='0'; }
   }
 
   /* ── AI FEEDBACK ── */
   async function getFeedback() {
+    const btn = document.getElementById('submitBtn');
+    if(btn.dataset.ready !== '1') return;
     const text = document.getElementById('bridgeNote').value.trim();
     if(!text || text.split(/\s+/).length < 40) return;
 
@@ -997,7 +999,7 @@
     document.getElementById('retryRow').classList.add('hidden');
     document.getElementById('aiDisc').classList.add('hidden');
     document.getElementById('aiDot').classList.remove('done');
-    document.getElementById('submitBtn').disabled=true;
+    const sb=document.getElementById('submitBtn'); sb.style.opacity='0.35'; sb.style.pointerEvents='none'; sb.dataset.ready='0';
     panel.scrollIntoView({behavior:'smooth',block:'start'});
 
     const system = `You are a formative feedback assistant for HIST 1700 (American History survey) at Utah Valley University, taught by Professor Jason Clark (PhD History).
@@ -1047,7 +1049,12 @@ Tone: direct, rigorous, encouraging. Professor Clark's standard: students are hi
     try {
       const res = await fetch('https://api.anthropic.com/v1/messages', {
         method: 'POST',
-        headers: {'Content-Type':'application/json'},
+        headers: {
+          'Content-Type': 'application/json',
+          'x-api-key': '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',
+          'anthropic-version': '2023-06-01',
+          'anthropic-dangerous-direct-browser-access': 'true'
+        },
         body: JSON.stringify({
           model: 'claude-sonnet-4-20250514',
           max_tokens: 1000,
@@ -1064,7 +1071,7 @@ Tone: direct, rigorous, encouraging. Professor Clark's standard: students are hi
       document.getElementById('shimmer').style.display='none';
       document.getElementById('fbContent').style.display='block';
       document.getElementById('fbContent').innerHTML='<p style="color:rgba(255,120,120,0.85);">⚠ Could not reach feedback server. Check your connection and try again.</p>';
-      document.getElementById('submitBtn').disabled=false;
+      const sb2=document.getElementById('submitBtn'); sb2.style.opacity='1'; sb2.style.pointerEvents='auto'; sb2.dataset.ready='1';
       document.getElementById('aiDot').classList.add('done');
     }
   }
@@ -1134,7 +1141,7 @@ Tone: direct, rigorous, encouraging. Professor Clark's standard: students are hi
 
   function revise(){
     document.getElementById('aiPanel').classList.remove('visible');
-    document.getElementById('submitBtn').disabled=false;
+    const sb2=document.getElementById('submitBtn'); sb2.style.opacity='1'; sb2.style.pointerEvents='auto'; sb2.dataset.ready='1';
     document.getElementById('bridgeNote').focus();
     document.getElementById('bridgeNote').scrollIntoView({behavior:'smooth',block:'center'});
   }
