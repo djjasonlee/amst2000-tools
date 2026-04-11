@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HIST 1700 · The Jazz Age / Roaring Twenties</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Sans+3:wght@300;400;500;600&family=Courier+Prime:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1A2744;
+    --navy-mid: #243562;
+    --navy-light: #2e4280;
+    --gold: #C9A84C;
+    --gold-bright: #F0C040;
+    --gold-dark: #a07a20;
+    --teal: #1A6B72;
+    --teal-light: #22998a;
+    --crimson: #8B1C3F;
+    --crimson-light: #b02550;
+    --amber: #c97a10;
+    --sage: #4a7a5a;
+    --parchment: #f7f2e8;
+    --parchment-dark: #ece4d0;
+    --ink: #1c1a14;
+    --ink-mid: #3a3628;
+    --ink-light: #6b6248;
+    --border: rgba(26,39,68,0.14);
+    --shadow: 0 2px 20px rgba(26,39,68,0.13);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    background: var(--parchment);
+    color: var(--ink);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--navy);
+    color: white;
+    padding: 2rem 2.5rem 1.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 40px,
+      rgba(201,168,76,0.03) 40px,
+      rgba(201,168,76,0.03) 41px
+    );
+    pointer-events: none;
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--crimson), var(--gold), var(--teal), var(--gold));
+  }
+  .header-eyebrow {
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+    font-weight: 900;
+    line-height: 1.15;
+    margin-bottom: 0.35rem;
+    letter-spacing: -0.01em;
+  }
+  header h1 em { font-style: italic; color: var(--gold); }
+  header p { font-size: 0.86rem; color: rgba(255,255,255,0.55); font-weight: 300; }
+
+  .step-dots {
+    display: flex; gap: 6px; justify-content: center; margin: 1rem 0 0;
+  }
+  .dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: rgba(255,255,255,0.18); transition: all 0.3s; cursor: pointer;
+  }
+  .dot.active { background: var(--gold-bright); width: 24px; border-radius: 4px; }
+  .dot.visited { background: rgba(255,255,255,0.42); }
+
+  /* ── FRAMING ── */
+  .framing-bar {
+    background: var(--navy-mid);
+    border-left: 4px solid var(--gold);
+    padding: 0.7rem 1.5rem;
+  }
+  .framing-bar p {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.78);
+    line-height: 1.55;
+    font-style: italic;
+  }
+  .framing-bar strong { color: var(--gold-bright); font-style: normal; }
+
+  /* ── PROGRESS ── */
+  .progress-wrap {
+    background: var(--navy-mid);
+    padding: 0.6rem 2rem;
+    display: flex; align-items: center; gap: 1rem;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+  .progress-label {
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.7rem; letter-spacing: 0.1em; color: var(--gold); white-space: nowrap;
+  }
+  .progress-bar-bg {
+    flex: 1; height: 4px; background: rgba(255,255,255,0.1); border-radius: 2px; overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%; background: var(--gold-bright); border-radius: 2px;
+    transition: width 0.5s cubic-bezier(0.4,0,0.2,1);
+  }
+  .step-counter {
+    font-family: 'Courier Prime', monospace; font-size: 0.7rem;
+    color: rgba(255,255,255,0.45); white-space: nowrap;
+  }
+
+  main { max-width: 880px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+  /* ── STEPS ── */
+  .step { display: none; animation: fadeIn 0.35s ease forwards; }
+  .step.active { display: block; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── QUESTION BANNER ── */
+  .q-banner {
+    background: var(--navy);
+    color: white;
+    border-radius: 10px 10px 0 0;
+    padding: 1.2rem 1.75rem;
+    border-bottom: 3px solid var(--crimson);
+  }
+  .q-banner.gold-top { border-bottom-color: var(--gold); }
+  .q-banner.teal-top { border-bottom-color: var(--teal); }
+  .q-banner.sage-top { border-bottom-color: var(--sage); }
+  .q-label {
+    font-family: 'Courier Prime', monospace; font-size: 0.67rem;
+    letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.4rem;
+  }
+  .q-banner p {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem; line-height: 1.5; font-style: italic;
+  }
+
+  /* ── CONTENT PANEL ── */
+  .c-panel {
+    background: white;
+    border-radius: 0 0 10px 10px;
+    padding: 1.75rem;
+    box-shadow: var(--shadow);
+    margin-bottom: 1.5rem;
+  }
+
+  /* ── SECTION HEADING ── */
+  .s-head {
+    font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700;
+    color: var(--navy); margin-bottom: 0.85rem; padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  .dot-mark { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .dm-crimson { background: var(--crimson); }
+  .dm-teal { background: var(--teal); }
+  .dm-gold { background: var(--gold-dark); }
+  .dm-sage { background: var(--sage); }
+  .dm-navy { background: var(--navy); }
+
+  /* ── BODY TEXT ── */
+  .bt { font-size: 0.88rem; line-height: 1.68; color: var(--ink-mid); margin-bottom: 0.85rem; }
+  .bt strong { color: var(--ink); }
+  .bt em { color: var(--crimson); font-style: italic; }
+  .mt1 { margin-top: 0.6rem; }
+  .mt2 { margin-top: 1.1rem; }
+
+  /* ── CLAIM CARDS ── */
+  .card-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0.9rem; margin: 1rem 0;
+  }
+  .c-card {
+    border: 1.5px solid var(--border); border-radius: 8px;
+    padding: 1rem 1.1rem; cursor: pointer; transition: all 0.2s;
+    background: var(--parchment);
+  }
+  .c-card:hover { border-color: var(--navy-light); transform: translateY(-2px); box-shadow: 0 4px 14px rgba(26,39,68,0.1); }
+  .c-card.strong { border-color: var(--teal); background: #f0f9f7; cursor: default; box-shadow: 0 0 0 3px rgba(26,107,114,0.1); }
+  .c-card.partial { border-color: var(--amber); background: #fff8ec; cursor: default; }
+  .c-card.weak   { border-color: var(--crimson); background: #fdf0f3; cursor: default; }
+  .c-card.dimmed { opacity: 0.35; pointer-events: none; }
+
+  .c-tag {
+    font-family: 'Courier Prime', monospace; font-size: 0.63rem;
+    letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700;
+    margin-bottom: 0.3rem; color: var(--ink-light);
+  }
+  .c-card.strong .c-tag { color: var(--teal); }
+  .c-card.partial .c-tag { color: var(--amber); }
+  .c-card.weak   .c-tag { color: var(--crimson); }
+
+  .c-title {
+    font-family: 'Playfair Display', serif; font-size: 0.92rem; font-weight: 700;
+    color: var(--navy); margin-bottom: 0.22rem;
+  }
+  .c-desc { font-size: 0.81rem; color: var(--ink-mid); line-height: 1.5; }
+
+  .c-badge {
+    display: none; margin-top: 0.5rem; padding: 0.15rem 0.5rem; border-radius: 20px;
+    font-size: 0.67rem; font-weight: 600; font-family: 'Courier Prime', monospace;
+  }
+  .c-badge.show { display: inline-flex; }
+  .badge-s { background: rgba(26,107,114,0.1); color: var(--teal); border: 1px solid rgba(26,107,114,0.22); }
+  .badge-p { background: rgba(201,122,16,0.1); color: var(--amber); border: 1px solid rgba(201,122,16,0.2); }
+  .badge-w { background: rgba(139,28,63,0.1); color: var(--crimson); border: 1px solid rgba(139,28,63,0.2); }
+
+  /* ── REVEAL ZONES ── */
+  .reveal {
+    margin-top: 1rem; padding: 1rem 1.3rem; border-radius: 8px;
+    border-left: 4px solid var(--teal); background: #f0f9f7; display: none;
+  }
+  .reveal.show { display: block; animation: fadeIn 0.3s ease; }
+  .reveal.amber { border-left-color: var(--amber); background: #fff8ec; }
+  .reveal.red   { border-left-color: var(--crimson); background: #fdf0f3; }
+  .reveal-lbl {
+    font-family: 'Courier Prime', monospace; font-size: 0.65rem;
+    letter-spacing: 0.13em; text-transform: uppercase; font-weight: 700; margin-bottom: 0.5rem;
+  }
+  .reveal .reveal-lbl { color: var(--teal); }
+  .reveal.amber .reveal-lbl { color: var(--amber); }
+  .reveal.red   .reveal-lbl { color: var(--crimson); }
+  .reveal p { font-size: 0.86rem; line-height: 1.65; color: var(--ink-mid); }
+  .reveal strong { color: var(--ink); }
+
+  /* ── PRIMARY SOURCE QUOTE ── */
+  .src-quote {
+    margin: 0.9rem 0; padding: 0.9rem 1.1rem 0.9rem 1.4rem;
+    border-left: 3px solid var(--crimson); background: var(--parchment); border-radius: 0 6px 6px 0;
+  }
+  .src-quote.gold-q { border-left-color: var(--gold-dark); }
+  .src-quote.teal-q { border-left-color: var(--teal); }
+  .src-quote blockquote {
+    font-family: 'Courier Prime', monospace; font-style: italic;
+    font-size: 0.84rem; line-height: 1.65; color: var(--ink); margin-bottom: 0.3rem;
+  }
+  .src-quote cite {
+    font-size: 0.7rem; color: var(--ink-light); font-style: normal;
+    font-family: 'Source Sans 3', sans-serif; letter-spacing: 0.04em;
+  }
+
+  /* ── DATA PILLS ── */
+  .data-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 0.9rem 0; }
+  .d-pill {
+    background: var(--parchment-dark); border: 1px solid var(--border);
+    border-radius: 8px; padding: 0.6rem 1rem; flex: 1; min-width: 120px;
+  }
+  .d-num {
+    font-family: 'Playfair Display', serif; font-size: 1.35rem;
+    font-weight: 700; color: var(--navy); line-height: 1; margin-bottom: 0.18rem;
+  }
+  .d-lbl { font-size: 0.73rem; color: var(--ink-light); line-height: 1.4; }
+
+  /* ── MECH LIST ── */
+  .m-list { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; margin: 0.7rem 0; }
+  .m-list li { display: flex; gap: 0.7rem; align-items: flex-start; font-size: 0.86rem; line-height: 1.55; color: var(--ink-mid); }
+  .m-num {
+    flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%;
+    background: var(--navy); color: white; font-family: 'Courier Prime', monospace;
+    font-size: 0.68rem; display: flex; align-items: center; justify-content: center; margin-top: 1px;
+  }
+  .m-num.tc { background: var(--teal); }
+  .m-num.cr { background: var(--crimson); }
+  .m-num.go { background: var(--gold-dark); }
+  .m-num.sg { background: var(--sage); }
+  .m-txt strong { color: var(--navy); }
+
+  /* ── ANSWER BOX ── */
+  .a-box {
+    background: var(--navy); color: white; border-radius: 10px;
+    padding: 1.3rem 1.6rem; margin: 1.1rem 0; position: relative; overflow: hidden;
+  }
+  .a-box::before {
+    content: '✦'; position: absolute; right: 1.4rem; top: 1.1rem;
+    font-size: 1.3rem; color: var(--gold); opacity: 0.4;
+  }
+  .a-label {
+    font-family: 'Courier Prime', monospace; font-size: 0.66rem;
+    letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold-bright); margin-bottom: 0.5rem;
+  }
+  .a-box p { font-size: 0.9rem; line-height: 1.65; color: rgba(255,255,255,0.87); }
+  .a-box strong { color: white; }
+
+  /* ── COMPARE TABLE ── */
+  .c-table { width: 100%; border-collapse: collapse; font-size: 0.81rem; margin: 0.75rem 0; }
+  .c-table th {
+    background: var(--navy); color: white; padding: 0.55rem 0.85rem;
+    text-align: left; font-weight: 600; font-size: 0.75rem; letter-spacing: 0.04em;
+  }
+  .c-table th:first-child { border-radius: 6px 0 0 0; }
+  .c-table th:last-child  { border-radius: 0 6px 0 0; }
+  .c-table td {
+    padding: 0.55rem 0.85rem; border-bottom: 1px solid var(--border);
+    vertical-align: top; line-height: 1.5; color: var(--ink-mid);
+  }
+  .c-table tr:last-child td { border-bottom: none; }
+  .c-table tr:nth-child(even) td { background: var(--parchment); }
+  .c-table td strong { color: var(--ink); }
+
+  /* ── BRIDGE / WRITE BOX ── */
+  .bridge-box {
+    background: var(--crimson); color: white; border-radius: 10px;
+    padding: 1.3rem 1.6rem; margin: 1.1rem 0;
+  }
+  .bridge-lbl {
+    font-family: 'Courier Prime', monospace; font-size: 0.66rem;
+    letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold-bright); margin-bottom: 0.65rem;
+  }
+  .bridge-box ol { padding-left: 1.1rem; display: flex; flex-direction: column; gap: 0.45rem; }
+  .bridge-box li { font-size: 0.89rem; line-height: 1.6; color: rgba(255,255,255,0.9); }
+  .write-field {
+    width: 100%; min-height: 110px; margin-top: 0.75rem;
+    background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 6px; padding: 0.7rem 0.9rem; color: white;
+    font-family: 'Source Sans 3', sans-serif; font-size: 0.88rem;
+    resize: vertical; outline: none; transition: border-color 0.2s;
+  }
+  .write-field::placeholder { color: rgba(255,255,255,0.36); }
+  .write-field:focus { border-color: var(--gold-bright); }
+  .char-count {
+    font-family: 'Courier Prime', monospace; font-size: 0.64rem;
+    color: rgba(255,255,255,0.38); text-align: right; margin-top: 0.3rem;
+    transition: color 0.2s;
+  }
+  .char-count.ready { color: var(--gold-bright); }
+
+  /* ── SUBMIT ROW ── */
+  .submit-row { display: flex; align-items: center; gap: 1rem; margin-top: 0.8rem; flex-wrap: wrap; }
+
+  /* ── AI FEEDBACK PANEL ── */
+  .ai-panel { display: none; margin-top: 1.3rem; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 24px rgba(26,39,68,0.22); animation: fadeIn 0.4s ease; }
+  .ai-panel.visible { display: block; }
+  .ai-head {
+    background: #0d1a2e; padding: 0.8rem 1.3rem;
+    display: flex; align-items: center; gap: 0.7rem;
+    border-bottom: 2px solid var(--gold-bright);
+  }
+  .ai-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--gold-bright); animation: pulse 1.8s ease infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.45;transform:scale(0.65);} }
+  .ai-dot.done { animation: none; background: var(--teal); }
+  .ai-title { font-family: 'Courier Prime', monospace; font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold-bright); }
+  .ai-sub { font-size: 0.7rem; color: rgba(255,255,255,0.4); margin-left: auto; font-style: italic; }
+  .ai-body { background: #14243c; padding: 1.3rem 1.5rem; }
+  .ai-stream { font-family: 'Source Sans 3', sans-serif; font-size: 0.87rem; line-height: 1.75; color: rgba(255,255,255,0.87); min-height: 40px; }
+
+  /* Criteria blocks */
+  .crit-block { margin: 0.8rem 0; padding: 0.7rem 1rem; border-radius: 6px; border-left: 3px solid; font-size: 0.84rem; line-height: 1.6; }
+  .crit-block.pass    { border-color: var(--teal); background: rgba(26,107,114,0.1); }
+  .crit-block.partial { border-color: var(--amber); background: rgba(201,122,16,0.08); }
+  .crit-block.miss    { border-color: var(--crimson); background: rgba(139,28,63,0.08); }
+  .crit-lbl { font-family: 'Courier Prime', monospace; font-size: 0.63rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; margin-bottom: 0.32rem; }
+  .crit-block.pass    .crit-lbl { color: var(--teal-light); }
+  .crit-block.partial .crit-lbl { color: var(--amber); }
+  .crit-block.miss    .crit-lbl { color: var(--crimson-light); }
+  .crit-block p { color: rgba(255,255,255,0.8); }
+
+  /* Score row */
+  .score-row { display: flex; align-items: center; gap: 1rem; margin-top: 1rem; padding-top: 0.9rem; border-top: 1px solid rgba(255,255,255,0.08); }
+  .score-lbl { font-family: 'Courier Prime', monospace; font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.45); white-space: nowrap; }
+  .score-bar-bg { flex: 1; height: 6px; background: rgba(255,255,255,0.08); border-radius: 3px; overflow: hidden; }
+  .score-bar-fill { height: 100%; border-radius: 3px; transition: width 1s cubic-bezier(0.4,0,0.2,1) 0.3s; }
+  .score-num { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 700; white-space: nowrap; min-width: 55px; text-align: right; }
+
+  /* Shimmer */
+  .shimmer { display: flex; flex-direction: column; gap: 0.55rem; }
+  .sh-line { height: 11px; border-radius: 4px; background: linear-gradient(90deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.1) 50%, rgba(255,255,255,0.04) 100%); background-size: 200% 100%; animation: shim 1.4s ease infinite; }
+  @keyframes shim { 0%{background-position:-200% 0;} 100%{background-position:200% 0;} }
+  .sh-line:nth-child(2){width:78%;animation-delay:.15s;}
+  .sh-line:nth-child(3){width:91%;animation-delay:.3s;}
+  .sh-line:nth-child(4){width:62%;animation-delay:.45s;}
+
+  .retry-row { display: flex; gap: 0.7rem; margin-top: 0.9rem; flex-wrap: wrap; }
+  .ai-disc { font-size: 0.7rem; color: rgba(255,255,255,0.3); font-style: italic; margin-top: 0.65rem; line-height: 1.5; }
+
+  /* ── NAV ── */
+  .nav-row { display: flex; justify-content: space-between; align-items: center; margin-top: 1.5rem; gap: 1rem; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    padding: 0.6rem 1.3rem; border-radius: 6px;
+    font-family: 'Source Sans 3', sans-serif; font-size: 0.84rem; font-weight: 600;
+    cursor: pointer; border: none; transition: all 0.18s; letter-spacing: 0.02em;
+  }
+  .btn-nav  { background: var(--navy); color: white; }
+  .btn-nav:hover { background: var(--navy-light); }
+  .btn-back { background: transparent; color: var(--ink-mid); border: 1.5px solid var(--border); }
+  .btn-back:hover { border-color: var(--navy-mid); color: var(--navy); }
+  .btn-gold { background: var(--gold-bright); color: var(--navy); }
+  .btn-gold:hover { background: var(--gold-dark); color: white; }
+  .btn-teal { background: var(--teal); color: white; }
+  .btn-teal:hover { background: var(--teal-light); }
+  .btn-sm { padding: 0.42rem 0.9rem; font-size: 0.77rem; }
+  .btn:disabled { opacity: 0.32; cursor: default; pointer-events: none; }
+
+  .hidden { display: none !important; }
+  .text-sm { font-size: 0.78rem; color: var(--ink-light); line-height: 1.5; }
+
+  /* ── API KEY PROMPT ── */
+  .key-overlay {
+    position: fixed; inset: 0; background: rgba(10,15,30,0.92);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 9999; padding: 1.5rem;
+  }
+  .key-overlay.hidden { display: none; }
+  .key-box {
+    background: #1A2744; border: 2px solid #C9A84C;
+    border-radius: 12px; padding: 2rem; max-width: 480px; width: 100%;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.5);
+  }
+  .key-box h2 { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: #f0ece0; margin-bottom: 0.4rem; }
+  .key-box p { font-size: 0.83rem; color: rgba(255,255,255,0.6); line-height: 1.55; margin-bottom: 1.1rem; }
+  .key-input {
+    width: 100%; padding: 0.65rem 0.9rem; border-radius: 6px;
+    border: 1.5px solid rgba(201,168,76,0.35); background: rgba(255,255,255,0.07);
+    color: white; font-family: 'Courier New', monospace; font-size: 0.82rem;
+    outline: none; margin-bottom: 0.75rem; transition: border-color 0.2s;
+  }
+  .key-input:focus { border-color: #C9A84C; }
+  .key-input::placeholder { color: rgba(255,255,255,0.3); }
+  .key-error { font-size: 0.75rem; color: #e06070; margin-bottom: 0.6rem; display: none; }
+  .key-note { font-size: 0.72rem; color: rgba(255,255,255,0.3); font-style: italic; margin-top: 0.6rem; line-height: 1.5; }
+
+</style>
+</head>
+<body>
+
+<!-- ── API KEY PROMPT OVERLAY ── -->
+<div class="key-overlay" id="keyOverlay">
+  <div class="key-box">
+    <h2>Instructor Setup</h2>
+    <p>Enter your Anthropic API key to enable AI feedback on Step 8. The key is stored in memory only — never saved to this file or transmitted anywhere except the Anthropic API.</p>
+    <input class="key-input" id="keyInput" type="password" placeholder="sk-ant-api03-..." autocomplete="off" />
+    <div class="key-error" id="keyError">Invalid key format. Should start with sk-ant-</div>
+    <button class="btn btn-gold" style="width:100%;" onclick="activateKey()">Activate AI Feedback</button>
+    <p class="key-note">This prompt appears once per session. Refresh the page to re-enter. Enter the key yourself before projecting to class, or share it with students directly.</p>
+  </div>
+</div>
+
+
+<header>
+  <div class="header-eyebrow">HIST 1700 · Module 7.2 · The Roaring Twenties</div>
+  <h1>The Jazz Age:<br><em>Liberation, Backlash, or Both?</em></h1>
+  <p>Consumer Revolution · New Woman · Harlem Renaissance · Prohibition · Scopes Trial · Black Tuesday</p>
+  <div class="step-dots" id="stepDots"></div>
+</header>
+
+<div class="framing-bar">
+  <p><strong>Framing question:</strong> Was the 1920s a decade of liberation or a decade of backlash — or were those the same thing, depending entirely on who you were?</p>
+</div>
+
+<div class="progress-wrap">
+  <span class="progress-label">Progress</span>
+  <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressFill"></div></div>
+  <span class="step-counter" id="stepCounter">Step 1 of 8</span>
+</div>
+
+<main>
+
+<!-- ══════════ STEP 1 — The Contradiction ══════════ -->
+<div class="step active" id="step-1">
+  <div class="q-banner">
+    <div class="q-label">Step 1 · The Central Contradiction</div>
+    <p>How can the same decade produce Louis Armstrong and the KKK's revival? Jazz clubs and Prohibition? The Harlem Renaissance and the Tulsa Race Massacre?</p>
+  </div>
+  <div class="c-panel">
+    <div class="s-head"><span class="dot-mark dm-crimson"></span>The decade of contradictions</div>
+    <p class="bt">The 1920s are often taught as a celebration — prosperity, freedom, jazz, flappers, Hollywood. That story is real. It is also incomplete. The same decade that produced the Harlem Renaissance produced the Ku Klux Klan's largest-ever membership: <strong>four to five million Americans</strong> by 1924. The same constitutional moment that gave women the vote (19th Amendment) also gave the country Prohibition (18th Amendment) — one expanding freedom, one restricting it.</p>
+    <p class="bt">Historians call this a decade of <strong>competing modernities</strong>: every liberating force triggered a defensive reaction, often simultaneously, often from people who saw themselves as patriots defending America rather than retreating from it.</p>
+
+    <div class="data-row">
+      <div class="d-pill"><div class="d-num">4–5M</div><div class="d-lbl">KKK members at peak, 1924 — same years as Harlem Renaissance</div></div>
+      <div class="d-pill"><div class="d-num">60%</div><div class="d-lbl">American homes with automobile by 1929 — transforming work, leisure, and identity</div></div>
+      <div class="d-pill"><div class="d-num">1921</div><div class="d-lbl">Tulsa Race Massacre — "Black Wall Street" destroyed during the Jazz Age's height</div></div>
+      <div class="d-pill"><div class="d-num">300</div><div class="d-lbl">Speakeasies in New York City by 1927 — Prohibition's unintended consequence</div></div>
+    </div>
+
+    <div class="s-head mt2"><span class="dot-mark dm-gold"></span>Before we go further — which framing fits your first instinct?</div>
+    <div class="card-grid" id="q1-cards">
+      <div class="c-card" onclick="pick1(this,'lib')">
+        <div class="c-tag">Position A</div>
+        <div class="c-title">Decade of liberation</div>
+        <div class="c-desc">The 1920s were fundamentally about freedom expanding — women voting, Black culture flourishing, consumer abundance democratizing American life.</div>
+        <div class="c-badge">—</div>
+      </div>
+      <div class="c-card" onclick="pick1(this,'back')">
+        <div class="c-tag">Position B</div>
+        <div class="c-title">Decade of backlash</div>
+        <div class="c-desc">The defining story is fear and resistance — Prohibition, immigration restriction, KKK revival, anti-evolution laws. The "roaring" was really a rearguard action.</div>
+        <div class="c-badge">—</div>
+      </div>
+      <div class="c-card" onclick="pick1(this,'both')">
+        <div class="c-tag">Position C · Strongest ✦</div>
+        <div class="c-title">Depends who you were</div>
+        <div class="c-desc">Both are true simultaneously — but which one you experienced depended entirely on your race, class, gender, and geography. The decade had no single story.</div>
+        <div class="c-badge">—</div>
+      </div>
+    </div>
+    <div class="reveal red" id="r1-lib">
+      <div class="reveal-lbl">Partial — here's the complication</div>
+      <p>The liberation narrative is real but racially bounded. The consumer revolution largely excluded Black Americans through segregation and discriminatory lending. The 19th Amendment was formally universal but effectively restricted for Black women in the South through Jim Crow voter suppression. "Liberation" in the 1920s came with an asterisk that the textbook version rarely shows.</p>
+    </div>
+    <div class="reveal amber" id="r1-back">
+      <div class="reveal-lbl">Closer — but it misses something</div>
+      <p>The backlash narrative is powerful and well-documented. But it underweights what was genuinely transformative: the Harlem Renaissance produced lasting art and intellectual frameworks that outlasted the decade. Women's suffrage was real. Jazz became a global cultural force despite — or because of — the resistance. Backlash alone doesn't explain why the decade still matters.</p>
+    </div>
+    <div class="reveal" id="r1-both">
+      <div class="reveal-lbl">Strongest framing ✦</div>
+      <p>The historian's move here is to resist the single-story framework entirely. A wealthy white woman in New York in 1925 and a Black man in Tulsa in 1921 were living in structurally different Americas, even though we call it the same decade. <strong>Positionality — who you were, where you were, what resources you had access to — determined whether the 1920s was your best decade or one of your worst.</strong> That insight is what makes this decade analytically rich rather than just historically interesting.</p>
+    </div>
+  </div>
+  <div class="nav-row">
+    <button class="btn btn-back" disabled>← Back</button>
+    <button class="btn btn-nav" onclick="goTo(2)">Consumer Revolution →</button>
+  </div>
+</div>
+
+<!-- ══════════ STEP 2 — Consumer Revolution ══════════ -->
+<div class="step" id="step-2">
+  <div class="q-banner teal-top">
+    <div class="q-label">Step 2 · The Consumer Revolution</div>
+    <p>The automobile, radio, and cinema didn't just change what Americans bought — they changed how Americans understood themselves. What is that argument, and does it hold?</p>
+  </div>
+  <div class="c-panel">
+    <div class="s-head"><span class="dot-mark dm-teal"></span>Technology as identity</div>
+    <p class="bt">Between 1910 and 1929, automobile ownership rose from under 500,000 to <strong>26 million registered vehicles</strong>. Radio went from zero to <strong>12 million households</strong> by 1930. Hollywood produced over 800 films per year by the late 1920s. These weren't just consumer products — they were <strong>infrastructure for a new kind of American selfhood</strong>: mobile, image-conscious, nationally connected, and defined increasingly by what you owned rather than what you produced.</p>
+    <p class="bt">Advertising rose to meet this moment. The 1920s saw the birth of modern psychological advertising — not "this product is useful" but "this product makes you someone." Edward Bernays, Freud's nephew, pioneered the use of desire and anxiety to sell consumer goods. The result was an economy built on <strong>credit, aspiration, and spending rather than saving</strong> — a structural condition that quietly assembled the conditions for 1929.</p>
+
+    <div class="s-head mt2"><span class="dot-mark dm-crimson"></span>The critical question — who was included?</div>
+    <div class="card-grid" id="q2-cards">
+      <div class="c-card" onclick="pick2(this,'all')">
+        <div class="c-tag">Claim A</div>
+        <div class="c-title">Consumer culture democratized America</div>
+        <div class="c-desc">Mass production made cars and radios affordable for working-class families for the first time. The Model T was built specifically to be a car for everyone.</div>
+        <div class="c-badge">—</div>
+      </div>
+      <div class="c-card" onclick="pick2(this,'excl')">
+        <div class="c-tag">Claim B</div>
+        <div class="c-title">Consumer culture deepened inequality</div>
+        <div class="c-desc">Credit-based consumption trapped working families in debt. Segregation excluded Black Americans from most consumer markets. "Everyone" meant white working-class families, at best.</div>
+        <div class="c-badge">—</div>
+      </div>
+      <div class="c-card" onclick="pick2(this,'both')">
+        <div class="c-tag">Claim C · Strongest ✦</div>
+        <div class="c-title">Both — simultaneously</div>
+        <div class="c-desc">Consumer culture expanded access for some while structurally excluding others, and built a credit-based economy whose fragility would be catastrophic for everyone by 1929.</div>
+        <div class="c-badge">—</div>
+      </div>
+    </div>
+    <div class="reveal red" id="r2-all">
+      <div class="reveal-lbl">Oversimplified — here's why</div>
+      <p>The Model T democratization story is real but racially bounded. Discriminatory auto dealership practices, segregated suburbs, and the lack of Black access to GI benefits and credit meant the consumer revolution was substantially a white working-class story. The Greenwood district in Tulsa — destroyed in 1921 — was evidence that Black Americans built their own consumer economy precisely because they were excluded from the mainstream one.</p>
+    </div>
+    <div class="reveal amber" id="r2-excl">
+      <div class="reveal-lbl">Strong — but incomplete</div>
+      <p>The exclusion argument is well-supported. But it risks understating the genuine transformation for working-class white families who did gain access to automobiles, radios, and cinema for the first time. The analytical challenge is holding both truths: real democratization AND real structural exclusion, operating simultaneously within the same economy.</p>
+    </div>
+    <div class="reveal" id="r2-both">
+      <div class="reveal-lbl">Strongest claim ✦</div>
+      <p>Consumer culture in the 1920s was <strong>selectively democratizing</strong> — expanding access for some while encoding exclusion for others, and building structural fragility (credit, speculation, overproduction) that would collapse on everyone in 1929. The Great Depression didn't arrive from outside the prosperity of the 1920s. It was <strong>manufactured by it.</strong></p>
+    </div>
+  </div>
+  <div class="nav-row">
+    <button class="btn btn-back" onclick="goTo(1)">← Back</button>
+    <button class="btn btn-nav" onclick="goTo(3)">New Woman & Harlem Renaissance →</button>
+  </div>
+</div>
+
+<!-- ══════════ STEP 3 — New Woman & Harlem Renaissance ══════════ -->
+<div class="step" id="step-3">
+  <div class="q-banner">
+    <div class="q-label">Step 3 · Two Revolutions, One Decade</div>
+    <p>The New Woman and the Harlem Renaissance both challenged American identity from different angles. What were they actually claiming — and what were their limits?</p>
+  </div>
+  <div class="c-panel">
+    <div class="s-head"><span class="dot-mark dm-crimson"></span>The New Woman</div>
+    <p class="bt">The 19th Amendment (1920) was the legal breakthrough, but the cultural revolution ran deeper. The "flapper" — short hair, raised hemlines, jazz clubs, cigarettes in public, economic independence — was a <strong>visible performance of a new female selfhood</strong> that defied Victorian domesticity. But flappers were largely young, urban, and middle-class white women. The New Woman narrative obscures how little changed for working-class women, rural women, or Black women navigating a Jim Crow system that made the 19th Amendment largely theoretical for millions.</p>
+
+    <div class="s-head mt2"><span class="dot-mark dm-teal"></span>The Harlem Renaissance — Alain Locke's argument</div>
+    <div class="src-quote teal-q">
+      <blockquote>"The younger generation is vibrant with a new psychology; the new spirit is awake in the masses... In Harlem, Negro life is seizing upon its first chances for group expression and self-determination."</blockquote>
+      <cite>— Alain Locke, The New Negro (1925)</cite>
+    </div>
+    <p class="bt">Locke's argument was that Black Americans were not simply responding to white racism — they were constructing a new cultural identity from within. Harlem became the laboratory: Langston Hughes, Zora Neale Hurston, Duke Ellington, Louis Armstrong. The claim was that <strong>cultural excellence could dismantle racial inferiority arguments</strong> more effectively than direct political confrontation — a strategy that was both powerful and contested within the Black community itself.</p>
+
+    <div class="s-head mt2"><span class="dot-mark dm-gold"></span>Evaluate Locke's strategy</div>
+    <div class="card-grid" id="q3-cards">
+      <div class="c-card" onclick="pick3(this,'eff')">
+        <div class="c-tag">Evaluation A</div>
+        <div class="c-title">Effective strategy</div>
+        <div class="c-desc">Cultural excellence created lasting art, international recognition, and a foundation for civil rights mobilization that political organizing alone couldn't have built.</div>
+        <div class="c-badge">—</div>
+      </div>
+      <div class="c-card" onclick="pick3(this,'lim')">
+        <div class="c-tag">Evaluation B</div>
+        <div class="c-title">Strategy had serious limits</div>
+        <div class="c-desc">White audiences consumed Black art while maintaining segregation. Cultural achievement didn't prevent the Tulsa massacre or stop Jim Crow. Art alone couldn't change law.</div>
+        <div class="c-badge">—</div>
+      </div>
+      <div class="c-card" onclick="pick3(this,'both')">
+        <div class="c-tag">Evaluation C · Strongest ✦</div>
+        <div class="c-title">Effective and limited — for structural reasons</div>
+        <div class="c-desc">The strategy was both effective and constrained — not because Locke was naive, but because he was working within the only space available given the political constraints Black Americans faced.</div>
+        <div class="c-badge">—</div>
+      </div>
+    </div>
+    <div class="reveal amber" id="r3-eff">
+      <div class="reveal-lbl">Partial — what it misses</div>
+      <p>The lasting cultural achievements are undeniable. But "effective" at what? The Harlem Renaissance didn't prevent Black disenfranchisement, didn't stop the KKK, and didn't end segregation. If the standard is cultural production, it succeeded. If the standard is political equality in the 1920s, the results were limited. Specify what the strategy was optimized for before evaluating its effectiveness.</p>
+    </div>
+    <div class="reveal amber" id="r3-lim">
+      <div class="reveal-lbl">Strong — but incomplete</div>
+      <p>The limits are real and well-documented. But this evaluation risks judging the strategy against a standard it wasn't designed to meet in the short term. Locke was building cultural infrastructure — which did become the foundation for later civil rights mobilization. The Harlem Renaissance didn't produce immediate legal change; it produced the intellectual and artistic frameworks that made later arguments possible.</p>
+    </div>
+    <div class="reveal" id="r3-both">
+      <div class="reveal-lbl">Strongest evaluation ✦</div>
+      <p>Locke's strategy was calibrated to the constraints Black Americans faced: direct political confrontation was violently suppressed (see: Tulsa, 1921). Cultural production was the space available. The historian's move is to ask <strong>not "was this the right strategy?" but "what does the strategy reveal about the political conditions that made it necessary?"</strong> The Harlem Renaissance is evidence of both Black creativity and white political restriction — simultaneously.</p>
+    </div>
+  </div>
+  <div class="nav-row">
+    <button class="btn btn-back" onclick="goTo(2)">← Back</button>
+    <button class="btn btn-nav" onclick="goTo(4)">Prohibition & Moral Order →</button>
+  </div>
+</div>
+
+<!-- ══════════ STEP 4 — Prohibition & Moral Order ══════════ -->
+<div class="step" id="step-4">
+  <div class="q-banner gold-top">
+    <div class="q-label">Step 4 · Prohibition & The Limits of Law</div>
+    <p>The 18th Amendment was passed through democratic process by a constitutional supermajority. It failed spectacularly within a decade. What does that tell us about the relationship between law, morality, and behavior?</p>
+  </div>
+  <div class="c-panel">
+    <div class="s-head"><span class="dot-mark dm-gold"></span>The paradox of legislated morality</div>
+    <p class="bt">Prohibition (1920–1933) is one of American history's clearest case studies in <strong>unintended consequences</strong>. The 18th Amendment was supported by a genuine coalition: temperance reformers, women's rights advocates who saw alcohol as a cause of domestic violence, Protestant moral reformers, and Progressive Era policymakers who believed science and law could engineer social improvement.</p>
+    <p class="bt">What they produced instead: organized crime at industrial scale (Al Capone's Chicago operation grossed $60 million annually — $1 billion today), <strong>300+ speakeasies in New York City alone</strong>, widespread police corruption, and a generational erosion of respect for law itself. Prohibition didn't stop drinking — it restructured who profited from it.</p>
+
+    <div class="s-head mt2"><span class="dot-mark dm-navy"></span>Three causal arguments — which is most defensible?</div>
+    <div class="card-grid" id="q4-cards">
+      <div class="c-card" onclick="pick4(this,'naive')">
+        <div class="c-tag">Argument A</div>
+        <div class="c-title">Prohibition failed because it was wrong</div>
+        <div class="c-desc">Government has no business legislating what adults choose to consume. Prohibition failed because it violated individual liberty — the law was illegitimate from the start.</div>
+        <div class="c-badge">—</div>
+      </div>
+      <div class="c-card" onclick="pick4(this,'impl')">
+        <div class="c-tag">Argument B</div>
+        <div class="c-title">Prohibition failed because of poor implementation</div>
+        <div class="c-desc">The Volstead Act was underfunded and inconsistently enforced. Better enforcement mechanisms and more resources could have made it work.</div>
+        <div class="c-badge">—</div>
+      </div>
+      <div class="c-card" onclick="pick4(this,'struct')">
+        <div class="c-tag">Argument C · Strongest ✦</div>
+        <div class="c-title">Prohibition failed for structural reasons</div>
+        <div class="c-desc">Law cannot sustainably prohibit behavior that a large portion of the population refuses to stop. When law and widespread behavior diverge, the law — not the behavior — eventually yields.</div>
+        <div class="c-badge">—</div>
+      </div>
+    </div>
+    <div class="reveal red" id="r4-naive">
+      <div class="reveal-lbl">Weak argument — here's why</div>
+      <p>The individual liberty argument is a political position, not a historical explanation. Historians don't evaluate whether laws should exist — they analyze why they succeed or fail. Moreover, the same logic would undermine child labor laws, food safety regulations, and civil rights legislation. The question "was this law legitimate?" is different from "why did this law fail?" Don't confuse them.</p>
+    </div>
+    <div class="reveal amber" id="r4-impl">
+      <div class="reveal-lbl">Partial — but misses the deeper problem</div>
+      <p>Implementation failures were real — 1,500 federal agents enforcing a law across a continent was absurd. But the deeper problem wasn't resource allocation: it was that millions of Americans had no intention of complying regardless of enforcement. Even perfectly enforced, Prohibition faced a compliance crisis that couldn't be solved by adding agents. The structural problem was the law outpacing social consensus.</p>
+    </div>
+    <div class="reveal" id="r4-struct">
+      <div class="reveal-lbl">Strongest argument ✦</div>
+      <p>The structural argument is what historians call the <strong>law-behavior gap</strong>: when legislation requires behavior change that a large portion of the population refuses to adopt, the law generates evasion, corruption, and organized crime rather than compliance. Prohibition is the clearest American case study. <strong>The contemporary parallel question: which current laws are on the same collision course with widespread behavior?</strong> Drug policy, immigration enforcement, and digital copyright law are all candidates.</p>
+    </div>
+  </div>
+  <div class="nav-row">
+    <button class="btn btn-back" onclick="goTo(3)">← Back</button>
+    <button class="btn btn-nav" onclick="goTo(5)">Scopes Trial →</button>
+  </div>
+</div>
+
+<!-- ══════════ STEP 5 — Scopes Trial ══════════ -->
+<div class="step" id="step-5">
+  <div class="q-banner">
+    <div class="q-label">Step 5 · Science, Faith & the Scopes Trial</div>
+    <p>The Dayton, Tennessee courtroom in 1925 was a stage for something much larger than one teacher's biology lesson. What was actually on trial?</p>
+  </div>
+  <div class="c-panel">
+    <div class="s-head"><span class="dot-mark dm-crimson"></span>What the Scopes Trial was really about</div>
+    <p class="bt">John Scopes was a 24-year-old substitute teacher charged with teaching evolution in violation of Tennessee's Butler Act (1925). The trial became a national spectacle partly because of its legal teams — William Jennings Bryan (three-time Democratic presidential candidate, populist champion) prosecuting, and Clarence Darrow (the era's most famous defense attorney) defending. <strong>H.L. Mencken covered it for the Baltimore Sun and turned it into a cultural referendum on modernity.</strong></p>
+
+    <div class="src-quote">
+      <blockquote>"We are not going to be permitted to search for truth? We are going to dictate by statute what shall be taught in our schools? It is bigotry for public schools to teach only one religion or one version of religion."</blockquote>
+      <cite>— Clarence Darrow, Scopes Trial defense, 1925</cite>
+    </div>
+
+    <p class="bt">Scopes was convicted and fined $100. The conviction was later overturned on a technicality. But the legal outcome missed the point: the trial exposed a <strong>deep fault line between urban, modernizing, secular America and rural, traditional, religious America</strong> — a divide that is not resolved in 1925 and is not resolved today.</p>
+
+    <div class="s-head mt2"><span class="dot-mark dm-teal"></span>The deeper analytical question</div>
+    <div class="card-grid" id="q5-cards">
+      <div class="c-card" onclick="pick5(this,'sci')">
+        <div class="c-tag">Reading A</div>
+        <div class="c-title">Science vs. ignorance</div>
+        <div class="c-desc">The trial was a confrontation between modern science and religious fundamentalism. The outcome of history — evolution is scientific consensus — settles the question.</div>
+        <div class="c-badge">—</div>
+      </div>
+      <div class="c-card" onclick="pick5(this,'power')">
+        <div class="c-tag">Reading B · Strongest ✦</div>
+        <div class="c-title">A fight over who defines truth in public institutions</div>
+        <div class="c-desc">The real question wasn't whether evolution was true — it was who had the authority to determine what got taught in publicly funded schools in a democratic society.</div>
+        <div class="c-badge">—</div>
+      </div>
+      <div class="c-card" onclick="pick5(this,'cult')">
+        <div class="c-tag">Reading C</div>
+        <div class="c-title">Urban vs. rural cultural conflict</div>
+        <div class="c-desc">The trial was fundamentally a proxy war between modernizing urban America and traditional rural America — science and religion were just the surface issue.</div>
+        <div class="c-badge">—</div>
+      </div>
+    </div>
+    <div class="reveal amber" id="r5-sci">
+      <div class="reveal-lbl">Partially right — but historically limited</div>
+      <p>The scientific question was settled by scientific consensus — that's not what historians analyze. What matters historically is why the trial happened, what it revealed about American society, and why the same arguments recur in contemporary debates about school curricula, textbook selection, and public education funding. "Science won" is an endpoint, not an analysis.</p>
+    </div>
+    <div class="reveal" id="r5-power">
+      <div class="reveal-lbl">Strongest reading ✦</div>
+      <p>The Scopes Trial was a fight over <strong>epistemic authority</strong> — who gets to define what counts as knowledge in publicly funded institutions. That question is not settled by the scientific consensus on evolution. It resurfaces in every contemporary debate about sex education, AP history curricula, book banning, and critical race theory in schools. <strong>The 1925 courtroom in Dayton is the same argument — same structure, different surface content — happening right now in school board meetings across the country.</strong></p>
+    </div>
+    <div class="reveal amber" id="r5-cult">
+      <div class="reveal-lbl">Strong — but slightly too reductive</div>
+      <p>The urban-rural divide is a real and important frame. But "proxy war" risks making the religious argument less serious than it was. Bryan was not ignorant — he was articulating a genuine fear that Darwinian science, applied to social policy (Social Darwinism), justified inequality and imperialism. His concern had intellectual substance, even if his target (evolution in schools) was misplaced. The conflict was real, not just symbolic.</p>
+    </div>
+  </div>
+  <div class="nav-row">
+    <button class="btn btn-back" onclick="goTo(4)">← Back</button>
+    <button class="btn btn-nav" onclick="goTo(6)">The Road to Black Tuesday →</button>
+  </div>
+</div>
+
+<!-- ══════════ STEP 6 — Black Tuesday ══════════ -->
+<div class="step" id="step-6">
+  <div class="q-banner sage-top">
+    <div class="q-label">Step 6 · Black Tuesday & Structural Fragility</div>
+    <p>The 1929 crash didn't arrive from outside the prosperity of the 1920s. It was manufactured by it. What were the structural conditions — and what do they look like today?</p>
+  </div>
+  <div class="c-panel">
+    <div class="s-head"><span class="dot-mark dm-sage"></span>How the crash was built</div>
+    <ul class="m-list">
+      <li><div class="m-num sg">1</div><div class="m-txt"><strong>Speculation without regulation.</strong> Stock market participation expanded dramatically in the 1920s — but on margin (borrowed money). By 1929, investors could buy stocks with as little as 10% down, borrowing the rest. When prices fell, margin calls wiped out fortunes in hours.</div></li>
+      <li><div class="m-num sg">2</div><div class="m-txt"><strong>Overproduction and underconsumption.</strong> American factories produced more goods than Americans could afford to buy — even with credit. The consumer economy was structurally dependent on perpetually increasing debt.</div></li>
+      <li><div class="m-num sg">3</div><div class="m-txt"><strong>Agricultural depression already underway.</strong> Farm prices collapsed in the early 1920s after wartime demand disappeared. Rural America was already in depression while cities celebrated. The "Roaring Twenties" was geographically uneven.</div></li>
+      <li><div class="m-num sg">4</div><div class="m-txt"><strong>Bank fragility.</strong> Thousands of small banks held inadequate reserves and no federal deposit insurance. When the crash came, bank runs destroyed savings that had nothing to do with the stock market.</div></li>
+    </ul>
+
+    <div class="s-head mt2"><span class="dot-mark dm-navy"></span>The past-to-present question</div>
+    <div class="a-box">
+      <div class="a-label">The analytical bridge ✦</div>
+      <p>Which structural conditions from the 1920s do you recognize in the present economy? Margin trading still exists. Consumer credit has never been higher. Income inequality in 2024 matches 1928 levels. Regulatory gaps in financial markets persist. <strong>The question is not whether history repeats — it's whether the structural conditions that produced catastrophe once are recognizable before they produce it again.</strong></p>
+    </div>
+  </div>
+  <div class="nav-row">
+    <button class="btn btn-back" onclick="goTo(5)">← Back</button>
+    <button class="btn btn-nav" onclick="goTo(7)">Synthesis Table →</button>
+  </div>
+</div>
+
+<!-- ══════════ STEP 7 — Synthesis ══════════ -->
+<div class="step" id="step-7">
+  <div class="q-banner teal-top">
+    <div class="q-label">Step 7 · Synthesis</div>
+    <p>Six themes, one decade. What is the single analytical argument that connects all of them?</p>
+  </div>
+  <div class="c-panel">
+    <div class="s-head"><span class="dot-mark dm-teal"></span>The through-line</div>
+    <table class="c-table">
+      <thead>
+        <tr>
+          <th>Theme</th>
+          <th>The liberation argument</th>
+          <th>The backlash / limit argument</th>
+          <th>Who experienced which</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Consumer Revolution</strong></td>
+          <td>Mass production democratized ownership; new national culture</td>
+          <td>Credit built fragility; racial exclusion from most markets</td>
+          <td>White working/middle class vs. Black Americans, rural poor</td>
+        </tr>
+        <tr>
+          <td><strong>New Woman</strong></td>
+          <td>Suffrage, public visibility, economic independence for some</td>
+          <td>Limited to urban, middle-class white women; Jim Crow blocked Black women</td>
+          <td>Young urban white women vs. working-class, rural, Black women</td>
+        </tr>
+        <tr>
+          <td><strong>Harlem Renaissance</strong></td>
+          <td>Lasting cultural production; new Black intellectual identity</td>
+          <td>Didn't prevent Tulsa, segregation, or disenfranchisement</td>
+          <td>Opened doors culturally; political doors remained largely closed</td>
+        </tr>
+        <tr>
+          <td><strong>Prohibition</strong></td>
+          <td>Genuine social reform goal; reduced some domestic violence</td>
+          <td>Organized crime, corruption, law-behavior gap</td>
+          <td>Rural temperance communities vs. urban immigrants and working class</td>
+        </tr>
+        <tr>
+          <td><strong>Scopes Trial</strong></td>
+          <td>Defense of scientific authority in public education</td>
+          <td>Revealed deep fault line over epistemic authority — unresolved</td>
+          <td>Urban modernizers vs. rural traditionalists — conflict ongoing</td>
+        </tr>
+        <tr>
+          <td><strong>Black Tuesday</strong></td>
+          <td>Prosperity was real while it lasted for those who had access</td>
+          <td>Structurally manufactured; prosperity built on credit and speculation</td>
+          <td>Collapsed on everyone — but hit hardest those with fewest reserves</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="a-box">
+      <div class="a-label">The module's master claim ✦</div>
+      <p>The 1920s were not a decade of liberation OR backlash. They were a decade in which <strong>every liberating force generated a defensive reaction, and every expansion of access was racially and economically bounded.</strong> Which story you lived depended entirely on your positionality — and the structural fragilities built into the prosperity guaranteed that even the best version of the decade was temporary. <strong>The crash of 1929 was not bad luck. It was the structural consequence of the 1920s' own choices.</strong></p>
+    </div>
+  </div>
+  <div class="nav-row">
+    <button class="btn btn-back" onclick="goTo(6)">← Back</button>
+    <button class="btn btn-gold" onclick="goTo(8)">Step 3 Bridge + AI Feedback →</button>
+  </div>
+</div>
+
+<!-- ══════════ STEP 8 — AI Bridge ══════════ -->
+<div class="step" id="step-8">
+  <div class="q-banner gold-top">
+    <div class="q-label">Step 8 · Before You Leave Class · AI-Assisted Reflection</div>
+    <p>Write your Step 3 bridge note now. Submit for instant formative feedback from Claude before you go.</p>
+  </div>
+  <div class="c-panel">
+
+    <div class="bridge-box">
+      <div class="bridge-lbl">Step 3 bridge note — answer both prompts</div>
+      <ol>
+        <li><strong>Your position on the framing question in one sentence.</strong> Was the 1920s a decade of liberation, backlash, or both — and does your answer depend on positionality (who you were and where)? Take a specific, arguable stance.</li>
+        <li><strong>One piece of evidence from today's material that most challenged or complicated your initial instinct</strong> — a data point, a primary source quote, or a historical event that forced you to revise or qualify your position.</li>
+      </ol>
+      <textarea class="write-field" id="bridgeNote" placeholder="Write your bridge note here — your position on the 1920s paradox, then the specific evidence that challenged or complicated your thinking..." rows="6" oninput="updateCount()" onkeyup="updateCount()" onpaste="setTimeout(updateCount,50)"></textarea>
+      <div class="char-count" id="charCount">0 words — write at least 40 words to unlock feedback</div>
+      <div class="submit-row">
+        <button class="btn btn-gold" id="submitBtn" onclick="getFeedback()">✦ Get AI Feedback</button>
+        <span class="text-sm" style="color:rgba(255,255,255,0.42); font-style:italic;">Formative only — not graded or submitted to professor</span>
+      </div>
+    </div>
+
+    <!-- AI PANEL -->
+    <div class="ai-panel" id="aiPanel">
+      <div class="ai-head">
+        <div class="ai-dot" id="aiDot"></div>
+        <div class="ai-title">AI Formative Feedback · HIST 1700</div>
+        <div class="ai-sub">Powered by Claude · Not submitted to instructor</div>
+      </div>
+      <div class="ai-body">
+        <div id="shimmer" class="shimmer">
+          <div class="sh-line"></div><div class="sh-line"></div>
+          <div class="sh-line"></div><div class="sh-line"></div>
+        </div>
+        <div id="fbContent" class="ai-stream" style="display:none;"></div>
+        <div class="score-row hidden" id="scoreRow">
+          <span class="score-lbl">Readiness score</span>
+          <div class="score-bar-bg"><div class="score-bar-fill" id="scoreBar" style="width:0%;"></div></div>
+          <span class="score-num" id="scoreNum"></span>
+        </div>
+        <div class="retry-row hidden" id="retryRow">
+          <button class="btn btn-teal btn-sm" onclick="revise()">↺ Revise &amp; resubmit</button>
+          <button class="btn btn-back btn-sm" onclick="goTo(1)" style="border-color:rgba(255,255,255,0.15);color:rgba(255,255,255,0.5);">↺ Start over</button>
+        </div>
+        <p class="ai-disc hidden" id="aiDisc">This is formative, automated feedback generated by AI to help you develop your argument. It is not a grade and has not been submitted to your instructor.</p>
+      </div>
+    </div>
+
+    <div class="s-head mt2"><span class="dot-mark dm-teal"></span>What a strong Step 3 response looks like</div>
+    <ul class="m-list">
+      <li><div class="m-num tc">✓</div><div class="m-txt"><strong>Takes a specific, arguable position</strong> — not "both sides have merit" but an actual claim about the decade with a positionality argument embedded in it.</div></li>
+      <li><div class="m-num tc">✓</div><div class="m-txt"><strong>Uses at least one specific piece of evidence</strong> — a data point, a primary source quote from Locke or Darrow, or a named historical event. Not general description.</div></li>
+      <li><div class="m-num tc">✓</div><div class="m-txt"><strong>Acknowledges the complication</strong> — the strongest responses name what the evidence forces them to qualify or revise, not just what confirms their initial view.</div></li>
+      <li><div class="m-num tc">✓</div><div class="m-txt"><strong>Connects to the present</strong> — optional but strong: identifies one contemporary parallel that the 1920s material helps illuminate.</div></li>
+    </ul>
+  </div>
+  <div class="nav-row">
+    <button class="btn btn-back" onclick="goTo(7)">← Back</button>
+    <button class="btn btn-gold btn-sm" onclick="goTo(1)" style="opacity:0.6;">↺ Start over</button>
+  </div>
+</div>
+
+</main>
+
+<script>
+
+  /* ── API KEY MANAGEMENT ── */
+  let RUNTIME_API_KEY = '';
+
+  function activateKey() {
+    const val = document.getElementById('keyInput').value.trim();
+    if (!val.startsWith('sk-ant-')) {
+      document.getElementById('keyError').style.display = 'block';
+      return;
+    }
+    RUNTIME_API_KEY = val;
+    document.getElementById('keyOverlay').classList.add('hidden');
+  }
+
+  document.getElementById('keyInput').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') activateKey();
+  });
+
+
+  const TOTAL = 8;
+  let cur = 1;
+
+  /* ── NAV ── */
+  function buildDots() {
+    const w = document.getElementById('stepDots'); w.innerHTML = '';
+    for (let i = 1; i <= TOTAL; i++) {
+      const d = document.createElement('div');
+      d.className = 'dot' + (i===1?' active':'');
+      d.id = 'dot-'+i; d.onclick = ()=>goTo(i); w.appendChild(d);
+    }
+  }
+
+  function updateProgress() {
+    const pct = ((cur-1)/(TOTAL-1))*100;
+    document.getElementById('progressFill').style.width = pct+'%';
+    document.getElementById('stepCounter').textContent = 'Step '+cur+' of '+TOTAL;
+    for(let i=1;i<=TOTAL;i++){
+      const d=document.getElementById('dot-'+i); if(!d) continue;
+      d.className='dot'+(i===cur?' active':i<cur?' visited':'');
+    }
+  }
+
+  function goTo(n) {
+    if(n<1||n>TOTAL) return;
+    document.getElementById('step-'+cur).classList.remove('active');
+    cur=n;
+    document.getElementById('step-'+cur).classList.add('active');
+    updateProgress();
+    window.scrollTo({top:0,behavior:'smooth'});
+    sendHeight();
+  }
+
+  /* ── CARD HELPERS ── */
+  function lockGrid(id) {
+    document.querySelectorAll('#'+id+' .c-card').forEach(c=>{c.onclick=null;});
+  }
+
+  function applyCard(el, type, label) {
+    el.classList.add(type);
+    const b = el.querySelector('.c-badge');
+    b.className = 'c-badge show ' + (type==='strong'?'badge-s':type==='partial'?'badge-p':'badge-w');
+    b.textContent = label;
+  }
+
+  function dimOthers(gridId, selected) {
+    document.querySelectorAll('#'+gridId+' .c-card').forEach(c=>{
+      if(c!==selected) c.classList.add('dimmed');
+    });
+  }
+
+  function showReveal(id) {
+    const el = document.getElementById(id);
+    el.classList.add('show');
+    setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'nearest'}), 50);
+  }
+
+  /* ── STEP 1 ── */
+  function pick1(el, val) {
+    lockGrid('q1-cards'); dimOthers('q1-cards', el);
+    if(val==='both') { applyCard(el,'strong','✦ Strongest framing'); showReveal('r1-both'); }
+    else if(val==='back') { applyCard(el,'partial','→ Closer — see below'); showReveal('r1-back'); }
+    else { applyCard(el,'weak','⚠ Partial — see below'); showReveal('r1-lib'); }
+  }
+
+  /* ── STEP 2 ── */
+  function pick2(el, val) {
+    lockGrid('q2-cards'); dimOthers('q2-cards', el);
+    if(val==='both') { applyCard(el,'strong','✦ Strongest claim'); showReveal('r2-both'); }
+    else if(val==='excl') { applyCard(el,'partial','→ Strong — see below'); showReveal('r2-excl'); }
+    else { applyCard(el,'weak','⚠ Oversimplified — see below'); showReveal('r2-all'); }
+  }
+
+  /* ── STEP 3 ── */
+  function pick3(el, val) {
+    lockGrid('q3-cards'); dimOthers('q3-cards', el);
+    if(val==='both') { applyCard(el,'strong','✦ Strongest evaluation'); showReveal('r3-both'); }
+    else if(val==='lim') { applyCard(el,'partial','→ Strong — see below'); showReveal('r3-lim'); }
+    else { applyCard(el,'partial','→ Partial — see below'); showReveal('r3-eff'); }
+  }
+
+  /* ── STEP 4 ── */
+  function pick4(el, val) {
+    lockGrid('q4-cards'); dimOthers('q4-cards', el);
+    if(val==='struct') { applyCard(el,'strong','✦ Strongest argument'); showReveal('r4-struct'); }
+    else if(val==='impl') { applyCard(el,'partial','→ Partial — see below'); showReveal('r4-impl'); }
+    else { applyCard(el,'weak','⚠ Weak argument — see below'); showReveal('r4-naive'); }
+  }
+
+  /* ── STEP 5 ── */
+  function pick5(el, val) {
+    lockGrid('q5-cards'); dimOthers('q5-cards', el);
+    if(val==='power') { applyCard(el,'strong','✦ Strongest reading'); showReveal('r5-power'); }
+    else if(val==='cult') { applyCard(el,'partial','→ Strong — see below'); showReveal('r5-cult'); }
+    else { applyCard(el,'partial','→ Partial — see below'); showReveal('r5-sci'); }
+  }
+
+  /* ── CHAR COUNT ── */
+  function updateCount() {
+    const t = document.getElementById('bridgeNote').value.trim();
+    const w = t ? t.split(/\s+/).filter(x=>x.length>0).length : 0;
+    const cc = document.getElementById('charCount');
+    cc.textContent = w+' word'+(w!==1?'s':'')+(w<40?' — write at least 40 words to unlock feedback':' — ready to submit ✦');
+    const btn = document.getElementById('submitBtn');
+    if(w>=40){ cc.classList.add('ready'); btn.style.opacity='1'; btn.style.pointerEvents='auto'; btn.dataset.ready='1'; }
+    else { cc.classList.remove('ready'); btn.style.opacity='0.35'; btn.style.pointerEvents='none'; btn.dataset.ready='0'; }
+  }
+
+  /* ── AI FEEDBACK ── */
+  async function getFeedback() {
+    const btn = document.getElementById('submitBtn');
+    if(btn.dataset.ready !== '1') return;
+    const text = document.getElementById('bridgeNote').value.trim();
+    if(!text || text.split(/\s+/).length < 40) return;
+
+    const panel = document.getElementById('aiPanel');
+    panel.classList.add('visible');
+    document.getElementById('shimmer').style.display='flex';
+    document.getElementById('fbContent').style.display='none';
+    document.getElementById('scoreRow').classList.add('hidden');
+    document.getElementById('retryRow').classList.add('hidden');
+    document.getElementById('aiDisc').classList.add('hidden');
+    document.getElementById('aiDot').classList.remove('done');
+    const sb=document.getElementById('submitBtn'); sb.style.opacity='0.35'; sb.style.pointerEvents='none'; sb.dataset.ready='0';
+    panel.scrollIntoView({behavior:'smooth',block:'start'});
+
+    const system = `You are a formative feedback assistant for HIST 1700 (American History survey) at Utah Valley University, taught by Professor Jason Clark (PhD History).
+
+Students have just completed an 8-step interactive walkthrough on Module 7.2: "The Jazz Age / Roaring Twenties — Liberation, Backlash, or Both?" The walkthrough covered:
+1. The central contradiction — the 1920s as a decade of competing modernities, not a single story
+2. The Consumer Revolution — selectively democratizing, racially bounded, built on credit-based structural fragility
+3. The New Woman and the Harlem Renaissance — Alain Locke's "New Negro" and the strategy of cultural excellence as political resistance
+4. Prohibition — the law-behavior gap; legislated morality producing organized crime and widespread evasion
+5. The Scopes Trial — not science vs. ignorance but a fight over epistemic authority in public institutions
+6. Black Tuesday — the crash as structural consequence of 1920s choices (margin trading, overproduction, credit, bank fragility)
+7. Synthesis: every liberating force generated a defensive reaction; which story you lived depended on positionality (race, class, gender, geography)
+
+The Step 3 bridge assignment asked students to write:
+(A) Their position on the framing question in one sentence: Was the 1920s a decade of liberation, backlash, or both — and does the answer depend on positionality?
+(B) One piece of evidence from the walkthrough that most challenged or complicated their initial instinct.
+
+EVALUATION CRITERIA (score each Pass / Partial / Needs Work):
+1. ARGUMENT CLARITY: Does the student take a clear, specific, arguable position? "Both sides have merit" is not an argument. Look for a claim with a positionality dimension — who experienced which story.
+2. EVIDENCE USE: Does the response cite at least one specific piece of evidence — a data point, a named event (Tulsa, Scopes Trial, Black Tuesday), or a quote from Locke or Darrow? Generic description does not count.
+3. POSITIONALITY REASONING: Does the student demonstrate that the 1920s had different meanings for different Americans based on race, class, gender, and geography — not just that "it was complicated"?
+4. INTELLECTUAL HONESTY: Does the student name what challenged or complicated their position — not just what confirmed it? Strong responses show genuine revision, not just agreement with the module.
+
+OUTPUT FORMAT — respond in this exact structure:
+
+OVERALL ASSESSMENT (2-3 sentences: what the response does well and what it needs most)
+
+CRITERION 1 — ARGUMENT CLARITY: [Pass/Partial/Needs Work]
+[1-2 sentences of specific, actionable feedback]
+
+CRITERION 2 — EVIDENCE USE: [Pass/Partial/Needs Work]
+[1-2 sentences of specific, actionable feedback]
+
+CRITERION 3 — POSITIONALITY REASONING: [Pass/Partial/Needs Work]
+[1-2 sentences of specific, actionable feedback]
+
+CRITERION 4 — INTELLECTUAL HONESTY: [Pass/Partial/Needs Work]
+[1-2 sentences of specific, actionable feedback]
+
+ONE THING TO ADD BEFORE YOU SUBMIT:
+[The single most important revision — specific, concrete, actionable. Not "be more specific" — tell them exactly what to add or change.]
+
+READINESS: [1-4 where 4=submit as-is, 3=minor revision, 2=significant revision, 1=substantial rethinking needed]
+
+Tone: direct, rigorous, encouraging. Professor Clark's standard: students are historical actors capable of genuine intellectual argument. Hold them to it without being harsh. Be useful.`;
+
+    try {
+      const res = await fetch('https://api.anthropic.com/v1/messages', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-api-key': RUNTIME_API_KEY,
+          'anthropic-version': '2023-06-01',
+          'anthropic-dangerous-direct-browser-access': 'true'
+        },
+        body: JSON.stringify({
+          model: 'claude-sonnet-4-20250514',
+          max_tokens: 1000,
+          system,
+          messages: [{role:'user', content:`Student bridge note:\n\n"${text}"`}]
+        })
+      });
+      const data = await res.json();
+      const raw = data.content?.map(b=>b.text||'').join('') || '';
+      document.getElementById('shimmer').style.display='none';
+      document.getElementById('aiDot').classList.add('done');
+      renderFeedback(raw);
+    } catch(e) {
+      document.getElementById('shimmer').style.display='none';
+      document.getElementById('fbContent').style.display='block';
+      document.getElementById('fbContent').innerHTML='<p style="color:rgba(255,120,120,0.85);">⚠ Could not reach feedback server. Check your connection and try again.</p>';
+      const sb2=document.getElementById('submitBtn'); sb2.style.opacity='1'; sb2.style.pointerEvents='auto'; sb2.dataset.ready='1';
+      document.getElementById('aiDot').classList.add('done');
+    }
+  }
+
+  function renderFeedback(raw) {
+    const el = document.getElementById('fbContent');
+    el.style.display='block'; el.innerHTML='';
+
+    const readM = raw.match(/READINESS:\s*(\d)/i);
+    const readiness = readM ? parseInt(readM[1]) : null;
+
+    const secs = [
+      {key:'OVERALL ASSESSMENT', type:'overall'},
+      {key:'CRITERION 1 — ARGUMENT CLARITY', type:'crit'},
+      {key:'CRITERION 2 — EVIDENCE USE', type:'crit'},
+      {key:'CRITERION 3 — POSITIONALITY REASONING', type:'crit'},
+      {key:'CRITERION 4 — INTELLECTUAL HONESTY', type:'crit'},
+      {key:'ONE THING TO ADD BEFORE YOU SUBMIT', type:'action'},
+    ];
+
+    let html='';
+    secs.forEach(sec=>{
+      const rx = new RegExp(sec.key.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+':?\\s*([\\s\\S]*?)(?=\\n(?:CRITERION|ONE THING|READINESS|$))','i');
+      const m = raw.match(rx); if(!m) return;
+      const content = m[1].trim();
+
+      if(sec.type==='overall'){
+        html+=`<div style="margin-bottom:1rem;padding-bottom:0.8rem;border-bottom:1px solid rgba(255,255,255,0.07);">
+          <div style="font-family:'Courier Prime',monospace;font-size:0.63rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold-bright);margin-bottom:0.4rem;">Overall Assessment</div>
+          <p style="font-size:0.87rem;line-height:1.7;color:rgba(255,255,255,0.88);">${esc(content)}</p></div>`;
+      } else if(sec.type==='crit') {
+        let cls='partial', clr='var(--amber)', lbl='Partial';
+        if(/\bPass\b/i.test(content)){cls='pass';clr='var(--teal-light)';lbl='Pass ✓';}
+        else if(/Needs Work/i.test(content)){cls='miss';clr='var(--crimson-light)';lbl='Needs Work';}
+        const clean = content.replace(/^(Pass|Partial|Needs Work)[:\s]*/i,'').trim();
+        const label = sec.key.replace('CRITERION \\d+ — ','').replace(/CRITERION \d+ — /,'');
+        html+=`<div class="crit-block ${cls}" style="margin-bottom:0.65rem;">
+          <div class="crit-lbl">${esc(sec.key.split('—')[1]?.trim()||sec.key)} — <span style="color:${clr}">${lbl}</span></div>
+          <p>${esc(clean)}</p></div>`;
+      } else if(sec.type==='action') {
+        html+=`<div style="margin-top:1rem;padding:0.8rem 1rem;background:rgba(240,192,64,0.1);border:1px solid rgba(240,192,64,0.22);border-radius:6px;">
+          <div style="font-family:'Courier Prime',monospace;font-size:0.63rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold-bright);margin-bottom:0.38rem;">One Thing to Add Before You Submit</div>
+          <p style="font-size:0.86rem;line-height:1.65;color:rgba(255,255,255,0.88);">${esc(content)}</p></div>`;
+      }
+    });
+
+    el.innerHTML = html;
+
+    if(readiness!==null){
+      const sr=document.getElementById('scoreRow'); sr.classList.remove('hidden');
+      const colors={1:'#8B1C3F',2:'#c97a10',3:'#1A6B72',4:'#F0C040'};
+      const labels={1:'1/4 — Substantial rethinking needed',2:'2/4 — Significant revision needed',3:'3/4 — Minor revision needed',4:'4/4 — Ready to submit'};
+      setTimeout(()=>{
+        document.getElementById('scoreBar').style.width=((readiness/4)*100)+'%';
+        document.getElementById('scoreBar').style.background=colors[readiness]||'#1A6B72';
+        document.getElementById('scoreNum').textContent=labels[readiness]||'';
+        document.getElementById('scoreNum').style.color=colors[readiness]||'#1A6B72';
+      },100);
+    }
+    document.getElementById('retryRow').classList.remove('hidden');
+    document.getElementById('aiDisc').classList.remove('hidden');
+  }
+
+  function esc(s){
+    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>');
+  }
+
+  function revise(){
+    document.getElementById('aiPanel').classList.remove('visible');
+    const sb2=document.getElementById('submitBtn'); sb2.style.opacity='1'; sb2.style.pointerEvents='auto'; sb2.dataset.ready='1';
+    document.getElementById('bridgeNote').focus();
+    document.getElementById('bridgeNote').scrollIntoView({behavior:'smooth',block:'center'});
+  }
+
+  /* ── CANVAS IFRAME AUTO-RESIZE ── */
+  function sendHeight(){
+    const h=Math.max(document.body.scrollHeight,document.documentElement.scrollHeight,document.body.offsetHeight)+40;
+    try{ window.parent.postMessage({type:'iframeResize',height:h},'*'); }catch(e){}
+  }
+  if(window.MutationObserver){
+    const mo=new MutationObserver(()=>setTimeout(sendHeight,150));
+    mo.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class','style']});
+  }
+  window.addEventListener('load',()=>setTimeout(sendHeight,300));
+  window.addEventListener('resize',sendHeight);
+  setTimeout(sendHeight,500);
+
+  buildDots();
+  updateProgress();
+</script>
+</body>
+</html>
