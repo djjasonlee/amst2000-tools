@@ -227,10 +227,9 @@ footer{margin-top:clamp(64px,9vw,104px);border-top:1px solid var(--rule);padding
       <a class="pill" href="#pkc">Prior Knowledge Check</a>
       <a class="pill" href="#rubric">See the rubric</a>
     </div>
-    <div class="stats">
+    <div class="stats" style="grid-template-columns:repeat(3,minmax(0,1fr))!important">
       <div class="stat"><b>100</b><span>Points</span></div>
       <div class="stat"><b>6</b><span>Pieces</span></div>
-      <div class="stat"><b>700</b><span>Words, a ceiling</span></div>
       <div class="stat"><b>2</b><span>Discussion posts</span></div>
     </div>
   </div>
@@ -296,15 +295,15 @@ footer{margin-top:clamp(64px,9vw,104px);border-top:1px solid var(--rule);padding
     <div class="card">
       <ul class="pieces">
 <li class="piece" data-pts="10"><input type="checkbox" id="p1" aria-label="Mark Prior Knowledge Check done"><label for="p1"><span class="name">Prior Knowledge Check</span><span class="meta">No reading · Discussion tab · Before class</span></label><span class="bar" aria-hidden="true"><i style="width:34%"></i></span><span class="pts">10</span></li>
-<li class="piece" data-pts="15"><input type="checkbox" id="p2" aria-label="Mark Essential Question 1 · The one event done"><label for="p2"><span class="name">Essential Question 1 · The one event</span><span class="meta">~110 words · At home</span></label><span class="bar" aria-hidden="true"><i style="width:51%"></i></span><span class="pts">15</span></li>
-<li class="piece" data-pts="15"><input type="checkbox" id="p3" aria-label="Mark Essential Question 2 · What each side was fighting for done"><label for="p3"><span class="name">Essential Question 2 · What each side was fighting for</span><span class="meta">~110 words · At home</span></label><span class="bar" aria-hidden="true"><i style="width:51%"></i></span><span class="pts">15</span></li>
-<li class="piece" data-pts="15"><input type="checkbox" id="p4" aria-label="Mark Essential Question 3 · Who forced the question done"><label for="p4"><span class="name">Essential Question 3 · Who forced the question</span><span class="meta">~110 words · At home</span></label><span class="bar" aria-hidden="true"><i style="width:51%"></i></span><span class="pts">15</span></li>
-<li class="piece" data-pts="15"><input type="checkbox" id="p5" aria-label="Mark Essential Question 4 · Statesmanship or politics done"><label for="p5"><span class="name">Essential Question 4 · Statesmanship or politics</span><span class="meta">~110 words · At home</span></label><span class="bar" aria-hidden="true"><i style="width:51%"></i></span><span class="pts">15</span></li>
-<li class="piece" data-pts="30"><input type="checkbox" id="p6" aria-label="Mark Then and Now done"><label for="p6"><span class="name">Then and Now</span><span class="meta">~275 words · Discussion tab · At home</span></label><span class="bar" aria-hidden="true"><i style="width:100%"></i></span><span class="pts">30</span></li>
+<li class="piece" data-pts="15"><input type="checkbox" id="p2" aria-label="Mark Essential Question 1 · The one event done"><label for="p2"><span class="name">Essential Question 1 · The one event</span><span class="meta">At home</span></label><span class="bar" aria-hidden="true"><i style="width:51%"></i></span><span class="pts">15</span></li>
+<li class="piece" data-pts="15"><input type="checkbox" id="p3" aria-label="Mark Essential Question 2 · What each side was fighting for done"><label for="p3"><span class="name">Essential Question 2 · What each side was fighting for</span><span class="meta">At home</span></label><span class="bar" aria-hidden="true"><i style="width:51%"></i></span><span class="pts">15</span></li>
+<li class="piece" data-pts="15"><input type="checkbox" id="p4" aria-label="Mark Essential Question 3 · Who forced the question done"><label for="p4"><span class="name">Essential Question 3 · Who forced the question</span><span class="meta">At home</span></label><span class="bar" aria-hidden="true"><i style="width:51%"></i></span><span class="pts">15</span></li>
+<li class="piece" data-pts="15"><input type="checkbox" id="p5" aria-label="Mark Essential Question 4 · Statesmanship or politics done"><label for="p5"><span class="name">Essential Question 4 · Statesmanship or politics</span><span class="meta">At home</span></label><span class="bar" aria-hidden="true"><i style="width:51%"></i></span><span class="pts">15</span></li>
+<li class="piece" data-pts="30"><input type="checkbox" id="p6" aria-label="Mark Then and Now done"><label for="p6"><span class="name">Then and Now</span><span class="meta">Discussion tab · At home</span></label><span class="bar" aria-hidden="true"><i style="width:100%"></i></span><span class="pts">30</span></li>
       </ul>
       <div class="tracker-foot"><span>Checked off: <b><span data-done>0</span> of 100 points</b></span><span>Your checkmarks save in this browser only.</span></div>
     </div>
-    <div class="prose" style="margin-top:24px"><p>About 700 words total, and that is a ceiling, not a target. Every piece is graded on whether it does the work asked, not on length. The four Essential Questions go in one document. The other two are Discussion posts.</p></div>
+    <div class="prose" style="margin-top:24px"><p>Each piece is graded on whether it answers every part of the prompt, not on how long it is. The four Essential Questions go in one document. The other two are Discussion posts.</p></div>
   </section>
 
   <section id="objectives" aria-labelledby="h-obj">
@@ -434,29 +433,29 @@ footer{margin-top:clamp(64px,9vw,104px);border-top:1px solid var(--rule);padding
         <div class="chips"><span class="chip">Four questions, one post</span><span class="chip">90 pts + 10 for the check</span><span class="chip">Due by module deadline</span></div>
       </div>
     </div>
-    <div class="prose"><p>The four Essential Questions go in one document, uploaded to this assignment. Quote a source in each one and give a locator: a page number, or a line and the name of who wrote it. These are short on purpose. <strong>About 700 words total across all six pieces, and that is a ceiling, not a target.</strong> Every piece is graded on whether it does the work asked, not on length.</p></div>
+    <div class="prose"><p>The four Essential Questions go in one document, uploaded to this assignment. Quote a source in each one and give a locator: a page number, or a line and the name of who wrote it. These are short on purpose. Each piece is graded on whether it answers every part of the prompt, not on how long it is.</p></div>
 <article class="card eq" id="eq1">
-<div class="eq-top"><p class="eyebrow">Essential Question 1 · The one event · ~110 words</p><span class="eq-pts">15<small>PTS</small></span></div>
+<div class="eq-top"><p class="eyebrow">Essential Question 1 · The one event</p><span class="eq-pts">15<small>PTS</small></span></div>
 <blockquote>Which single event made the Civil War inevitable: the Mexican Cession, the Fugitive Slave Act, Bleeding Kansas, the Dred Scott decision, or Harpers Ferry? Nominate one, and make the case that the war could still have been avoided before it but not after.</blockquote>
 <p class="do"><b>Then do this</b>Give your event’s date. Say what, specifically, could still have been done the day before it, and by whom. Then say what had changed the day after. Name one of the other four and say why it was not the one. Back the “after” half with a quoted line and a locator.</p>
 </article>
 <article class="card eq" id="eq2">
-<div class="eq-top"><p class="eyebrow">Essential Question 2 · What each side was fighting for · ~110 words</p><span class="eq-pts">15<small>PTS</small></span></div>
+<div class="eq-top"><p class="eyebrow">Essential Question 2 · What each side was fighting for</p><span class="eq-pts">15<small>PTS</small></span></div>
 <blockquote>Identify the advantages, ideologies, and strategies of the North and South. Which of the South’s advantages proved most durable, and which proved an illusion?</blockquote>
 <p class="do"><b>Then do this</b>Quote Stephens with a locator on what the Confederacy is built on. Then say what the North said it was fighting for in 1861, with a locator from Foner or Clark, and name the point where the two answers stop matching. Then pick the Southern advantage you think was an illusion and say why.</p>
 </article>
 <article class="card eq" id="eq3">
-<div class="eq-top"><p class="eyebrow">Essential Question 3 · Who forced the question · ~110 words</p><span class="eq-pts">15<small>PTS</small></span></div>
+<div class="eq-top"><p class="eyebrow">Essential Question 3 · Who forced the question</p><span class="eq-pts">15<small>PTS</small></span></div>
 <blockquote>Who forced the question of slavery onto the Union’s war agenda: Lincoln, Congress, the generals, or the enslaved themselves? Use Fort Monroe and the Confiscation Acts as evidence.</blockquote>
 <p class="do"><b>Then do this</b>Pick one of the four and defend it with Fort Monroe and the Confiscation Acts, with a locator. Then quote the Proclamation with a locator on who it freed, and name who it left out.</p>
 </article>
 <article class="card eq" id="eq4">
-<div class="eq-top"><p class="eyebrow">Essential Question 4 · Statesmanship or politics · ~110 words</p><span class="eq-pts">15<small>PTS</small></span></div>
+<div class="eq-top"><p class="eyebrow">Essential Question 4 · Statesmanship or politics</p><span class="eq-pts">15<small>PTS</small></span></div>
 <blockquote>Lincoln held the Proclamation until a victory gave him cover, and then called a draw a win. Was that statesmanship or politics, and is there a difference?</blockquote>
 <p class="do"><b>Then do this</b>Name the battle that gave Lincoln his cover and the date he announced the Proclamation. Then quote the Proclamation with a locator and say whether it reads as a moral statement, a military order, or both. Then answer your own question: is there a difference between statesmanship and politics?</p>
 </article>
     <article class="card eq tn" id="then-now">
-      <div class="eq-top"><p class="eyebrow">Then and Now · ~275 words · Discussion tab</p><span class="eq-pts">30<small>PTS</small></span></div>
+      <div class="eq-top"><p class="eyebrow">Then and Now · Discussion tab</p><span class="eq-pts">30<small>PTS</small></span></div>
       <p style="font-size:18px">Post this last, after the four questions are done. Go back and open your own Prior Knowledge Check post from before class. Then write three paragraphs.</p>
       <ol>
         <li><strong>Quote yourself.</strong> Copy one sentence out of your own post, word for word, including the part that turned out to be wrong. Do not clean it up.</li>

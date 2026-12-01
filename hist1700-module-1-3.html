@@ -213,6 +213,29 @@ footer{margin-top:clamp(64px,9vw,104px);border-top:1px solid var(--rule);padding
 .banner.tall img{width:auto;max-width:100%;max-height:560px;margin:0 auto}
 .banner figcaption{font-family:var(--ui);font-size:12px;line-height:1.6;letter-spacing:.02em;color:var(--muted);margin-top:10px}
 .banner .credit{display:block;font-size:11px;color:var(--faint)}
+
+/* ---- Layout fixes (even grids, bordered menu) ---- */
+.stats{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+@media (max-width:560px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.grid>:last-child:nth-child(odd){grid-column:1/-1}
+@media (min-width:761px){.grid:has(> :nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))!important}.grid:has(> :nth-child(3):last-child)>:last-child{grid-column:auto}}
+@media (max-width:520px){.grid{grid-template-columns:1fr!important}}
+.submit{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+@media (max-width:760px){.submit{grid-template-columns:1fr!important}}
+.levels{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.level{border-right:0!important;border-top:0!important;border-left:1px solid var(--rule)!important}
+.level:first-child{border-left:0!important}
+@media (max-width:900px){.levels{grid-template-columns:repeat(2,minmax(0,1fr))!important}.level:nth-child(odd){border-left:0!important}.level:nth-child(n+3){border-top:1px solid var(--rule)!important}}
+@media (max-width:480px){.levels{grid-template-columns:1fr!important}.level{border-left:0!important}.level:nth-child(n+2){border-top:1px solid var(--rule)!important}}
+.nav-links{gap:8px}
+.nav-links a{border:1px solid var(--pill-border)!important;color:var(--soft)}
+.nav-links a:hover{color:var(--gold-light);border-color:var(--gold)!important}
+.nav-links a.active{color:var(--ink);background:var(--gold);border-color:var(--gold)!important}
+.nav-links.more-right{-webkit-mask-image:linear-gradient(90deg,#000 80%,transparent);mask-image:linear-gradient(90deg,#000 80%,transparent)}
+.nav-links.more-left{-webkit-mask-image:linear-gradient(90deg,transparent,#000 20%);mask-image:linear-gradient(90deg,transparent,#000 20%)}
+.nav-links.more-left.more-right{-webkit-mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent);mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)}
+@media (max-width:760px){.nav-progress .meter{display:none}.nav-links a{padding:0 11px}}
 </style>
 </head>
 <body>
@@ -296,15 +319,15 @@ footer{margin-top:clamp(64px,9vw,104px);border-top:1px solid var(--rule);padding
     <div class="card">
       <ul class="pieces">
 <li class="piece" data-pts="10"><input type="checkbox" id="p1" aria-label="Mark Prior Knowledge Check done"><label for="p1"><span class="name">Prior Knowledge Check</span><span class="meta">No reading · Before class</span></label><span class="bar" aria-hidden="true"><i style="width:50%"></i></span><span class="pts">10</span></li>
-<li class="piece" data-pts="20"><input type="checkbox" id="p2" aria-label="Mark Essential Question 1 · Conquest was a coalition done"><label for="p2"><span class="name">Essential Question 1 · Conquest was a coalition</span><span class="meta">~110 words · After class</span></label><span class="bar" aria-hidden="true"><i style="width:100%"></i></span><span class="pts">20</span></li>
-<li class="piece" data-pts="20"><input type="checkbox" id="p3" aria-label="Mark Essential Question 2 · Labor and the turn to Africa done"><label for="p3"><span class="name">Essential Question 2 · Labor and the turn to Africa</span><span class="meta">~110 words · After class</span></label><span class="bar" aria-hidden="true"><i style="width:100%"></i></span><span class="pts">20</span></li>
-<li class="piece" data-pts="20"><input type="checkbox" id="p4" aria-label="Mark Essential Question 3 · The debate at Valladolid done"><label for="p4"><span class="name">Essential Question 3 · The debate at Valladolid</span><span class="meta">~110 words · After class</span></label><span class="bar" aria-hidden="true"><i style="width:100%"></i></span><span class="pts">20</span></li>
-<li class="piece" data-pts="20"><input type="checkbox" id="p5" aria-label="Mark Essential Question 4 · Who belonged done"><label for="p5"><span class="name">Essential Question 4 · Who belonged</span><span class="meta">~110 words · After class</span></label><span class="bar" aria-hidden="true"><i style="width:100%"></i></span><span class="pts">20</span></li>
+<li class="piece" data-pts="20"><input type="checkbox" id="p2" aria-label="Mark Essential Question 1 · Conquest was a coalition done"><label for="p2"><span class="name">Essential Question 1 · Conquest was a coalition</span><span class="meta">After class</span></label><span class="bar" aria-hidden="true"><i style="width:100%"></i></span><span class="pts">20</span></li>
+<li class="piece" data-pts="20"><input type="checkbox" id="p3" aria-label="Mark Essential Question 2 · Labor and the turn to Africa done"><label for="p3"><span class="name">Essential Question 2 · Labor and the turn to Africa</span><span class="meta">After class</span></label><span class="bar" aria-hidden="true"><i style="width:100%"></i></span><span class="pts">20</span></li>
+<li class="piece" data-pts="20"><input type="checkbox" id="p4" aria-label="Mark Essential Question 3 · The debate at Valladolid done"><label for="p4"><span class="name">Essential Question 3 · The debate at Valladolid</span><span class="meta">After class</span></label><span class="bar" aria-hidden="true"><i style="width:100%"></i></span><span class="pts">20</span></li>
+<li class="piece" data-pts="20"><input type="checkbox" id="p5" aria-label="Mark Essential Question 4 · Who belonged done"><label for="p5"><span class="name">Essential Question 4 · Who belonged</span><span class="meta">After class</span></label><span class="bar" aria-hidden="true"><i style="width:100%"></i></span><span class="pts">20</span></li>
 <li class="piece" data-pts="10"><input type="checkbox" id="p6" aria-label="Mark Then and Now done"><label for="p6"><span class="name">Then and Now</span><span class="meta">3 paragraphs · After class</span></label><span class="bar" aria-hidden="true"><i style="width:50%"></i></span><span class="pts">10</span></li>
       </ul>
       <div class="tracker-foot"><span>Checked off: <b><span data-done>0</span> of 100 points</b></span><span>Your checkmarks save in this browser only.</span></div>
     </div>
-    <div class="prose" style="margin-top:24px"><p>Every piece is graded on whether it does the work asked, not on length. The four Essential Questions go in one document. The other two are Discussion posts.</p></div>
+    <div class="prose" style="margin-top:24px"><p>Each piece is graded on whether it answers every part of the prompt, not on how long it is. The four Essential Questions go in one document. The other two are Discussion posts.</p></div>
   </section>
 
   <section id="objectives" aria-labelledby="h-obj">
@@ -318,14 +341,6 @@ footer{margin-top:clamp(64px,9vw,104px);border-top:1px solid var(--rule);padding
 <li>Evaluate the competing arguments of Sepúlveda and Las Casas at Valladolid, using quoted evidence from each. <span class="tag">Question 3</span></li>
 <li>Analyze how caste and law decided who belonged in the Spanish colonial order. <span class="tag">Question 4</span></li>
 <li>Connect the Valladolid pattern to a contemporary body that hears arguments it is not required to act on. <span class="tag">Then and Now</span></li>
-    </ol>
-
-    <h3>Essential questions</h3>
-    <ol class="numlist eqlist">
-<li>Why was the conquest a coalition and not a story of a few hundred men against an empire?</li>
-<li>How did the collapse of the Indigenous population lead to the turn to Africa, and what changed about slavery when it did?</li>
-<li>What did Sepúlveda and Las Casas actually argue at Valladolid, and what did the debate change?</li>
-<li>Who belonged in the Spanish empire, and who decided?</li>
     </ol>
 
     <h3>Three themes to read for</h3>
@@ -383,12 +398,6 @@ footer{margin-top:clamp(64px,9vw,104px);border-top:1px solid var(--rule);padding
     <h3 class="subtitle">Prior Knowledge Check</h3>
     <div class="card pkc">
       <p style="font-size:18px">Answer these four before you read anything. Two or three sentences each, in the Discussion tab. Do not look anything up. Do not ask an AI. The whole point is what is already in your head on the way in.</p>
-      <ol class="numlist">
-<li><strong>The conquest.</strong> How do you think a few hundred Spaniards defeated the Aztec and Inca empires? Guess.</li>
-<li><strong>The labor.</strong> Who do you think did the work in the Spanish colonies, and why were enslaved Africans brought in?</li>
-<li><strong>The debate.</strong> If a king asked two scholars to argue whether a conquest was just, what do you think he would do with the answer?</li>
-<li><strong>Belonging.</strong> Who do you think counted as a full member of Spanish colonial society, and who decided?</li>
-      </ol>
       <div class="go-row"><a class="pill go" href="https://uvu.instructure.com/courses/651704/discussion_topics/4597863" target="_blank" rel="noopener">Post in Discussion 1.3: What Do You Already Think? →</a></div>
     </div>
     <p class="fineprint">“I don’t know” written honestly is worth full credit. Being wrong costs you nothing. The only way to lose points is to look it up, because a looked-up answer is useless to you later, and later is the whole reason we do this.</p>
@@ -404,23 +413,7 @@ footer{margin-top:clamp(64px,9vw,104px);border-top:1px solid var(--rule);padding
       </div>
     </div>
     <div class="prose"><p>These activities happen in class. You don’t submit anything for Step 2, but <strong>keep your notes</strong>, because you’ll need them in Step 3.</p></div>
-
-<p class="sub">2A · ~35 min</p>
-<h3 class="subtitle">The Valladolid argument</h3>
-<div class="prose"><p>Prof. Clark will assign half the class to argue as Sepúlveda and the other half as Las Casas. Neither side chooses its role. Working with your assigned partner or small group, build the strongest possible case for your position using the actual excerpts from Document A or Document B, then present it to the class. Each side must answer the other’s best point before time is up.</p></div>
-<div class="note"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><div><strong>Write down</strong>the single strongest point your side made, and the single strongest point the other side made that you didn’t see coming.</div></div>
-
-<p class="sub">2B · ~25 min</p>
-<h3 class="subtitle">The gap between paper and practice</h3>
-<div class="prose"><p>The Crown heard a full debate and changed little. As a class, discuss: <strong>what does it mean when a government holds a serious hearing on a question of justice but is not required to act on what it hears, and what does the hearing do for the people who convened it?</strong></p></div>
-<div class="note"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><div><strong>Write down</strong>one specific example, raised by anyone in the room, of a body that hears arguments it is not required to act on, and what you think the hearing is for.</div></div>
-
-    <h3 class="subtitle" style="margin-top:44px">Then, Now, and the bridge between them</h3>
-    <div class="grid tnb">
-      <div class="card"><div class="label">Then</div><p>In 1550 and 1551 the Spanish Crown convened a formal debate at Valladolid on whether the conquest was just. The two sides argued before judges, and the empire kept running much as before.</p></div>
-      <div class="card"><div class="label">Now</div><p>Today, courts, commissions, boards, and hearings take testimony on questions of justice, and some of them are not required to act on what they hear. Name one in your Then and Now post.</p></div>
-      <div class="card"><div class="label">Bridge</div><p>What does it mean for a society to hold the argument and still not change the practice?</p></div>
-    </div>
+    <div class="go-row"><a class="pill go" href="hist1700-module-1-3-analyze.html" target="_blank" rel="noopener">Open the Step 2 in-class activities →</a></div>
   </section>
 
   <section id="step3" aria-labelledby="h-s3">
@@ -432,36 +425,27 @@ footer{margin-top:clamp(64px,9vw,104px);border-top:1px solid var(--rule);padding
         <div class="chips"><span class="chip">Four questions + one post</span><span class="chip">90 pts</span><span class="chip">Due by module deadline</span></div>
       </div>
     </div>
-    <div class="prose"><p>One document, four headed sections, uploaded to this assignment. Quote a source in each one and make it clearly identifiable: a page number, an excerpt label such as S5 or L3, or a section heading. Exact formatting is not graded. Then post Then and Now last, in the Discussion tab.</p></div>
+    <div class="prose"><p>One document, four headed sections, uploaded to this assignment. Quote a source in each one and make it clearly identifiable: a page number, an excerpt label such as S5 or L3, or a section heading. Quote one line with a locator, such as “Clark, Ch. 7, ‘Pontiac’s War and the Proclamation’” or “Foner, p. 129.” Exact formatting is not graded. Then post Then and Now last, in the Discussion tab.</p></div>
 
 <article class="card eq">
-<div class="eq-top"><p class="eyebrow">Essential Question 1 · Conquest was a coalition · ~110 words</p><span class="eq-pts">20<small>PTS</small></span></div>
+<div class="eq-top"><p class="eyebrow">Essential Question 1 · Conquest was a coalition</p><span class="eq-pts">20<small>PTS</small></span></div>
 <blockquote>Why was the conquest a coalition and not a story of a few hundred men against an empire?</blockquote>
-<p class="do"><b>Then do this</b>Name two things besides Spanish weapons that brought down the Aztec or Inca state, and say what each contributed. Use what we covered in class about Tlaxcala, Malintzin, or smallpox, and quote one line from Foner or the optional textbook that supports your answer.</p>
 </article>
 <article class="card eq">
-<div class="eq-top"><p class="eyebrow">Essential Question 2 · Labor and the turn to Africa · ~110 words</p><span class="eq-pts">20<small>PTS</small></span></div>
+<div class="eq-top"><p class="eyebrow">Essential Question 2 · Labor and the turn to Africa</p><span class="eq-pts">20<small>PTS</small></span></div>
 <blockquote>How did the collapse of the Indigenous population lead to the turn to Africa, and what changed about slavery when it did?</blockquote>
-<p class="do"><b>Then do this</b>Explain the link between the encomienda, the population collapse, and the turn to enslaved Africans. Then say what changed about slavery when it became a trade in African people. Quote one line from Foner or the optional textbook.</p>
 </article>
 <article class="card eq">
-<div class="eq-top"><p class="eyebrow">Essential Question 3 · The debate at Valladolid · ~110 words</p><span class="eq-pts">20<small>PTS</small></span></div>
+<div class="eq-top"><p class="eyebrow">Essential Question 3 · The debate at Valladolid</p><span class="eq-pts">20<small>PTS</small></span></div>
 <blockquote>What did Sepúlveda and Las Casas actually argue at Valladolid, and what did the debate change?</blockquote>
-<p class="do"><b>Then do this</b>Quote one line from Document A and one from Document B, each with its label (S or L). Say what each is claiming and what each treats as proof. Then say what the debate did and did not change.</p>
 </article>
 <article class="card eq">
-<div class="eq-top"><p class="eyebrow">Essential Question 4 · Who belonged · ~110 words</p><span class="eq-pts">20<small>PTS</small></span></div>
+<div class="eq-top"><p class="eyebrow">Essential Question 4 · Who belonged</p><span class="eq-pts">20<small>PTS</small></span></div>
 <blockquote>Who belonged in the Spanish empire, and who decided?</blockquote>
-<p class="do"><b>Then do this</b>Use the caste ladder and one quoted line from either document to show who counted as a full member of colonial society and who set the terms. Name one group the ladder pushed to the margins.</p>
 </article>
     <article class="card eq tn" id="then-now">
       <div class="eq-top"><p class="eyebrow">Then and Now · 3 paragraphs · Discussion tab</p><span class="eq-pts">10<small>PTS</small></span></div>
       <p style="font-size:18px">Go back and open your own Prior Knowledge Check post from before class. Then write three paragraphs.</p>
-      <ol>
-        <li><strong>Quote yourself.</strong> Copy one sentence out of your own post, word for word, where you were right or close. Do not clean it up. Put it in quotation marks.</li>
-        <li><strong>Why.</strong> Copy one sentence where you were wrong or didn’t know. Do not clean it up. Put it in quotation marks. What changed, what did you learn? Name the source of the information, provide a specific resource and citation. “The reading” is not a source. If you learned something in a class discussion, tell me what was said, who said it? Chapter and page, or a name and a line.</li>
-        <li><strong>So what.</strong> Explain the significance of what you got right OR what you learned. Why does it matter today? What does it mean to you?</li>
-      </ol>
       <div class="callout">Paragraph three is the tell. Anyone can report that they learned something. Identifying why you were wrong, why you were right, and why it matters is a critical thinking skill this course is designed to help you develop and one that you will use throughout your life.</div>
       <div class="callout"><strong>How it is scored.</strong> Answer all three correctly and thoroughly: 10 points. Two of three: 7. One of three: 3. None: 0. Thorough means an identifiable fact in a sentence or more. One-word answers do not count. Any clearly identifiable reference to your source earns the points, and it does not need to be formatted exactly.</div>
     <div class="go-row"><a class="pill go" href="https://uvu.instructure.com/courses/651704/discussion_topics/4597863" target="_blank" rel="noopener">Open your Prior Knowledge Check post →</a><a class="pill go" href="https://uvu.instructure.com/courses/651704/discussion_topics/4597864" target="_blank" rel="noopener">Post in Discussion 1.3: Then and Now →</a></div>
@@ -496,42 +480,15 @@ footer{margin-top:clamp(64px,9vw,104px);border-top:1px solid var(--rule);padding
 <div class="level l4"><span class="lv"><i></i>Not yet</span>One or none.</div>
 </div>
 </div>
-<div class="card crit">
-<div class="crit-head"><h4>Essential Question 1 · Conquest was a coalition</h4><span class="eq-pts">20<small>PTS</small></span></div>
-<div class="levels">
-<div class="level l1"><span class="lv"><i></i>Exceptional</span>Two factors besides Spanish weapons are named, and each contribution is explained with class material. One line from Foner or the textbook is quoted and clearly identified.</div>
-<div class="level l2"><span class="lv"><i></i>Proficient</span>Both factors are clear. The contribution or the quote is general.</div>
-<div class="level l3"><span class="lv"><i></i>Developing</span>One factor named, or no quote.</div>
-<div class="level l4"><span class="lv"><i></i>Not yet</span>Restates the question.</div>
-</div>
-</div>
-<div class="card crit">
-<div class="crit-head"><h4>Essential Question 2 · Labor and the turn to Africa</h4><span class="eq-pts">20<small>PTS</small></span></div>
-<div class="levels">
-<div class="level l1"><span class="lv"><i></i>Exceptional</span>The chain from encomienda to population collapse to the turn to Africa is explained. What changed about slavery is stated specifically. One line is quoted and clearly identified.</div>
-<div class="level l2"><span class="lv"><i></i>Proficient</span>The chain is clear. What changed is general.</div>
-<div class="level l3"><span class="lv"><i></i>Developing</span>Part of the chain only.</div>
-<div class="level l4"><span class="lv"><i></i>Not yet</span>Restates the question.</div>
-</div>
-</div>
-<div class="card crit">
-<div class="crit-head"><h4>Essential Question 3 · The debate at Valladolid</h4><span class="eq-pts">20<small>PTS</small></span></div>
-<div class="levels">
-<div class="level l1"><span class="lv"><i></i>Exceptional</span>One line from each document quoted with its S or L label. Each claim and its proof are stated. What the debate did and did not change is explained.</div>
-<div class="level l2"><span class="lv"><i></i>Proficient</span>Both quotes present. The claims or the outcome are thin.</div>
-<div class="level l3"><span class="lv"><i></i>Developing</span>One document only.</div>
-<div class="level l4"><span class="lv"><i></i>Not yet</span>No source used.</div>
-</div>
-</div>
-<div class="card crit">
-<div class="crit-head"><h4>Essential Question 4 · Who belonged</h4><span class="eq-pts">20<small>PTS</small></span></div>
-<div class="levels">
-<div class="level l1"><span class="lv"><i></i>Exceptional</span>The caste ladder and one quoted line are used together to show who belonged and who set the terms. A marginalized group is named and explained.</div>
-<div class="level l2"><span class="lv"><i></i>Proficient</span>Ladder and quote are present. The link between them is loose.</div>
-<div class="level l3"><span class="lv"><i></i>Developing</span>Ladder or quote only.</div>
-<div class="level l4"><span class="lv"><i></i>Not yet</span>Restates the question.</div>
-</div>
-</div>
+    <div class="card crit">
+      <div class="crit-head"><h4>Essential Questions 1–4 · same rubric for each</h4><span class="eq-pts">20<small>PTS EACH</small></span></div>
+      <div class="levels">
+        <div class="level l1"><span class="lv"><i></i>Exceptional</span>Every part of the question is answered. One line is quoted with a clear locator, and the quote does real work. The reasoning is spelled out, not just asserted.</div>
+        <div class="level l2"><span class="lv"><i></i>Proficient</span>Every part is answered. The reasoning is general or asserted, the quote is loosely tied, or the locator is missing.</div>
+        <div class="level l3"><span class="lv"><i></i>Developing</span>Part of the question is missing, the answer summarizes instead of answering, or there is no quote.</div>
+        <div class="level l4"><span class="lv"><i></i>Not yet</span>Restates the question, or uses no source.</div>
+      </div>
+    </div>
 <div class="card crit">
 <div class="crit-head"><h4>Then and Now</h4><span class="eq-pts">10<small>PTS</small></span></div>
 <div class="levels">
@@ -597,6 +554,11 @@ footer{margin-top:clamp(64px,9vw,104px);border-top:1px solid var(--rule);padding
   }
   window.addEventListener('scroll',spy,{passive:true});spy();
 })();
+</script>
+<script>
+(function(){var bar=document.querySelector('.nav-links');if(!bar)return;
+function edges(){var max=bar.scrollWidth-bar.clientWidth;bar.classList.toggle('more-left',bar.scrollLeft>4);bar.classList.toggle('more-right',bar.scrollLeft<max-4);}
+bar.addEventListener('scroll',edges,{passive:true});window.addEventListener('resize',edges);edges();})();
 </script>
 </body>
 </html>

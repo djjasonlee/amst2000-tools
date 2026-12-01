@@ -227,10 +227,9 @@ footer{margin-top:clamp(64px,9vw,104px);border-top:1px solid var(--rule);padding
       <a class="pill" href="#pkc">Prior Knowledge Check</a>
       <a class="pill" href="#rubric">See the rubric</a>
     </div>
-    <div class="stats">
+    <div class="stats" style="grid-template-columns:repeat(3,minmax(0,1fr))!important">
       <div class="stat"><b>100</b><span>Points</span></div>
       <div class="stat"><b>6</b><span>Pieces</span></div>
-      <div class="stat"><b>700</b><span>Words, a ceiling</span></div>
       <div class="stat"><b>2</b><span>Discussion posts</span></div>
     </div>
   </div>
@@ -296,15 +295,15 @@ footer{margin-top:clamp(64px,9vw,104px);border-top:1px solid var(--rule);padding
     <div class="card">
       <ul class="pieces">
 <li class="piece" data-pts="10"><input type="checkbox" id="p1" aria-label="Mark Prior Knowledge Check done"><label for="p1"><span class="name">Prior Knowledge Check</span><span class="meta">No reading · Discussion tab · Before class</span></label><span class="bar" aria-hidden="true"><i style="width:34%"></i></span><span class="pts">10</span></li>
-<li class="piece" data-pts="15"><input type="checkbox" id="p2" aria-label="Mark Essential Question 1 · What decided the war done"><label for="p2"><span class="name">Essential Question 1 · What decided the war</span><span class="meta">~110 words · At home</span></label><span class="bar" aria-hidden="true"><i style="width:51%"></i></span><span class="pts">15</span></li>
-<li class="piece" data-pts="15"><input type="checkbox" id="p3" aria-label="Mark Essential Question 2 · A nation, not a Union done"><label for="p3"><span class="name">Essential Question 2 · A nation, not a Union</span><span class="meta">~110 words · At home</span></label><span class="bar" aria-hidden="true"><i style="width:51%"></i></span><span class="pts">15</span></li>
-<li class="piece" data-pts="15"><input type="checkbox" id="p4" aria-label="Mark Essential Question 3 · Bigger circles done"><label for="p4"><span class="name">Essential Question 3 · Bigger circles</span><span class="meta">~110 words · At home</span></label><span class="bar" aria-hidden="true"><i style="width:51%"></i></span><span class="pts">15</span></li>
-<li class="piece" data-pts="15"><input type="checkbox" id="p5" aria-label="Mark Essential Question 4 · The ladder done"><label for="p5"><span class="name">Essential Question 4 · The ladder</span><span class="meta">~110 words · At home</span></label><span class="bar" aria-hidden="true"><i style="width:51%"></i></span><span class="pts">15</span></li>
-<li class="piece" data-pts="30"><input type="checkbox" id="p6" aria-label="Mark Then and Now done"><label for="p6"><span class="name">Then and Now</span><span class="meta">~275 words · Discussion tab · At home</span></label><span class="bar" aria-hidden="true"><i style="width:100%"></i></span><span class="pts">30</span></li>
+<li class="piece" data-pts="15"><input type="checkbox" id="p2" aria-label="Mark Essential Question 1 · What decided the war done"><label for="p2"><span class="name">Essential Question 1 · What decided the war</span><span class="meta">At home</span></label><span class="bar" aria-hidden="true"><i style="width:51%"></i></span><span class="pts">15</span></li>
+<li class="piece" data-pts="15"><input type="checkbox" id="p3" aria-label="Mark Essential Question 2 · A nation, not a Union done"><label for="p3"><span class="name">Essential Question 2 · A nation, not a Union</span><span class="meta">At home</span></label><span class="bar" aria-hidden="true"><i style="width:51%"></i></span><span class="pts">15</span></li>
+<li class="piece" data-pts="15"><input type="checkbox" id="p4" aria-label="Mark Essential Question 3 · Bigger circles done"><label for="p4"><span class="name">Essential Question 3 · Bigger circles</span><span class="meta">At home</span></label><span class="bar" aria-hidden="true"><i style="width:51%"></i></span><span class="pts">15</span></li>
+<li class="piece" data-pts="15"><input type="checkbox" id="p5" aria-label="Mark Essential Question 4 · The ladder done"><label for="p5"><span class="name">Essential Question 4 · The ladder</span><span class="meta">At home</span></label><span class="bar" aria-hidden="true"><i style="width:51%"></i></span><span class="pts">15</span></li>
+<li class="piece" data-pts="30"><input type="checkbox" id="p6" aria-label="Mark Then and Now done"><label for="p6"><span class="name">Then and Now</span><span class="meta">Discussion tab · At home</span></label><span class="bar" aria-hidden="true"><i style="width:100%"></i></span><span class="pts">30</span></li>
       </ul>
       <div class="tracker-foot"><span>Checked off: <b><span data-done>0</span> of 100 points</b></span><span>Your checkmarks save in this browser only.</span></div>
     </div>
-    <div class="prose" style="margin-top:24px"><p>About 700 words total, and that is a ceiling, not a target. Every piece is graded on whether it does the work asked, not on length. The four Essential Questions go in one document. The other two are Discussion posts.</p></div>
+    <div class="prose" style="margin-top:24px"><p>Each piece is graded on whether it answers every part of the prompt, not on how long it is. The four Essential Questions go in one document. The other two are Discussion posts.</p></div>
   </section>
 
   <section id="objectives" aria-labelledby="h-obj">
@@ -441,29 +440,29 @@ footer{margin-top:clamp(64px,9vw,104px);border-top:1px solid var(--rule);padding
         <div class="chips"><span class="chip">Four questions, one post</span><span class="chip">90 pts + 10 for the check</span><span class="chip">Due by module deadline</span></div>
       </div>
     </div>
-    <div class="prose"><p>The four Essential Questions go in one document, uploaded to this assignment. Quote a source in each one and give a locator: a page number, or a line and the name of who wrote it. These are short on purpose. <strong>About 700 words total across all six pieces, and that is a ceiling, not a target.</strong> Every piece is graded on whether it does the work asked, not on length.</p></div>
+    <div class="prose"><p>The four Essential Questions go in one document, uploaded to this assignment. Quote a source in each one and give a locator: a page number, or a line and the name of who wrote it. These are short on purpose. Each piece is graded on whether it answers every part of the prompt, not on how long it is.</p></div>
 <article class="card eq" id="eq1">
-<div class="eq-top"><p class="eyebrow">Essential Question 1 · What decided the war · ~110 words</p><span class="eq-pts">15<small>PTS</small></span></div>
+<div class="eq-top"><p class="eyebrow">Essential Question 1 · What decided the war</p><span class="eq-pts">15<small>PTS</small></span></div>
 <blockquote>Identify the social, economic, and political factors that emerged after Gettysburg and Vicksburg and contributed to Union victory. Which of the four causes (generalship, industry, emancipation, Lincoln) breaks first under pressure, and why does it lean on the others?</blockquote>
 <p class="do"><b>Then do this</b>Pick the one cause you think breaks first when pushed, and name the cause it leans on. Say why, with a locator from Foner or Clark. You will argue these same four in class, so take a side.</p>
 </article>
 <article class="card eq" id="eq2">
-<div class="eq-top"><p class="eyebrow">Essential Question 2 · A nation, not a Union · ~110 words</p><span class="eq-pts">15<small>PTS</small></span></div>
+<div class="eq-top"><p class="eyebrow">Essential Question 2 · A nation, not a Union</p><span class="eq-pts">15<small>PTS</small></span></div>
 <blockquote>How did the Gettysburg Address reframe the purpose of the Civil War? What did Lincoln gain by dating the nation from 1776 instead of 1787, and by speaking of the “nation” instead of the “Union”?</blockquote>
 <p class="do"><b>Then do this</b>Quote one line of the Gettysburg Address with a locator. Say what Lincoln gains by 1776 instead of 1787, and what he gains by “nation” instead of “Union.” Then say who in 1863 would have heard the difference.</p>
 </article>
 <article class="card eq" id="eq3">
-<div class="eq-top"><p class="eyebrow">Essential Question 3 · Bigger circles · ~110 words</p><span class="eq-pts">15<small>PTS</small></span></div>
+<div class="eq-top"><p class="eyebrow">Essential Question 3 · Bigger circles</p><span class="eq-pts">15<small>PTS</small></span></div>
 <blockquote>Explain the significance of Lincoln’s Second Inaugural Address. Read its last paragraph as an argument for drawing “bigger circles.” Who was inside Lincoln’s circle in March 1865, and who was not yet?</blockquote>
 <p class="do"><b>Then do this</b>Quote the last paragraph of the Second Inaugural with a locator. Draw the circle: name two groups inside it in March 1865 and one group not yet. Then say whether Lincoln sounds angry, forgiving, or something else, and why.</p>
 </article>
 <article class="card eq" id="eq4">
-<div class="eq-top"><p class="eyebrow">Essential Question 4 · The ladder · ~110 words</p><span class="eq-pts">15<small>PTS</small></span></div>
+<div class="eq-top"><p class="eyebrow">Essential Question 4 · The ladder</p><span class="eq-pts">15<small>PTS</small></span></div>
 <blockquote>Place the events of 1863–1865 on the identity ladder (representation, belonging, inclusion, equality, power). Which rung had Black Americans reached by April 1865, and what evidence supports your answer?</blockquote>
 <p class="do"><b>Then do this</b>Choose one group and place it on the ladder in 1865. Say what the next rung would cost and who would set the price. Douglass, “The Work Before Us” (1868), is optional reading and is exactly about this: if you read it, tell me what he says the next rung is.</p>
 </article>
     <article class="card eq tn" id="then-now">
-      <div class="eq-top"><p class="eyebrow">Then and Now · ~275 words · Discussion tab</p><span class="eq-pts">30<small>PTS</small></span></div>
+      <div class="eq-top"><p class="eyebrow">Then and Now · Discussion tab</p><span class="eq-pts">30<small>PTS</small></span></div>
       <p style="font-size:18px">Post this last, after the four questions are done. Go back and open your own Prior Knowledge Check post from before class. Then write three paragraphs.</p>
       <ol>
         <li><strong>Quote yourself.</strong> Copy one sentence out of your own post, word for word, including the part that turned out to be wrong. Do not clean it up.</li>
