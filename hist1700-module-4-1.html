@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 4.1 · The American Revolution: Crisis Begins · HIST 1700</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400;1,500;1,700&amp;family=Inter+Tight:wght@300;400;500&amp;family=Inter:wght@400;500;600;700&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;family=Playfair+Display:wght@500;600&amp;display=swap">
+<style>
+:root{
+  --ink:#16171a;--night:#121a26;--deep:#0a121c;
+  --heading:#f2efe9;--body:#dcd8d1;--soft:#c8c4bc;--muted:#a3a7ae;--faint:#80858d;
+  --gold:#efcf98;--gold-light:#fff1d2;--rust:#c2653f;--slate:#8ea4bb;
+  --rule:#2c2f36;--glass:rgba(255,255,255,.045);--glass-border:rgba(255,255,255,.12);--pill-border:rgba(255,255,255,.25);
+  --source-a:rgba(26,42,60,.92);--source-b:rgba(14,23,34,.92);--source-label:#93a1b3;
+  --sky:#707e92;--sun:#d9a55c;--earth:#3a3029;
+  --display:"Playfair Display",Georgia,serif;--serif:"Newsreader",Georgia,serif;--quote:"Cormorant Garamond",Georgia,serif;--ui:"Inter",system-ui,sans-serif;--num:"Inter Tight","Inter",system-ui,sans-serif;
+  --gutter:clamp(16px,4vw,48px);--card:clamp(20px,3vw,32px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:linear-gradient(180deg,var(--ink) 0%,var(--night) 40%,var(--deep) 100%);background-attachment:fixed;color:var(--body);font-family:var(--serif);font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--gold);text-underline-offset:3px}
+a:hover{color:var(--gold-light)}
+p{margin:0 0 18px}
+h1,h2,h3,h4{font-family:var(--display);font-weight:500;color:var(--heading);margin:0}
+.wrap{max-width:900px;margin:0 auto;padding:0 var(--gutter)}
+.eyebrow{font-family:var(--ui);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:0 0 10px}
+.muted{color:var(--muted)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Hero */
+.hero{margin:16px;border-radius:28px;overflow:hidden;position:relative;color:var(--ink);
+  background:
+   radial-gradient(ellipse 38% 26% at 72% 63%,rgba(255,236,196,.95) 0%,rgba(244,196,120,.55) 38%,rgba(217,165,92,0) 72%),
+   linear-gradient(180deg,var(--sky) 0%,#9b9a92 34%,#c9a676 52%,var(--sun) 62%,#6a5340 63.2%,var(--earth) 78%,#241e1a 100%)}
+.hero-inner{max-width:900px;margin:0 auto;padding:clamp(40px,7vw,88px) var(--gutter) clamp(28px,4vw,44px)}
+.hero .eyebrow{color:var(--ink);font-weight:600}
+.hero h1{font-weight:600;font-size:clamp(46px,8vw,104px);line-height:.92;letter-spacing:-.02em;color:var(--ink);max-width:11ch}
+.hero-sub{font-family:var(--quote);font-style:italic;font-weight:700;font-size:clamp(24px,2.6vw,32px);line-height:1.2;margin:16px 0 0;color:var(--ink)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(120px,16vw,190px)}
+.pill{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;font-family:var(--ui);font-size:14px;text-decoration:none;border:1px solid var(--pill-border);color:var(--heading);background:rgba(10,18,28,.35);backdrop-filter:blur(6px);cursor:pointer}
+.pill:hover{color:var(--gold-light);border-color:var(--gold)}
+.pill.primary{background:var(--gold);color:var(--ink);border-color:var(--gold);font-weight:600}
+.pill.primary:hover{background:var(--gold-light);color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:14px;margin-top:28px;padding-top:20px;border-top:1px solid rgba(255,255,255,.18)}
+.stat b{display:block;font-family:var(--num);font-weight:300;font-size:30px;line-height:1.1;color:var(--heading)}
+.stat span{font-family:var(--ui);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+
+/* Sticky nav */
+.nav{position:sticky;top:0;z-index:20;background:rgba(16,22,32,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+.nav-inner{max-width:900px;margin:0 auto;padding:8px var(--gutter);display:flex;align-items:center;gap:12px}
+.nav-links{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;font-family:var(--ui);font-size:12px;color:var(--muted);text-decoration:none;border:1px solid transparent}
+.nav-links a:hover{color:var(--heading)}
+.nav-links a.active{color:var(--ink);background:var(--gold)}
+.nav-progress{flex:none;font-family:var(--ui);font-size:12px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.nav-progress .meter{width:64px;height:6px;border-radius:999px;background:var(--rule);overflow:hidden}
+.nav-progress .meter i{display:block;height:100%;width:0;background:var(--gold);transition:width .5s}
+@media (max-width:600px){.nav-progress .meter{display:none}}
+
+/* Sections */
+section{padding-top:clamp(64px,9vw,104px);scroll-margin-top:60px}
+.sec-head{margin-bottom:28px;max-width:680px}
+.sec-head h2{font-size:clamp(32px,4vw,48px);line-height:1.08}
+.sec-head .lede{font-family:var(--quote);font-style:italic;font-size:22px;line-height:1.3;color:var(--soft);margin:12px 0 0}
+h3{font-size:clamp(24px,2.6vw,30px);line-height:1.15;margin:44px 0 16px}
+h4{font-size:22px;line-height:1.2}
+
+.card{background:var(--glass);border:1px solid var(--glass-border);border-radius:20px;padding:var(--card)}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+
+/* Overview */
+.source{background:linear-gradient(160deg,var(--source-a),var(--source-b));border:1px solid var(--glass-border);border-radius:16px;box-shadow:0 10px 28px rgba(0,0,0,.35);padding:var(--card)}
+.overview-part{display:grid;grid-template-columns:120px 1fr;gap:20px;padding:22px 0;border-top:1px solid var(--rule)}
+.overview-part:first-child{border-top:0;padding-top:0}
+.overview-part:last-child{padding-bottom:0}
+.overview-part p{margin:0;font-size:19px;line-height:1.72}
+.overview-part .label{font-family:var(--ui);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);padding-top:6px}
+@media (max-width:640px){.overview-part{grid-template-columns:1fr;gap:6px}}
+
+/* Sequence */
+.sequence{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:28px;position:relative}
+.sequence::before{content:"";position:absolute;left:12%;right:12%;top:27px;height:1px;background:linear-gradient(90deg,var(--gold),var(--rule))}
+.seq{display:flex;flex-direction:column;align-items:center;text-align:center;text-decoration:none;padding:0 6px;position:relative}
+.seq .dot{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--num);font-weight:300;font-size:22px;color:var(--gold);background:var(--night);border:1px solid var(--gold);transition:background .2s}
+.seq:hover .dot{background:var(--gold);color:var(--ink)}
+.seq strong{font-family:var(--ui);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--heading);margin-top:12px;font-weight:500}
+.seq span{font-family:var(--ui);font-size:13px;color:var(--muted);margin-top:4px}
+@media (max-width:560px){.sequence{grid-template-columns:1fr 1fr;row-gap:24px}.sequence::before{display:none}}
+
+/* Pieces tracker */
+.pieces{list-style:none;margin:0;padding:0}
+.piece{display:grid;grid-template-columns:44px 1fr 150px 48px;align-items:center;gap:14px;padding:12px 0;border-top:1px solid var(--rule)}
+.piece:first-child{border-top:0}
+.piece input{appearance:none;-webkit-appearance:none;width:26px;height:26px;margin:9px;border-radius:8px;border:1.5px solid var(--pill-border);background:transparent;cursor:pointer;display:grid;place-content:center}
+.piece input::after{content:"";width:12px;height:7px;border:2px solid var(--ink);border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px);opacity:0}
+.piece input:checked{background:var(--gold);border-color:var(--gold)}
+.piece input:checked::after{opacity:1}
+.piece input:focus-visible{outline:2px solid var(--gold-light);outline-offset:2px}
+.piece label{cursor:pointer}
+.piece .name{font-size:18px;color:var(--heading);display:block}
+.piece .meta{font-family:var(--ui);font-size:12px;color:var(--muted)}
+.piece.done .name{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--gold)}
+.bar{height:8px;border-radius:999px;background:var(--rule);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold);transition:width .5s}
+.piece .pts{font-family:var(--num);font-size:22px;font-weight:300;color:var(--heading);text-align:right}
+.tracker-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:18px;padding-top:16px;border-top:1px solid var(--glass-border);font-family:var(--ui);font-size:13px;color:var(--muted)}
+.tracker-foot b{color:var(--gold);font-weight:500}
+@media (max-width:640px){.piece{grid-template-columns:44px 1fr 44px}.piece .bar{display:none}}
+
+/* Lists */
+.numlist{list-style:none;counter-reset:n;margin:0;padding:0}
+.numlist li{counter-increment:n;position:relative;padding:16px 0 16px 52px;border-top:1px solid var(--rule);font-size:18px;line-height:1.6}
+.numlist li:first-child{border-top:0}
+.numlist li::before{content:counter(n,decimal-leading-zero);position:absolute;left:0;top:18px;font-family:var(--ui);font-size:12px;letter-spacing:.14em;color:var(--gold)}
+.tag{display:inline-block;font-family:var(--ui);font-size:11px;letter-spacing:.06em;color:var(--gold);border:1px solid rgba(239,207,152,.4);border-radius:999px;padding:2px 10px;margin-left:6px;white-space:nowrap;vertical-align:2px}
+.eqlist li{font-family:var(--quote);font-style:italic;font-size:23px;line-height:1.3;color:var(--heading)}
+.eqlist li::before{font-style:normal;top:22px}
+
+.theme h4{margin-bottom:10px}
+.theme p{font-size:17px;line-height:1.6;margin:0 0 16px}
+
+/* Step blocks */
+.step-head{display:flex;align-items:flex-end;gap:20px;padding-bottom:20px;margin-bottom:28px;border-bottom:1px solid var(--rule)}
+.step-num{font-family:var(--num);font-weight:300;font-size:clamp(64px,9vw,104px);line-height:.8;color:var(--gold)}
+.step-head h2{font-size:clamp(32px,4vw,48px);line-height:1.05}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{font-family:var(--ui);font-size:12px;color:var(--soft);border:1px solid var(--glass-border);border-radius:999px;padding:4px 12px}
+.prose{max-width:680px}
+.prose p{font-size:19px;line-height:1.72}
+.sub{font-family:var(--ui);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:44px 0 6px}
+.subtitle{font-family:var(--display);font-size:26px;color:var(--heading);margin:0 0 12px;line-height:1.2}
+
+.src{display:flex;flex-direction:column;gap:10px}
+.src .kind{align-self:flex-start;font-family:var(--ui);font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:3px 10px;border-radius:999px;border:1px solid var(--glass-border);color:var(--slate)}
+.src .kind.primary{color:var(--gold);border-color:rgba(239,207,152,.45)}
+.src h4{font-family:var(--serif);font-size:19px;line-height:1.35;font-weight:500}
+.src .q{font-size:17px;line-height:1.55;color:var(--body);margin:0}
+.src .time{margin-top:auto;padding-top:10px;border-top:1px solid var(--rule);font-family:var(--ui);font-size:12px;color:var(--muted)}
+.src.optional{border-style:dashed}
+
+.context{margin-top:20px;border-left:0;font-size:17px;line-height:1.65}
+.context strong{color:var(--heading)}
+
+.pkc{border:1px solid rgba(239,207,152,.55);background:linear-gradient(160deg,rgba(239,207,152,.09),rgba(239,207,152,.02))}
+.pkc .numlist li{font-size:18px}
+.pkc .numlist strong{color:var(--gold)}
+.fineprint{font-family:var(--quote);font-style:italic;font-size:21px;line-height:1.35;color:var(--soft);margin:20px 0 0;max-width:680px}
+
+.note{display:flex;gap:14px;align-items:flex-start;margin:4px 0 28px;padding:16px 20px;border-radius:14px;background:rgba(142,164,187,.08);border:1px solid rgba(142,164,187,.28);font-size:17px;line-height:1.55}
+.note svg{flex:none;margin-top:3px;color:var(--gold)}
+.note strong{color:var(--gold);font-family:var(--ui);font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;margin-right:6px}
+
+.tnb .card p{margin:0;font-size:17px;line-height:1.6}
+.tnb .label{font-family:var(--display);font-size:28px;color:var(--gold);margin-bottom:8px}
+
+/* Essential question cards */
+.eq{margin-bottom:20px}
+.eq-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.eq-top .eyebrow{margin:0}
+.eq-pts{font-family:var(--num);font-weight:300;font-size:28px;color:var(--heading)}
+.eq-pts small{font-family:var(--ui);font-size:11px;letter-spacing:.12em;color:var(--muted);margin-left:4px}
+.eq blockquote{margin:0 0 18px;font-family:var(--quote);font-style:italic;font-weight:500;font-size:clamp(24px,2.6vw,30px);line-height:1.25;color:var(--heading)}
+.eq .do{font-size:18px;line-height:1.65;margin:0}
+.eq .do b{font-family:var(--ui);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-right:6px}
+.tn ol{margin:0 0 20px;padding-left:22px;font-size:18px;line-height:1.65}
+.tn ol li{margin-bottom:12px;padding-left:6px}
+.tn ol li::marker{color:var(--gold);font-family:var(--ui)}
+.callout{border-radius:14px;padding:16px 20px;border:1px solid rgba(239,207,152,.45);background:rgba(239,207,152,.06);font-size:17px;line-height:1.6;margin-top:12px}
+.callout strong{color:var(--gold)}
+
+/* Submit */
+.submit{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));counter-reset:s;list-style:none;padding:0;margin:0}
+.submit li{counter-increment:s}
+.submit li::before{content:counter(s);display:block;font-family:var(--num);font-weight:300;font-size:40px;line-height:1;color:var(--gold);margin-bottom:12px}
+.submit strong{display:block;font-family:var(--display);font-weight:500;font-size:22px;color:var(--heading);margin-bottom:6px}
+.submit span{font-size:16px;color:var(--muted)}
+
+/* Rubric */
+.crit{margin-bottom:16px;padding:0;overflow:hidden}
+.crit-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:18px var(--card);border-bottom:1px solid var(--glass-border)}
+.crit-head h4{font-size:21px}
+.crit-head .eq-pts{font-size:24px}
+.levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.level{padding:16px 20px;font-size:16px;line-height:1.55;border-right:1px solid var(--rule)}
+.level:last-child{border-right:0}
+.level .lv{display:flex;align-items:center;gap:8px;font-family:var(--ui);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.level .lv i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.l1 .lv i{background:var(--gold)}.l2 .lv i{background:var(--slate)}.l3 .lv i{background:var(--rust)}.l4 .lv i{background:var(--faint)}
+@media (max-width:720px){.level{border-right:0;border-top:1px solid var(--rule)}}
+
+.integrity{display:flex;gap:20px;align-items:flex-start;margin-top:44px}
+.integrity svg{flex:none;color:var(--gold)}
+.integrity p{margin:0;font-size:18px;line-height:1.65}
+
+footer{margin-top:clamp(64px,9vw,104px);border-top:1px solid var(--rule);padding:28px 0 56px}
+.foot{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+.foot .uvu{font-family:var(--ui);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+
+/* long-title override */
+.hero h1{max-width:15ch;font-size:clamp(40px,6.4vw,84px)}
+
+/* revisions carried from the edited 1.1 page */
+.pill.go{background:transparent;border-color:var(--gold);color:var(--gold);font-weight:500}
+.pill.go:hover{background:var(--gold);color:var(--ink)}
+.go-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.submit .pill{margin-top:14px;min-height:40px;font-size:13px;padding:0 16px}
+.banner{max-width:900px;margin:8px auto 0;padding:0 var(--gutter)}
+.banner img{display:block;width:100%;height:auto;border-radius:20px;border:1px solid var(--glass-border)}
+.banner.tall img{width:auto;max-width:100%;max-height:560px;margin:0 auto}
+.banner figcaption{font-family:var(--ui);font-size:12px;line-height:1.6;letter-spacing:.02em;color:var(--muted);margin-top:10px}
+.banner .credit{display:block;font-size:11px;color:var(--faint)}
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <div class="hero-inner">
+    <p class="eyebrow">HIST 1700 · Module 4.1 · 100 points</p>
+    <h1>The American Revolution: Crisis Begins</h1>
+    <p class="hero-sub">Approach. Analyze. Demonstrate.</p>
+    <div class="hero-actions">
+      <a class="pill primary" href="#step1">Start Step 1 →</a>
+      <a class="pill" href="#pkc">Prior Knowledge Check</a>
+      <a class="pill" href="#rubric">See the rubric</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>100</b><span>Points</span></div>
+      <div class="stat"><b>5</b><span>Pieces</span></div>
+      <div class="stat"><b>19</b><span>Minutes live steelman</span></div>
+      <div class="stat"><b>2</b><span>Source packets</span></div>
+    </div>
+  </div>
+</header>
+
+<figure class="banner tall" id="banner" role="img" aria-label="Figure 4.1 · The Bloody Massacre perpetrated in King Street. Engraving by Paul Revere, 1770.">
+  <img src="hist1700-module-4-1-banner.jpg" alt="" width="1364" height="1600" loading="eager" onerror="document.getElementById('banner').style.display='none'">
+  <figcaption>Figure 4.1 · <em>The Bloody Massacre perpetrated in King Street.</em> Engraving by Paul Revere, 1770.<span class="credit">Credit: Library of Congress. Public domain.</span></figcaption>
+</figure>
+
+<nav class="nav" aria-label="Module sections">
+  <div class="nav-inner">
+    <div class="nav-links">
+      <a href="#overview">Overview</a>
+      <a href="#pieces">Tasks</a>
+      <a href="#objectives">Goals</a>
+      <a href="#step1">Step 1</a>
+      <a href="#step2">Step 2</a>
+      <a href="#step3">Step 3</a>
+      <a href="#submit">Submit</a>
+      <a href="#rubric">Rubric</a>
+    </div>
+    <div class="nav-progress" aria-live="polite"><span class="meter" aria-hidden="true"><i data-meter></i></span><span><span data-done>0</span>/100</span></div>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <section id="overview" aria-labelledby="h-overview">
+    <div class="sec-head">
+      <p class="eyebrow">Module 4.1 · Overview</p>
+      <h2 id="h-overview">The bill, the argument, the resistance</h2>
+    </div>
+    <div class="source">
+<div class="overview-part">
+<div class="label">The setup</div>
+<p>The American Revolution was shaped by both global conflict and local resistance. The French and Indian War (1754–1763) secured British dominance in North America but left Britain with massive war debt and laws that restricted colonial access to the newly acquired lands with the Proclamation of 1763. To recover costs, Parliament imposed taxes and tightened trade enforcement on the colonies. Those measures, combined with a long tradition of self-government, sparked outrage and resistance across the colonies.</p>
+</div>
+<div class="overview-part">
+<div class="label">The argument</div>
+<p>British leaders defended “virtual representation” in Parliament, but colonists rejected it, demanding direct representation if they were to be taxed. Beginning with the Sugar Act and Stamp Act, and continuing through the Townshend Acts and Intolerable Acts, Britain’s economic policies galvanized new forms of protest: petitions, boycotts, Committees of Correspondence, and eventually violence. Events like the Boston Massacre, the Boston Tea Party, and the clashes at Lexington and Concord turned discontent into open revolution.</p>
+</div>
+<div class="overview-part">
+<div class="label">The resistance</div>
+<p>Colonial resistance was not merely reactive. Groups like the Sons and Daughters of Liberty organized boycotts and demonstrations, while revolutionary leaders drew on Enlightenment ideals to justify independence. What began as protests against taxes evolved into a movement questioning the very legitimacy of British power in America.</p>
+</div>
+    </div>
+
+    <h3 id="sequence">Module sequence</h3>
+    <div class="sequence">
+      <a class="seq" href="#step1"><span class="dot">1</span><strong>Approach</strong><span>Before class</span></a>
+      <a class="seq" href="#step2"><span class="dot">2</span><strong>Analyze</strong><span>In class</span></a>
+      <a class="seq" href="#step3"><span class="dot">3</span><strong>Demonstrate</strong><span>After class</span></a>
+      <a class="seq" href="#submit"><span class="dot">→</span><strong>Submit</strong><span>Canvas by deadline</span></a>
+    </div>
+  </section>
+
+  <section id="pieces" aria-labelledby="h-pieces">
+    <div class="sec-head">
+      <p class="eyebrow">Interactive · Track your progress</p>
+      <h2 id="h-pieces">What you do · Five pieces, 100 points</h2>
+    </div>
+    <div class="card">
+      <ul class="pieces">
+<li class="piece" data-pts="25"><input type="checkbox" id="p1" aria-label="Mark Virtual representation, argued honestly done"><label for="p1"><span class="name">Virtual representation, argued honestly</span><span class="meta">~175 words · In class, then at home</span></label><span class="bar" aria-hidden="true"><i style="width:85%"></i></span><span class="pts">25</span></li>
+<li class="piece" data-pts="15"><input type="checkbox" id="p2" aria-label="Mark Resistance, and who made it possible done"><label for="p2"><span class="name">Resistance, and who made it possible</span><span class="meta">~100 words · At home</span></label><span class="bar" aria-hidden="true"><i style="width:51%"></i></span><span class="pts">15</span></li>
+<li class="piece" data-pts="30"><input type="checkbox" id="p3" aria-label="Mark The point of no return done"><label for="p3"><span class="name">The point of no return</span><span class="meta">~200 words · At home</span></label><span class="bar" aria-hidden="true"><i style="width:100%"></i></span><span class="pts">30</span></li>
+<li class="piece" data-pts="10"><input type="checkbox" id="p4" aria-label="Mark Primary source organizer done"><label for="p4"><span class="name">Primary source organizer</span><span class="meta">HISTORY organizer · At home</span></label><span class="bar" aria-hidden="true"><i style="width:34%"></i></span><span class="pts">10</span></li>
+<li class="piece" data-pts="20"><input type="checkbox" id="p5" aria-label="Mark Then and Now done"><label for="p5"><span class="name">Then and Now</span><span class="meta">~125 words · Discussion tab · At home</span></label><span class="bar" aria-hidden="true"><i style="width:68%"></i></span><span class="pts">20</span></li>
+      </ul>
+      <div class="tracker-foot"><span>Checked off: <b><span data-done>0</span> of 100 points</b></span><span>Your checkmarks save in this browser only.</span></div>
+    </div>
+    <div class="prose" style="margin-top:24px"><p>Every piece below is a row on the rubric. Same name, same points, nothing hidden. Four questions, not eight: this module is graded on depth, not coverage. Fifty-five of the hundred points are on the two pieces that ask you to argue against yourself. The three written pieces and the organizer go in one upload; Then and Now goes in the Discussion tab.</p></div>
+  </section>
+
+  <section id="objectives" aria-labelledby="h-obj">
+    <div class="sec-head">
+      <p class="eyebrow">Learning objectives</p>
+      <h2 id="h-obj">Upon successful completion of this module students will be able to</h2>
+    </div>
+    <ol class="numlist">
+<li>Analyze how the financial impact of the French and Indian War reshaped Britain’s imperial policies toward the colonies. <span class="tag">Piece 1</span></li>
+<li>Evaluate how British efforts to exert power through taxation and enforcement provoked resistance movements. <span class="tag">Pieces 2 and 3</span></li>
+<li>Explain how colonial responses, political, economic, and violent, served as catalysts for revolution. <span class="tag">Pieces 3 and 5</span></li>
+    </ol>
+
+    <h3>Essential questions</h3>
+    <ol class="numlist eqlist">
+<li>Why did the French and Indian War change Britain’s approach to governing the colonies?</li>
+<li>How did concepts like “virtual representation” and “natural rights” shape colonial resistance?</li>
+<li>Were colonial protests primarily about economics, politics, or new ideological and religious movements?</li>
+    </ol>
+
+    <h3>Three themes to read for</h3>
+    <p class="prose">Each one belongs to a question below. Find the theme and you have most of the answer.</p>
+    <div class="grid">
+<div class="card theme"><h4>Cost and control</h4><p>Why a war won in 1763 pushed Parliament to tax and police colonies it had barely governed. Ask what each new measure was meant to collect, and what it actually cost.</p><span class="tag" style="margin:0">Goes with 1</span></div>
+<div class="card theme"><h4>Representation and rights</h4><p>Virtual representation against natural rights: who may tax whom, and on what authority. Ask who was represented, who said so, and who was left out of the argument.</p><span class="tag" style="margin:0">Goes with 2</span></div>
+<div class="card theme"><h4>Resistance organized</h4><p>From pamphlets and mobs to boycotts, committees, a Congress, and militia. Ask who did the work of each one, and what made it possible.</p><span class="tag" style="margin:0">Goes with 3</span></div>
+    </div>
+  </section>
+
+  <section id="step1" aria-labelledby="h-s1">
+    <div class="step-head">
+      <span class="step-num" aria-hidden="true">01</span>
+      <div>
+        <p class="eyebrow">Step 1</p>
+        <h2 id="h-s1">Approach</h2>
+        <div class="chips"><span class="chip">Complete before the class session</span><span class="chip">Reading before class</span></div>
+      </div>
+    </div>
+    <div class="prose"><p>Do the reading and post your Prior Knowledge Check before the class session. Bring both source packets to class. Step 2 puts you in a live argument over Whately, and you will need G2 and F4 in front of you.</p></div>
+
+    <p class="sub">1A</p>
+    <h3 class="subtitle">Read: Foner, two source packets, and one video</h3>
+    <div class="prose"><p>You don’t need to read every word. Find each source’s central claim and <strong>one sentence you could quote from memory in class.</strong></p></div>
+    <div class="grid">
+<article class="card src">
+<span class="kind">Secondary source</span>
+<h4>Eric Foner, <em>Give Me Liberty!</em>, Chapter 5, pp. 172–211</h4>
+<p class="q">Required reading. Quote whichever source actually gives you the sentence you need.</p>
+<span class="time">Required</span>
+</article>
+<article class="card src">
+<span class="kind primary">Primary source</span>
+<h4>Source Packet One, Documents A to D: “Poplicola” and “An Old Prophet”</h4>
+<p class="q">One quarrel argued in a New York newspaper in 1773: the Tea Act debated in Rivington’s <em>New-York Gazetteer</em>, November and December 1773, plus Gordon Wood (C) and Emma Rothschild (D) on what the quarrel was really about. Both writers are colonists. Posted in Canvas.</p>
+<span class="time">Posted in Canvas</span>
+</article>
+<article class="card src">
+<span class="kind primary">Primary source</span>
+<h4>Source Packet Two, Documents E to H: “The Machinery of the Crisis”</h4>
+<p class="q">Samuel Adams’s instructions to Boston’s representatives (1764); the Declaration of Rights and Grievances of the Stamp Act Congress (1765); Thomas Whately on virtual representation (1765) with the Declaratory Act (1766); and the Townshend Revenue Act salary clause (1767). All public domain. Posted in Canvas.</p>
+<span class="time">Posted in Canvas</span>
+</article>
+<article class="card src">
+<span class="kind">Video</span>
+<h4>The Boston Massacre, John Adams (HBO)</h4>
+<p class="q">Five minutes. Watch it with the engraving in mind: what does a screen version of King Street choose to show?</p>
+<span class="time">5 min</span>
+</article>
+<article class="card src optional">
+<span class="kind">Optional free supplement</span>
+<h4><a href="https://whobelonged.com/chapter-8.html" target="_blank" rel="noopener">Jason L. Clark, <em>The Rejection of Empire: Sugar, Stamps, and Tea, 1763–1776</em>, Chapter 8</a> of <em>Who Belonged? Who Decided?</em></h4>
+<p class="q">Optional background on the same ground as Foner, from the Sugar Act through Lexington and Concord. Not required reading.</p>
+<span class="time"><a href="https://whobelonged.com/chapter-8.html" target="_blank" rel="noopener">Read the chapter →</a></span>
+</article>
+<article class="card src optional">
+<span class="kind">Primary source · Optional</span>
+<h4>Debates over the Tea Act, <em>New-York Gazetteer</em>, 1773</h4>
+<p class="q">The full newspaper texts behind Packet One. Optional.</p>
+<span class="time">Optional</span>
+</article>
+    </div>
+<div class="card context"><strong>About the locators:</strong> Packet One is A1 to A6 (Poplicola), B1 to B5 (An Old Prophet), C1 to C4 (Wood), and D1 to D4 (Rothschild). Packet Two is E1 to E3 (Adams), F1 to F6 (Declaration of Rights), G1 to G5 (Whately and the Declaratory Act), and H1 to H2 (Townshend Act). The two packets never share a code, so a citation is always unambiguous.</div>
+<h3 class="subtitle" style="margin-top:36px">Key events, 1754 to 1775</h3>
+<div class="card context">
+<strong>1754–63</strong> French and Indian War ends with British victory; debt prompts new colonial taxes.<br>
+<strong>1760–61</strong> Writs of assistance authorize open-ended searches; colonial lawyers protest violations of rights.<br>
+<strong>1763</strong> Proclamation of 1763 prohibits colonial expansion into former French territory.<br>
+<strong>1764</strong> Sugar Act tightens trade enforcement; colonists object to taxation without representation.<br>
+<strong>1765</strong> Stamp Act sparks boycotts, mob protests, and the Sons of Liberty. The Stamp Act Congress answers with a Declaration of Rights and Grievances.<br>
+<strong>1766</strong> Stamp Act repealed; the Declaratory Act claims authority to bind the colonies “in all cases whatsoever.”<br>
+<strong>1767</strong> Townshend Acts impose duties on imports and move royal salaries out of colonial hands; Daughters of Liberty encourage homespun alternatives.<br>
+<strong>1770</strong> Boston Massacre escalates tensions and becomes propaganda in colonial newspapers.<br>
+<strong>1772</strong> Committees of Correspondence form networks of colonial resistance.<br>
+<strong>1773</strong> Boston Tea Party defies British trade monopoly.<br>
+<strong>1774</strong> Intolerable Acts punish Massachusetts; the First Continental Congress convenes.<br>
+<strong>1775</strong> Fighting breaks out at Lexington and Concord; the Revolution begins.
+</div>
+
+    <p class="sub" id="pkc" style="scroll-margin-top:70px">1B · Ungraded · Discussion tab · before you read</p>
+    <h3 class="subtitle">Prior Knowledge Check</h3>
+    <div class="card pkc">
+      <p style="font-size:18px">Answer these four before you read anything. Two or three sentences each, in the Discussion tab. Do not look anything up. Do not ask an AI. The whole point is what is already in your head on the way in.</p>
+      <ol class="numlist">
+<li><strong>The cause.</strong> Why do you think the American colonies broke from Britain? Guess.</li>
+<li><strong>The slogan.</strong> What does “no taxation without representation” mean to you, and where did you learn it?</li>
+<li><strong>The Tea Party.</strong> What do you think the Boston Tea Party was, and who did it?</li>
+<li><strong>The line.</strong> Was there a moment when the colonies could no longer have stayed in the empire? When, and what made it so? Your gut.</li>
+      </ol>
+      <div class="go-row"><a class="pill go" href="https://uvu.instructure.com/courses/651704/discussion_topics/4597865" target="_blank" rel="noopener">Post in Discussion 4.1: What Do You Already Think? →</a></div>
+    </div>
+    <p class="fineprint">“I don’t know” written honestly is worth full credit. Being wrong costs you nothing. The only way to lose points is to look it up, because a looked-up answer is useless to you later, and later is the whole reason we do this.</p>
+
+  </section>
+
+  <section id="step2" aria-labelledby="h-s2">
+    <div class="step-head">
+      <span class="step-num" aria-hidden="true">02</span>
+      <div>
+        <p class="eyebrow">Step 2</p>
+        <h2 id="h-s2">Analyze</h2>
+        <div class="chips"><span class="chip">In-class activities</span><span class="chip">Lecture plus a 19-minute table exercise</span><span class="chip">Nothing to turn in</span></div>
+      </div>
+    </div>
+    <div class="prose"><p>These activities happen in class. You don’t submit anything for Step 2, but <strong>keep your notes</strong>, because you’ll need them in Step 3.</p></div>
+
+<p class="sub">2A · Lecture and discussion</p>
+<h3 class="subtitle">From the bill to the shooting</h3>
+<div class="prose"><p>Prof. Clark’s lecture runs from the peace of 1763 to Lexington and Concord. You will have guided notes in hand, two discussion stops, a think-pair-share at King Street, and a vote on the point of no return at the start and again at the end.</p></div>
+<div class="note"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><div><strong>Write down</strong>your first vote, your second vote, and the fact that moved you or held you.</div></div>
+
+<p class="sub">2B · 19 minutes · Think 4, Talk 9, Share 6</p>
+<h3 class="subtitle">Steelman Whately, live</h3>
+<div class="prose"><p>We run the first written piece live, because a steelman is much harder to fake out loud than on paper. <strong>Think (4 min):</strong> alone, on paper, write Whately’s case in two sentences, in your own words, as strongly as you can put it. No rebuttal yet. If your version sounds ridiculous, you have written it wrong. <strong>Talk (9 min):</strong> in threes, read your Whately aloud. The other two try to break it using F4 and F5, and only those. Then switch. <strong>Share (6 min):</strong> one table gives the best Whately in the room; one gives the answer that actually lands; one says what would have had to be true in 1765 for Whately to win the argument.</p></div>
+<div class="note"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><div><strong>Write down</strong>the line from class that cuts against the answer you came in with, with its locator. The guided notes have space for it, and you will want it when you write.</div></div>
+
+    <h3 class="subtitle" style="margin-top:44px">Then, Now, and the bridge between them</h3>
+    <div class="grid tnb">
+      <div class="card"><div class="label">Then</div><p>Writs of assistance, the Townshend salary clause, the Committees of Correspondence, and the organized boycott are the four cases to choose from in this module. Each is a named thing, in a named year, with a named effect.</p></div>
+      <div class="card"><div class="label">Now</div><p>Yours to name: one specific present-day case, a law, court decision, company, or event, with a date. A category is not a case.</p></div>
+      <div class="card"><div class="label">Bridge</div><p>What does the 1760s case let you see in your case that you would otherwise miss, and where does the parallel break?</p></div>
+    </div>
+
+  </section>
+
+  <section id="step3" aria-labelledby="h-s3">
+    <div class="step-head">
+      <span class="step-num" aria-hidden="true">03</span>
+      <div>
+        <p class="eyebrow">Step 3</p>
+        <h2 id="h-s3">Demonstrate</h2>
+        <div class="chips"><span class="chip">Three questions, one organizer, one post</span><span class="chip">100 pts</span><span class="chip">Due by module deadline</span></div>
+      </div>
+    </div>
+    <div class="prose"><p>Three questions and the organizer are 80 of the 100 points. Every claim carries a locator, and the packets exist so you have something specific to point at. These are short on purpose. A tight answer that tests something beats a long one that covers everything. <strong>500 to 600 words total across the four written pieces, and that is a ceiling, not a target.</strong> The organizer is not prose and does not count against it.</p></div>
+<article class="card eq">
+<div class="eq-top"><p class="eyebrow">Piece 1 · Virtual representation, argued honestly · ~175 words</p><span class="eq-pts">25<small>PTS</small></span></div>
+<blockquote>Whately says the colonists are represented exactly as Manchester and Birmingham are represented, and neither elects a member (G1 to G3). The Stamp Act Congress answers that the colonies cannot be represented in the Commons (F4).</blockquote>
+<p class="do"><b>Then do this</b>State Whately’s case in its strongest form first, then answer it. An answer that does not take him seriously will not score well.</p>
+</article>
+<article class="card eq">
+<div class="eq-top"><p class="eyebrow">Piece 2 · Resistance, and who made it possible · ~100 words</p><span class="eq-pts">15<small>PTS</small></span></div>
+<blockquote>Compare the Sons and the Daughters of Liberty. Clark argues that the boycott was only as workable as its replacement economy, and that the replacement economy was the women’s.</blockquote>
+<p class="do"><b>Then do this</b>Use that claim: what did each group actually contribute, and which contribution was harder to replace?</p>
+</article>
+<article class="card eq">
+<div class="eq-top"><p class="eyebrow">Piece 3 · The point of no return · ~200 words</p><span class="eq-pts">30<small>PTS</small></span></div>
+<blockquote>Somewhere between 1763 and April 1775, colonial objectives crossed from redress of grievances to independence.</blockquote>
+<p class="do"><b>Then do this</b>Nominate the point of no return, the Tea Party, the Massachusetts Government Act, Lexington and Concord, or a candidate of your own, and convince the reader it was there. Then make the best case you can that a different candidate deserves the title. <strong>The second half is not optional.</strong></p>
+</article>
+<article class="card eq">
+<div class="eq-top"><p class="eyebrow">Piece 4 · Primary source organizer</p><span class="eq-pts">10<small>PTS</small></span></div>
+<blockquote>Use the HISTORY graphic organizer on Packet One, Documents A and B, the two newspaper pieces.</blockquote>
+<p class="do"><b>Then do this</b>Both writers are colonists. Neither is a British official.</p>
+</article>
+    <article class="card eq tn" id="then-now">
+      <div class="eq-top"><p class="eyebrow">Piece 5 · Then and Now · ~125 words · Discussion tab</p><span class="eq-pts">20<small>PTS</small></span></div>
+      <p style="font-size:18px">Pick one of the four below, or bring your own. <strong>A category is not a case.</strong> Name one specific thing: a named law, a named court decision, a named company, a named event, with a date. “Surveillance” is a category. “<em>Carpenter v. United States</em> (2018)” is a case. “Taxes” is a category. “The Townshend duty on glass” is a case.</p>
+      <ol>
+        <li><strong>Writs of assistance and the general warrant.</strong> The 1760–61 writs authorized open-ended searches of private property with no particular target named. That problem produced the Fourth Amendment. Its modern form is the digital search: <em>Riley v. California</em> (2014) on searching a phone incident to arrest, and <em>Carpenter v. United States</em> (2018) on cell-site location records. This is the cleanest parallel in the module.</li>
+        <li><strong>The Townshend salary clause and the power of the purse.</strong> When the people who pay an official’s salary change, so does the person that official answers to. Any current fight over who funds an agency runs on the same logic.</li>
+        <li><strong>Committees of Correspondence and networked coordination.</strong> Clark’s line is that the quiet years did their own work. The committees were infrastructure built before anyone needed it.</li>
+        <li><strong>Non-importation and the organized boycott.</strong> Including the enforcement problem: what the Sons of Liberty did to colonists who kept buying.</li>
+      </ol>
+      <div class="callout">Then do all three moves: <strong>name the case, say what the 1760s case lets you see in it that you would otherwise miss, and name one specific way the parallel breaks.</strong> The third move is graded, not decorative. Do not use the online sales tax case here. That one belongs to Module 3.1 and runs on the same structure, enforcement changing without the rate changing, as the Sugar Act.</div>
+    <div class="go-row"><a class="pill go" href="https://uvu.instructure.com/courses/651704/discussion_topics/4597865" target="_blank" rel="noopener">Open your Prior Knowledge Check post →</a><a class="pill go" href="https://uvu.instructure.com/courses/651704/discussion_topics/4597866" target="_blank" rel="noopener">Post in Discussion 4.1: Then and Now →</a></div>
+    </article>
+    <h3 class="subtitle" style="margin-top:36px">Locators</h3>
+    <div class="card context">
+Every quotation carries a locator: a code, a section heading, or a page number, close enough that I can find the line in ten seconds.<br><br>
+<strong>Packet One:</strong> A1 to A6 Poplicola · B1 to B5 An Old Prophet · C1 to C4 Wood · D1 to D4 Rothschild. Example: (Old Prophet, B5)<br>
+<strong>Packet Two:</strong> E1 to E3 Adams · F1 to F6 Declaration of Rights · G1 to G5 Whately and the Declaratory Act · H1 to H2 Townshend Act. Example: (Townshend Act, H1, sec. IV)<br>
+<strong>Clark:</strong> section heading. Example: (Clark Ch. 8, “The Sugar Act”)<br>
+<strong>Foner:</strong> page number. Example: (Foner, p. 187)<br><br>
+“The reading says” is not a locator. A locator proves the line exists. It does not prove the line helps you. For every quotation you use, be able to finish this sentence in your head before it goes in: <em>this line proves ______, which the other side cannot explain.</em> If you cannot finish it, the quotation is decoration, and decoration earns nothing here.
+    </div>
+  </section>
+
+  <section id="submit" aria-labelledby="h-sub">
+    <div class="sec-head">
+      <p class="eyebrow">Submit</p>
+      <h2 id="h-sub">Three things, in this order</h2>
+    </div>
+    <ol class="submit">
+      <li class="card"><strong>Prior Knowledge Check</strong><span>Discussion tab, before you read</span><br><a class="pill go" href="https://uvu.instructure.com/courses/651704/discussion_topics/4597865" target="_blank" rel="noopener">Discussion 4.1 →</a></li>
+      <li class="card"><strong>Pieces 1 to 3 and the organizer</strong><span>One upload to this assignment, .docx or .pdf, each written piece under its own heading in the order above, with your primary source organizer on Documents A and B</span></li>
+      <li class="card"><strong>Then and Now</strong><span>Discussion tab, after the other pieces</span><br><a class="pill go" href="https://uvu.instructure.com/courses/651704/discussion_topics/4597866" target="_blank" rel="noopener">Discussion 4.1 →</a></li>
+    </ol>
+    <div class="prose" style="margin-top:24px"><p>Headings are how the rubric rows get matched to your work. Late work, AI use, and the grading scale are in the syllabus. If your week is going sideways, tell me before the deadline and we will work something out.</p></div>
+  </section>
+
+  <section id="rubric" aria-labelledby="h-rub">
+    <div class="sec-head">
+      <p class="eyebrow">Grading rubric</p>
+      <h2 id="h-rub">100 points</h2>
+    </div>
+
+<div class="card crit">
+<div class="crit-head"><h4>Virtual representation, argued honestly</h4><span class="eq-pts">25<small>PTS</small></span></div>
+<div class="levels">
+<div class="level l1"><span class="lv"><i></i>Exceptional · 25</span>Whately’s case is stated so strongly that a reader could mistake it for your own position, using G1 to G3. Only then is it answered, from F4, with locators on both sides. The answer meets the strongest version, not a weak one.</div>
+<div class="level l2"><span class="lv"><i></i>Proficient · 21</span>A fair statement of Whately’s case followed by a real answer, both cited. The steelman is accurate but stops short of its strongest form.</div>
+<div class="level l3"><span class="lv"><i></i>Developing · 15</span>Whately’s position appears but is summarized quickly or softened before being answered. The rebuttal arrives before the case is fully made.</div>
+<div class="level l4"><span class="lv"><i></i>Not yet · 6</span>Whately is characterized rather than argued, or is refuted without first being stated. No locators.</div>
+</div>
+</div>
+<div class="card crit">
+<div class="crit-head"><h4>Resistance, and who made it possible</h4><span class="eq-pts">15<small>PTS</small></span></div>
+<div class="levels">
+<div class="level l1"><span class="lv"><i></i>Exceptional · 15</span>Both the Sons and the Daughters get a specific, sourced contribution, and the answer rules on which was harder to replace, using Clark’s replacement-economy claim as the test.</div>
+<div class="level l2"><span class="lv"><i></i>Proficient · 13</span>Both groups get specific contributions and a ruling is made, though the ruling rests on assertion more than on the replacement-economy argument.</div>
+<div class="level l3"><span class="lv"><i></i>Developing · 9</span>Both groups are described but the contributions stay general, or no ruling is made on which was harder to replace.</div>
+<div class="level l4"><span class="lv"><i></i>Not yet · 4</span>Only one group is discussed, or both are mentioned without contributions attached.</div>
+</div>
+</div>
+<div class="card crit">
+<div class="crit-head"><h4>The point of no return</h4><span class="eq-pts">30<small>PTS</small></span></div>
+<div class="levels">
+<div class="level l1"><span class="lv"><i></i>Exceptional · 30</span>A dated nomination, argued from evidence with locators. Then the strongest rival candidate, argued as well as the nomination itself. A reader cannot tell from the rival paragraph alone which one you chose.</div>
+<div class="level l2"><span class="lv"><i></i>Proficient · 25</span>A dated nomination, argued. A rival candidate is raised and given a real case, though a weaker one than the nomination.</div>
+<div class="level l3"><span class="lv"><i></i>Developing · 18</span>A nomination is made and defended. The rival candidate is named and dismissed rather than argued, or is chosen because it is easy to beat.</div>
+<div class="level l4"><span class="lv"><i></i>Not yet · 8</span>A nomination with no rival candidate, or a rival named in a sentence. The second half of the question is missing.</div>
+</div>
+</div>
+<div class="card crit">
+<div class="crit-head"><h4>Primary source organizer</h4><span class="eq-pts">10<small>PTS</small></span></div>
+<div class="levels">
+<div class="level l1"><span class="lv"><i></i>Exceptional · 10</span>HISTORY organizer completed on Documents A and B, every field filled, with specifics drawn from the documents.</div>
+<div class="level l2"><span class="lv"><i></i>Proficient · 8</span>Organizer complete on both documents, with one or two fields answered thinly.</div>
+<div class="level l3"><span class="lv"><i></i>Developing · 6</span>Organizer partially complete, or completed on only one document.</div>
+<div class="level l4"><span class="lv"><i></i>Not yet · 2</span>Organizer largely blank or absent.</div>
+</div>
+</div>
+<div class="card crit">
+<div class="crit-head"><h4>Then and Now</h4><span class="eq-pts">20<small>PTS</small></span></div>
+<div class="levels">
+<div class="level l1"><span class="lv"><i></i>Exceptional · 20</span>One named case with a date. Says what the 1760s case lets you see in it that you would otherwise miss, not merely that the two resemble each other. Names one specific way the parallel breaks, and the break is structural rather than cosmetic.</div>
+<div class="level l2"><span class="lv"><i></i>Proficient · 17</span>A named, dated case with a real explanation and a named break. One of the three moves is thinner than the other two.</div>
+<div class="level l3"><span class="lv"><i></i>Developing · 12</span>A case is named but stays close to a category, or the explanation asserts a resemblance without saying what the history reveals, or the break is generic.</div>
+<div class="level l4"><span class="lv"><i></i>Not yet · 5</span>A category rather than a case, or no break named at all.</div>
+</div>
+</div>
+
+    <div class="source integrity">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+      <div>
+        <p class="eyebrow">A note on academic integrity and AI</p>
+        <p>This assignment isn’t policed by detection software. It is built so that an unrevised AI submission cannot earn credit. Your Whately steelman runs live at a table, every quotation needs a locator and a reason it helps you, and fifty-five of the hundred points are for arguing against yourself, the move an unexamined draft skips.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="foot">
+      <a class="pill" href="#top">Back to top ↑</a>
+      <span class="uvu">Utah Valley University · HIST 1700</span>
+    </div>
+  </footer>
+</main>
+
+<script>
+(function(){
+  var KEY='hist1700-m4-1-pieces';
+  var saved={};
+  try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+  var pieces=[].slice.call(document.querySelectorAll('.piece'));
+  function update(){
+    var done=0,state={};
+    pieces.forEach(function(li){
+      var cb=li.querySelector('input');
+      li.classList.toggle('done',cb.checked);
+      state[cb.id]=cb.checked;
+      if(cb.checked)done+=+li.getAttribute('data-pts');
+    });
+    [].forEach.call(document.querySelectorAll('[data-done]'),function(el){el.textContent=done});
+    var m=document.querySelector('[data-meter]');if(m)m.style.width=done+'%';
+    try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}
+  }
+  pieces.forEach(function(li){
+    var cb=li.querySelector('input');
+    if(saved[cb.id])cb.checked=true;
+    cb.addEventListener('change',update);
+  });
+  update();
+
+  var links=[].slice.call(document.querySelectorAll('.nav-links a'));
+  var targets=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
+  function spy(){
+    var y=window.scrollY+120,idx=-1;
+    targets.forEach(function(t,i){if(t&&t.offsetTop<=y)idx=i});
+    links.forEach(function(a,i){
+      var on=i===idx;a.classList.toggle('active',on);
+      if(on){a.setAttribute('aria-current','true');}else{a.removeAttribute('aria-current');}
+    });
+    if(idx>=0){var a=links[idx],box=a.parentNode;var l=a.offsetLeft-box.offsetLeft;if(l<box.scrollLeft||l+a.offsetWidth>box.scrollLeft+box.clientWidth)box.scrollTo({left:l-16,behavior:'smooth'});}
+  }
+  window.addEventListener('scroll',spy,{passive:true});spy();
+})();
+</script>
+</body>
+</html>

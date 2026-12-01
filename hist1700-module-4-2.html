@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 4.2 · From Protest to Revolution · HIST 1700</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400;1,500;1,700&amp;family=Inter+Tight:wght@300;400;500&amp;family=Inter:wght@400;500;600;700&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;family=Playfair+Display:wght@500;600&amp;display=swap">
+<style>
+:root{
+  --ink:#16171a;--night:#121a26;--deep:#0a121c;
+  --heading:#f2efe9;--body:#dcd8d1;--soft:#c8c4bc;--muted:#a3a7ae;--faint:#80858d;
+  --gold:#efcf98;--gold-light:#fff1d2;--rust:#c2653f;--slate:#8ea4bb;
+  --rule:#2c2f36;--glass:rgba(255,255,255,.045);--glass-border:rgba(255,255,255,.12);--pill-border:rgba(255,255,255,.25);
+  --source-a:rgba(26,42,60,.92);--source-b:rgba(14,23,34,.92);--source-label:#93a1b3;
+  --sky:#707e92;--sun:#d9a55c;--earth:#3a3029;
+  --display:"Playfair Display",Georgia,serif;--serif:"Newsreader",Georgia,serif;--quote:"Cormorant Garamond",Georgia,serif;--ui:"Inter",system-ui,sans-serif;--num:"Inter Tight","Inter",system-ui,sans-serif;
+  --gutter:clamp(16px,4vw,48px);--card:clamp(20px,3vw,32px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:linear-gradient(180deg,var(--ink) 0%,var(--night) 40%,var(--deep) 100%);background-attachment:fixed;color:var(--body);font-family:var(--serif);font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--gold);text-underline-offset:3px}
+a:hover{color:var(--gold-light)}
+p{margin:0 0 18px}
+h1,h2,h3,h4{font-family:var(--display);font-weight:500;color:var(--heading);margin:0}
+.wrap{max-width:900px;margin:0 auto;padding:0 var(--gutter)}
+.eyebrow{font-family:var(--ui);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:0 0 10px}
+.muted{color:var(--muted)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Hero */
+.hero{margin:16px;border-radius:28px;overflow:hidden;position:relative;color:var(--ink);
+  background:
+   radial-gradient(ellipse 38% 26% at 72% 63%,rgba(255,236,196,.95) 0%,rgba(244,196,120,.55) 38%,rgba(217,165,92,0) 72%),
+   linear-gradient(180deg,var(--sky) 0%,#9b9a92 34%,#c9a676 52%,var(--sun) 62%,#6a5340 63.2%,var(--earth) 78%,#241e1a 100%)}
+.hero-inner{max-width:900px;margin:0 auto;padding:clamp(40px,7vw,88px) var(--gutter) clamp(28px,4vw,44px)}
+.hero .eyebrow{color:var(--ink);font-weight:600}
+.hero h1{font-weight:600;font-size:clamp(46px,8vw,104px);line-height:.92;letter-spacing:-.02em;color:var(--ink);max-width:11ch}
+.hero-sub{font-family:var(--quote);font-style:italic;font-weight:700;font-size:clamp(24px,2.6vw,32px);line-height:1.2;margin:16px 0 0;color:var(--ink)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(120px,16vw,190px)}
+.pill{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;font-family:var(--ui);font-size:14px;text-decoration:none;border:1px solid var(--pill-border);color:var(--heading);background:rgba(10,18,28,.35);backdrop-filter:blur(6px);cursor:pointer}
+.pill:hover{color:var(--gold-light);border-color:var(--gold)}
+.pill.primary{background:var(--gold);color:var(--ink);border-color:var(--gold);font-weight:600}
+.pill.primary:hover{background:var(--gold-light);color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:14px;margin-top:28px;padding-top:20px;border-top:1px solid rgba(255,255,255,.18)}
+.stat b{display:block;font-family:var(--num);font-weight:300;font-size:30px;line-height:1.1;color:var(--heading)}
+.stat span{font-family:var(--ui);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+
+/* Sticky nav */
+.nav{position:sticky;top:0;z-index:20;background:rgba(16,22,32,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+.nav-inner{max-width:900px;margin:0 auto;padding:8px var(--gutter);display:flex;align-items:center;gap:12px}
+.nav-links{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;font-family:var(--ui);font-size:12px;color:var(--muted);text-decoration:none;border:1px solid transparent}
+.nav-links a:hover{color:var(--heading)}
+.nav-links a.active{color:var(--ink);background:var(--gold)}
+.nav-progress{flex:none;font-family:var(--ui);font-size:12px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.nav-progress .meter{width:64px;height:6px;border-radius:999px;background:var(--rule);overflow:hidden}
+.nav-progress .meter i{display:block;height:100%;width:0;background:var(--gold);transition:width .5s}
+@media (max-width:600px){.nav-progress .meter{display:none}}
+
+/* Sections */
+section{padding-top:clamp(64px,9vw,104px);scroll-margin-top:60px}
+.sec-head{margin-bottom:28px;max-width:680px}
+.sec-head h2{font-size:clamp(32px,4vw,48px);line-height:1.08}
+.sec-head .lede{font-family:var(--quote);font-style:italic;font-size:22px;line-height:1.3;color:var(--soft);margin:12px 0 0}
+h3{font-size:clamp(24px,2.6vw,30px);line-height:1.15;margin:44px 0 16px}
+h4{font-size:22px;line-height:1.2}
+
+.card{background:var(--glass);border:1px solid var(--glass-border);border-radius:20px;padding:var(--card)}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+
+/* Overview */
+.source{background:linear-gradient(160deg,var(--source-a),var(--source-b));border:1px solid var(--glass-border);border-radius:16px;box-shadow:0 10px 28px rgba(0,0,0,.35);padding:var(--card)}
+.overview-part{display:grid;grid-template-columns:120px 1fr;gap:20px;padding:22px 0;border-top:1px solid var(--rule)}
+.overview-part:first-child{border-top:0;padding-top:0}
+.overview-part:last-child{padding-bottom:0}
+.overview-part p{margin:0;font-size:19px;line-height:1.72}
+.overview-part .label{font-family:var(--ui);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);padding-top:6px}
+@media (max-width:640px){.overview-part{grid-template-columns:1fr;gap:6px}}
+
+/* Sequence */
+.sequence{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:28px;position:relative}
+.sequence::before{content:"";position:absolute;left:12%;right:12%;top:27px;height:1px;background:linear-gradient(90deg,var(--gold),var(--rule))}
+.seq{display:flex;flex-direction:column;align-items:center;text-align:center;text-decoration:none;padding:0 6px;position:relative}
+.seq .dot{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--num);font-weight:300;font-size:22px;color:var(--gold);background:var(--night);border:1px solid var(--gold);transition:background .2s}
+.seq:hover .dot{background:var(--gold);color:var(--ink)}
+.seq strong{font-family:var(--ui);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--heading);margin-top:12px;font-weight:500}
+.seq span{font-family:var(--ui);font-size:13px;color:var(--muted);margin-top:4px}
+@media (max-width:560px){.sequence{grid-template-columns:1fr 1fr;row-gap:24px}.sequence::before{display:none}}
+
+/* Pieces tracker */
+.pieces{list-style:none;margin:0;padding:0}
+.piece{display:grid;grid-template-columns:44px 1fr 150px 48px;align-items:center;gap:14px;padding:12px 0;border-top:1px solid var(--rule)}
+.piece:first-child{border-top:0}
+.piece input{appearance:none;-webkit-appearance:none;width:26px;height:26px;margin:9px;border-radius:8px;border:1.5px solid var(--pill-border);background:transparent;cursor:pointer;display:grid;place-content:center}
+.piece input::after{content:"";width:12px;height:7px;border:2px solid var(--ink);border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px);opacity:0}
+.piece input:checked{background:var(--gold);border-color:var(--gold)}
+.piece input:checked::after{opacity:1}
+.piece input:focus-visible{outline:2px solid var(--gold-light);outline-offset:2px}
+.piece label{cursor:pointer}
+.piece .name{font-size:18px;color:var(--heading);display:block}
+.piece .meta{font-family:var(--ui);font-size:12px;color:var(--muted)}
+.piece.done .name{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--gold)}
+.bar{height:8px;border-radius:999px;background:var(--rule);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold);transition:width .5s}
+.piece .pts{font-family:var(--num);font-size:22px;font-weight:300;color:var(--heading);text-align:right}
+.tracker-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:18px;padding-top:16px;border-top:1px solid var(--glass-border);font-family:var(--ui);font-size:13px;color:var(--muted)}
+.tracker-foot b{color:var(--gold);font-weight:500}
+@media (max-width:640px){.piece{grid-template-columns:44px 1fr 44px}.piece .bar{display:none}}
+
+/* Lists */
+.numlist{list-style:none;counter-reset:n;margin:0;padding:0}
+.numlist li{counter-increment:n;position:relative;padding:16px 0 16px 52px;border-top:1px solid var(--rule);font-size:18px;line-height:1.6}
+.numlist li:first-child{border-top:0}
+.numlist li::before{content:counter(n,decimal-leading-zero);position:absolute;left:0;top:18px;font-family:var(--ui);font-size:12px;letter-spacing:.14em;color:var(--gold)}
+.tag{display:inline-block;font-family:var(--ui);font-size:11px;letter-spacing:.06em;color:var(--gold);border:1px solid rgba(239,207,152,.4);border-radius:999px;padding:2px 10px;margin-left:6px;white-space:nowrap;vertical-align:2px}
+.eqlist li{font-family:var(--quote);font-style:italic;font-size:23px;line-height:1.3;color:var(--heading)}
+.eqlist li::before{font-style:normal;top:22px}
+
+.theme h4{margin-bottom:10px}
+.theme p{font-size:17px;line-height:1.6;margin:0 0 16px}
+
+/* Step blocks */
+.step-head{display:flex;align-items:flex-end;gap:20px;padding-bottom:20px;margin-bottom:28px;border-bottom:1px solid var(--rule)}
+.step-num{font-family:var(--num);font-weight:300;font-size:clamp(64px,9vw,104px);line-height:.8;color:var(--gold)}
+.step-head h2{font-size:clamp(32px,4vw,48px);line-height:1.05}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{font-family:var(--ui);font-size:12px;color:var(--soft);border:1px solid var(--glass-border);border-radius:999px;padding:4px 12px}
+.prose{max-width:680px}
+.prose p{font-size:19px;line-height:1.72}
+.sub{font-family:var(--ui);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:44px 0 6px}
+.subtitle{font-family:var(--display);font-size:26px;color:var(--heading);margin:0 0 12px;line-height:1.2}
+
+.src{display:flex;flex-direction:column;gap:10px}
+.src .kind{align-self:flex-start;font-family:var(--ui);font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:3px 10px;border-radius:999px;border:1px solid var(--glass-border);color:var(--slate)}
+.src .kind.primary{color:var(--gold);border-color:rgba(239,207,152,.45)}
+.src h4{font-family:var(--serif);font-size:19px;line-height:1.35;font-weight:500}
+.src .q{font-size:17px;line-height:1.55;color:var(--body);margin:0}
+.src .time{margin-top:auto;padding-top:10px;border-top:1px solid var(--rule);font-family:var(--ui);font-size:12px;color:var(--muted)}
+.src.optional{border-style:dashed}
+
+.context{margin-top:20px;border-left:0;font-size:17px;line-height:1.65}
+.context strong{color:var(--heading)}
+
+.pkc{border:1px solid rgba(239,207,152,.55);background:linear-gradient(160deg,rgba(239,207,152,.09),rgba(239,207,152,.02))}
+.pkc .numlist li{font-size:18px}
+.pkc .numlist strong{color:var(--gold)}
+.fineprint{font-family:var(--quote);font-style:italic;font-size:21px;line-height:1.35;color:var(--soft);margin:20px 0 0;max-width:680px}
+
+.note{display:flex;gap:14px;align-items:flex-start;margin:4px 0 28px;padding:16px 20px;border-radius:14px;background:rgba(142,164,187,.08);border:1px solid rgba(142,164,187,.28);font-size:17px;line-height:1.55}
+.note svg{flex:none;margin-top:3px;color:var(--gold)}
+.note strong{color:var(--gold);font-family:var(--ui);font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;margin-right:6px}
+
+.tnb .card p{margin:0;font-size:17px;line-height:1.6}
+.tnb .label{font-family:var(--display);font-size:28px;color:var(--gold);margin-bottom:8px}
+
+/* Essential question cards */
+.eq{margin-bottom:20px}
+.eq-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.eq-top .eyebrow{margin:0}
+.eq-pts{font-family:var(--num);font-weight:300;font-size:28px;color:var(--heading)}
+.eq-pts small{font-family:var(--ui);font-size:11px;letter-spacing:.12em;color:var(--muted);margin-left:4px}
+.eq blockquote{margin:0 0 18px;font-family:var(--quote);font-style:italic;font-weight:500;font-size:clamp(24px,2.6vw,30px);line-height:1.25;color:var(--heading)}
+.eq .do{font-size:18px;line-height:1.65;margin:0}
+.eq .do b{font-family:var(--ui);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-right:6px}
+.tn ol{margin:0 0 20px;padding-left:22px;font-size:18px;line-height:1.65}
+.tn ol li{margin-bottom:12px;padding-left:6px}
+.tn ol li::marker{color:var(--gold);font-family:var(--ui)}
+.callout{border-radius:14px;padding:16px 20px;border:1px solid rgba(239,207,152,.45);background:rgba(239,207,152,.06);font-size:17px;line-height:1.6;margin-top:12px}
+.callout strong{color:var(--gold)}
+
+/* Submit */
+.submit{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));counter-reset:s;list-style:none;padding:0;margin:0}
+.submit li{counter-increment:s}
+.submit li::before{content:counter(s);display:block;font-family:var(--num);font-weight:300;font-size:40px;line-height:1;color:var(--gold);margin-bottom:12px}
+.submit strong{display:block;font-family:var(--display);font-weight:500;font-size:22px;color:var(--heading);margin-bottom:6px}
+.submit span{font-size:16px;color:var(--muted)}
+
+/* Rubric */
+.crit{margin-bottom:16px;padding:0;overflow:hidden}
+.crit-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:18px var(--card);border-bottom:1px solid var(--glass-border)}
+.crit-head h4{font-size:21px}
+.crit-head .eq-pts{font-size:24px}
+.levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.level{padding:16px 20px;font-size:16px;line-height:1.55;border-right:1px solid var(--rule)}
+.level:last-child{border-right:0}
+.level .lv{display:flex;align-items:center;gap:8px;font-family:var(--ui);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.level .lv i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.l1 .lv i{background:var(--gold)}.l2 .lv i{background:var(--slate)}.l3 .lv i{background:var(--rust)}.l4 .lv i{background:var(--faint)}
+@media (max-width:720px){.level{border-right:0;border-top:1px solid var(--rule)}}
+
+.integrity{display:flex;gap:20px;align-items:flex-start;margin-top:44px}
+.integrity svg{flex:none;color:var(--gold)}
+.integrity p{margin:0;font-size:18px;line-height:1.65}
+
+footer{margin-top:clamp(64px,9vw,104px);border-top:1px solid var(--rule);padding:28px 0 56px}
+.foot{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+.foot .uvu{font-family:var(--ui);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+
+/* long-title override */
+.hero h1{max-width:15ch;font-size:clamp(40px,6.4vw,84px)}
+
+/* revisions carried from the edited 1.1 page */
+.pill.go{background:transparent;border-color:var(--gold);color:var(--gold);font-weight:500}
+.pill.go:hover{background:var(--gold);color:var(--ink)}
+.go-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.submit .pill{margin-top:14px;min-height:40px;font-size:13px;padding:0 16px}
+.banner{max-width:900px;margin:8px auto 0;padding:0 var(--gutter)}
+.banner img{display:block;width:100%;height:auto;border-radius:20px;border:1px solid var(--glass-border)}
+.banner.tall img{width:auto;max-width:100%;max-height:560px;margin:0 auto}
+.banner figcaption{font-family:var(--ui);font-size:12px;line-height:1.6;letter-spacing:.02em;color:var(--muted);margin-top:10px}
+.banner .credit{display:block;font-size:11px;color:var(--faint)}
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <div class="hero-inner">
+    <p class="eyebrow">HIST 1700 · Module 4.2 · 100 points</p>
+    <h1>From Protest to Revolution: The Road to Independence</h1>
+    <p class="hero-sub">Approach. Analyze. Demonstrate.</p>
+    <div class="hero-actions">
+      <a class="pill primary" href="#step1">Start Step 1 →</a>
+      <a class="pill" href="#rubric">See the rubric</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>100</b><span>Points</span></div>
+      <div class="stat"><b>4</b><span>Pieces</span></div>
+      <div class="stat"><b>500–600</b><span>Words, a ceiling</span></div>
+      <div class="stat"><b>40</b><span>Points on one piece</span></div>
+    </div>
+  </div>
+</header>
+
+<figure class="banner" id="banner" role="img" aria-label="Figure 4.2 · The Battle of Bunker Hill. Painting by Howard Pyle, about 1897, made for Scribner’s Magazine.">
+  <img src="hist1700-module-4-2-banner.jpg" alt="" width="900" height="597" loading="eager" onerror="document.getElementById('banner').style.display='none'">
+  <figcaption>Figure 4.2 · <em>The Battle of Bunker Hill.</em> Painting by Howard Pyle, about 1897, made for Scribner’s Magazine.<span class="credit">Credit: Public domain.</span></figcaption>
+</figure>
+
+<nav class="nav" aria-label="Module sections">
+  <div class="nav-inner">
+    <div class="nav-links">
+      <a href="#overview">Overview</a>
+      <a href="#pieces">Tasks</a>
+      <a href="#objectives">Goals</a>
+      <a href="#step1">Step 1</a>
+      <a href="#step2">Step 2</a>
+      <a href="#step3">Step 3</a>
+      <a href="#submit">Submit</a>
+      <a href="#rubric">Rubric</a>
+    </div>
+    <div class="nav-progress" aria-live="polite"><span class="meter" aria-hidden="true"><i data-meter></i></span><span><span data-done>0</span>/100</span></div>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <section id="overview" aria-labelledby="h-overview">
+    <div class="sec-head">
+      <p class="eyebrow">Module 4.2 · Overview</p>
+      <h2 id="h-overview">Fifteen months</h2>
+    </div>
+    <div class="source">
+<div class="overview-part">
+<div class="label">The setup</div>
+<p>In the spring of 1775 almost nobody in the thirteen colonies wanted independence. Most colonists still called themselves British subjects, still admired the constitution they lived under, and knew exactly what the world’s strongest army and navy could do to them. Fifteen months later they signed a document declaring themselves a separate people.</p>
+</div>
+<div class="overview-part">
+<div class="label">The fifteen months</div>
+<p>Congress raised an army and begged the king for peace in the same session. A Virginia governor offered freedom to enslaved men and drove the South into the arms of New England. An English corset-maker’s son wrote a pamphlet that sold on the order of a hundred thousand copies in a country of two and a half million people.</p>
+</div>
+<div class="overview-part">
+<div class="label">The sentence</div>
+<p>A Virginia planter wrote that all men are created equal in a rented room, with a fourteen-year-old boy he legally owned in it. The question this module runs on: what has to happen to a person before they will call their own government a foreign power?</p>
+</div>
+    </div>
+
+    <h3 id="sequence">Module sequence</h3>
+    <div class="sequence">
+      <a class="seq" href="#step1"><span class="dot">1</span><strong>Approach</strong><span>Before class</span></a>
+      <a class="seq" href="#step2"><span class="dot">2</span><strong>Analyze</strong><span>In class</span></a>
+      <a class="seq" href="#step3"><span class="dot">3</span><strong>Demonstrate</strong><span>After class</span></a>
+      <a class="seq" href="#submit"><span class="dot">→</span><strong>Submit</strong><span>Canvas by deadline</span></a>
+    </div>
+  </section>
+
+  <section id="pieces" aria-labelledby="h-pieces">
+    <div class="sec-head">
+      <p class="eyebrow">Interactive · Track your progress</p>
+      <h2 id="h-pieces">What you do · Four pieces, 100 points</h2>
+    </div>
+    <div class="card">
+      <ul class="pieces">
+<li class="piece" data-pts="20"><input type="checkbox" id="p1" aria-label="Mark Essential Question 1 · Why reconciliation failed done"><label for="p1"><span class="name">Essential Question 1 · Why reconciliation failed</span><span class="meta">~125 words · At home</span></label><span class="bar" aria-hidden="true"><i style="width:68%"></i></span><span class="pts">20</span></li>
+<li class="piece" data-pts="20"><input type="checkbox" id="p2" aria-label="Mark Essential Question 2 · Events and ideas together done"><label for="p2"><span class="name">Essential Question 2 · Events and ideas together</span><span class="meta">~125 words · At home</span></label><span class="bar" aria-hidden="true"><i style="width:68%"></i></span><span class="pts">20</span></li>
+<li class="piece" data-pts="20"><input type="checkbox" id="p3" aria-label="Mark Essential Question 3 · From Englishmen to all men done"><label for="p3"><span class="name">Essential Question 3 · From Englishmen to all men</span><span class="meta">~125 words · At home</span></label><span class="bar" aria-hidden="true"><i style="width:68%"></i></span><span class="pts">20</span></li>
+<li class="piece" data-pts="40"><input type="checkbox" id="p4" aria-label="Mark All Men Created Equal done"><label for="p4"><span class="name">All Men Created Equal</span><span class="meta">~225 words · Four moves · At home</span></label><span class="bar" aria-hidden="true"><i style="width:100%"></i></span><span class="pts">40</span></li>
+      </ul>
+      <div class="tracker-foot"><span>Checked off: <b><span data-done>0</span> of 100 points</b></span><span>Your checkmarks save in this browser only.</span></div>
+    </div>
+    <div class="prose" style="margin-top:24px"><p>Every piece below is a row on the rubric. Same name, same points, nothing hidden. There is no discussion post and no separate source analysis in this module: four questions, answered well. Each one ends in a harder half, and the harder half is where the points are. All four pieces go in one upload, labeled and in order.</p></div>
+  </section>
+
+  <section id="objectives" aria-labelledby="h-obj">
+    <div class="sec-head">
+      <p class="eyebrow">Learning objectives</p>
+      <h2 id="h-obj">Upon successful completion of this module students will be able to</h2>
+    </div>
+    <ol class="numlist">
+<li>Explain why reconciliation collapsed between April 1775 and July 1776. <span class="tag">Piece 1</span></li>
+<li>Weigh military events against ideas as causes of independence, rather than listing both. <span class="tag">Piece 2</span></li>
+<li>Analyze how the Declaration changed the colonists’ claim from the rights of Englishmen to the rights of all people, and what that change cost and bought. <span class="tag">Piece 3</span></li>
+<li>Hold two true things about Thomas Jefferson in view at once without collapsing either. <span class="tag">Piece 4</span></li>
+    </ol>
+
+    <h3>Essential questions</h3>
+    <ol class="numlist eqlist">
+<li>Why did reconciliation with Britain fail in 1775?</li>
+<li>How did military events and ideology combine to push colonists toward independence?</li>
+<li>How did the Declaration transform colonial grievances into a universal vision of liberty?</li>
+    </ol>
+
+    <h3>Three themes to read for</h3>
+    <p class="prose">Each one belongs to a question below. Find the theme and you have most of the answer.</p>
+    <div class="grid">
+<div class="card theme"><h4>The standing of the taxed</h4><p>The colonists paid a fraction of what a taxpayer in England paid, and the Sugar Act actually lowered a tax and still set off alarms. So the fight was never really about the money. The question underneath every stamp and every chest of tea was whether Americans counted as Englishmen.</p><span class="tag" style="margin:0">Goes with 1</span></div>
+<div class="card theme"><h4>Preparing for war and pleading for peace, in the same season</h4><p>In May 1775 the Second Continental Congress created the Continental Army, named Washington to command it, and drafted the Olive Branch Petition asking the king for reconciliation. Doing both at once looks like cowardice or confusion. Ask what each one was for.</p><span class="tag" style="margin:0">Goes with 2</span></div>
+<div class="card theme"><h4>The sentence outran its author</h4><p>What the equality clause meant to the men in the room was narrow: no king rules by nature. It was an argument against crowns, not against masters. But that is not what the words say. Ask who came back and held the country to the sentence.</p><span class="tag" style="margin:0">Goes with 3 and 4</span></div>
+    </div>
+  </section>
+
+  <section id="step1" aria-labelledby="h-s1">
+    <div class="step-head">
+      <span class="step-num" aria-hidden="true">01</span>
+      <div>
+        <p class="eyebrow">Step 1</p>
+        <h2 id="h-s1">Approach</h2>
+        <div class="chips"><span class="chip">Complete before the class session</span><span class="chip">Reading before class</span></div>
+      </div>
+    </div>
+    <div class="prose"><p>Do the reading before the class session. Step 2 is a lecture with two discussion stops and a think-pair-share, and you will vote on the opening question at the start and again at the end. Bring your notes from the reading and a copy of the Declaration.</p></div>
+
+    <p class="sub">1A</p>
+    <h3 class="subtitle">Read: Foner, the Declaration, and the supplied guide</h3>
+    <div class="prose"><p>You don’t need to read every word. Find each source’s central claim and <strong>one sentence you could quote from memory in class.</strong></p></div>
+    <div class="grid">
+<article class="card src">
+<span class="kind">Secondary source</span>
+<h4>Eric Foner, <em>Give Me Liberty!</em>, Chapter 5, pp. 155–172</h4>
+<p class="q">Required reading. Quote whichever source actually gives you the sentence you need.</p>
+<span class="time">Required</span>
+</article>
+<article class="card src">
+<span class="kind primary">Primary source</span>
+<h4>The Declaration of Independence (1776)</h4>
+<p class="q">Read all of it, not just the second paragraph. You will need the full text to answer where the claim changes and what the indictment says. Posted in Canvas.</p>
+<span class="time">Posted in Canvas</span>
+</article>
+<article class="card src">
+<span class="kind">Reference</span>
+<h4>Causes of the American Revolution (chart)</h4>
+<p class="q">Use it to keep the sequence straight from 1763 to 1776. Posted in Canvas.</p>
+<span class="time">Posted in Canvas</span>
+</article>
+<article class="card src">
+<span class="kind">Guide</span>
+<h4>“All MEN are created equal”: sourcing guide</h4>
+<p class="q">Where Jefferson’s draft, the Congress’s edits, and the later readings of the sentence can be found, and how to cite them. Posted in Canvas.</p>
+<span class="time">Posted in Canvas</span>
+</article>
+<article class="card src optional">
+<span class="kind">Optional free supplement</span>
+<h4><a href="https://whobelonged.com/chapter-8.html" target="_blank" rel="noopener">Jason L. Clark, <em>The Rejection of Empire: Sugar, Stamps, and Tea, 1763–1776</em>, Chapter 8</a> of <em>Who Belonged? Who Decided?</em></h4>
+<p class="q">Optional background on the same ground as Foner. Parts IV and V cover this module, from the Second Continental Congress through the Declaration and the sentence that outran its author. Not required reading.</p>
+<span class="time"><a href="https://whobelonged.com/chapter-8.html" target="_blank" rel="noopener">Read the chapter →</a></span>
+</article>
+    </div>
+<div class="card context"><strong>About the locators:</strong> a locator is anything that lets me find your line in about ten seconds. Foner, p. 163 counts. The Declaration with a paragraph or clause counts. If you use the optional chapter, a section heading counts. “The reading says” does not.</div>
+
+
+
+  </section>
+
+  <section id="step2" aria-labelledby="h-s2">
+    <div class="step-head">
+      <span class="step-num" aria-hidden="true">02</span>
+      <div>
+        <p class="eyebrow">Step 2</p>
+        <h2 id="h-s2">Analyze</h2>
+        <div class="chips"><span class="chip">In-class activities</span><span class="chip">Lecture, two discussion stops, a think-pair-share</span><span class="chip">Nothing to turn in</span></div>
+      </div>
+    </div>
+    <div class="prose"><p>These activities happen in class. You don’t submit anything for Step 2, but <strong>keep your notes</strong>, because you’ll need them in Step 3.</p></div>
+
+<p class="sub">2A · Lecture and discussion</p>
+<h3 class="subtitle">Fifteen months, in order</h3>
+<div class="prose"><p>Prof. Clark’s lecture runs from the Second Continental Congress to the sentence in Jefferson’s draft and what came after it. You will have guided notes in hand, two discussion stops, a think-pair-share in which you choose one battle and one idea and decide which the Revolution survives without, and a vote on the opening question at the start and again at the end.</p></div>
+<div class="note"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><div><strong>Write down</strong>your first vote, your second vote, and the fact that moved you or held you. The guided notes have a box for the think-pair-share, and you will want it when you write Essential Question 2.</div></div>
+
+
+  </section>
+
+  <section id="step3" aria-labelledby="h-s3">
+    <div class="step-head">
+      <span class="step-num" aria-hidden="true">03</span>
+      <div>
+        <p class="eyebrow">Step 3</p>
+        <h2 id="h-s3">Demonstrate</h2>
+        <div class="chips"><span class="chip">Four questions, one document</span><span class="chip">100 pts</span><span class="chip">Due by module deadline</span></div>
+      </div>
+    </div>
+    <div class="prose"><p>Four pieces are the whole of the 100 points. Every claim carries a locator. These are short on purpose. A tight answer that tests something beats a long one that covers everything. <strong>500 to 600 words total across all four, and that is a ceiling, not a target.</strong> There is no discussion post and no separate source analysis in this module.</p></div>
+<article class="card eq" id="eq1">
+<div class="eq-top"><p class="eyebrow">Essential Question 1 · Why did reconciliation with Britain fail in 1775? · ~125 words</p><span class="eq-pts">20<small>PTS</small></span></div>
+<blockquote>Congress raised an army and begged the king for peace in the same session. Explain what made reconciliation impossible anyway.</blockquote>
+<p class="do"><b>Then do this</b>Then do the harder half: name the single moment you think closed the door, and say what was still open the day before it. Candidates worth arguing over: the Olive Branch Petition receiving no answer, the Proclamation of Rebellion of August 1775, Dunmore’s Proclamation in November, the Prohibitory Act in December, or the Hessian treaties. Pick one. Defend it.</p>
+</article>
+<article class="card eq" id="eq2">
+<div class="eq-top"><p class="eyebrow">Essential Question 2 · How did military events and ideology combine to push colonists toward independence? · ~125 words</p><span class="eq-pts">20<small>PTS</small></span></div>
+<blockquote>Choose one battle and one idea. Show how each one needed the other to do its work.</blockquote>
+<p class="do"><b>Then do this</b>Then do the harder half: if you had to delete one of the two from the story, which one does the Revolution survive without, and why? Lexington and Concord proved the militia could fight. Bunker Hill cost the British over a thousand men to take one hill. Common Sense made the unthinkable merely controversial in a matter of months. None of those alone gets you to July 1776.</p>
+</article>
+<article class="card eq" id="eq3">
+<div class="eq-top"><p class="eyebrow">Essential Question 3 · How did the Declaration transform colonial grievances into a universal vision of liberty? · ~125 words</p><span class="eq-pts">20<small>PTS</small></span></div>
+<blockquote>For twelve years the colonists argued they were owed the rights of Englishmen. The Declaration stops making that argument and makes a different one. Explain what changed in the claim.</blockquote>
+<p class="do"><b>Then do this</b>Then do the harder half: why was a claim about all people more useful in July 1776 than a claim about Englishmen? Think about who the document had to persuade. There were three audiences: the undecided at home, the men who would have to fight, and the foreign courts whose help the new nation needed. A charter can be revoked. Ask yourself what cannot be.</p>
+</article>
+    <article class="card eq" id="eq4">
+      <div class="eq-top"><p class="eyebrow">All Men Created Equal · ~225 words</p><span class="eq-pts">40<small>PTS</small></span></div>
+      <p style="font-size:18px">In June 1776 Jefferson wrote the most quoted sentence in American history. He wrote it in a rented room on Market Street. The only other person in his lodgings was Robert Hemings, fourteen years old, whom Jefferson legally owned. Over his lifetime he enslaved some six hundred people. He also seconded a motion in 1769 to let Virginia slaveholders free people without begging the legislature, and in 1784 drafted an ordinance barring slavery from every western territory that failed in Congress by one vote. Both of those things are true.</p>
+      <blockquote>Did Jefferson believe in universal equality, or was that language mainly a tool to defend colonial elites against Britain?</blockquote>
+      <p class="do"><b>Four moves, in order</b></p>
+      <ol>
+<li><strong>The room.</strong> What did the equality clause mean to the men who adopted it in 1776? Quote the chapter with a locator.</li>
+<li><strong>The clause that was cut.</strong> Jefferson’s draft blamed the king for the slave trade and Congress struck it. Read who that paragraph accuses, and who it quietly does not.</li>
+<li><strong>The ledger.</strong> Put the 1769 motion and the 1784 ordinance next to the six hundred people and the handful he freed. Do not resolve it early.</li>
+<li><strong>Your ruling, and the case against it.</strong> Answer the question. Then write the strongest version of the answer you did not choose, argued as well as your own.</li>
+      </ol>
+      <div class="callout"><strong>Move 4 is where the points are.</strong> A paper that only argues one side has not finished the assignment. I should not be able to tell, from your fourth paragraph alone, which answer you actually picked.</div>
+    </article>
+    <h3 class="subtitle" style="margin-top:36px">Locators</h3>
+    <div class="card context">
+Every quotation carries a locator: a section heading, a page number, or a clause of the Declaration, close enough that I can find the line in ten seconds.<br><br>
+<strong>Foner:</strong> page number. Example: (Foner, p. 163)<br>
+<strong>The Declaration:</strong> paragraph or clause. Example: (Declaration, second paragraph)<br>
+<strong>Optional Clark chapter:</strong> section heading. Example: (Clark Ch. 8, “The King Chooses”)<br><br>
+“The reading says” is not a locator. A locator proves the line exists. It does not prove the line helps you. For every quotation you use, be able to finish this sentence in your head before it goes in: <em>this line proves ______, which the other side cannot explain.</em> If you cannot finish it, the quotation is decoration, and decoration earns nothing here.
+    </div>
+  </section>
+
+  <section id="submit" aria-labelledby="h-sub">
+    <div class="sec-head">
+      <p class="eyebrow">Submit</p>
+      <h2 id="h-sub">One document</h2>
+    </div>
+    <ol class="submit">
+      <li class="card"><strong>All four pieces</strong><span>One upload to this assignment, .docx or .pdf, each piece under its own heading and in the order above, 500 to 600 words total</span></li>
+    </ol>
+    <div class="prose" style="margin-top:24px"><p>Headings are how the rubric rows get matched to your work. The word count is a ceiling. Late work, AI use, and the grading scale are in the syllabus. If your week is going sideways, tell me before the deadline and we will work something out.</p></div>
+  </section>
+
+  <section id="rubric" aria-labelledby="h-rub">
+    <div class="sec-head">
+      <p class="eyebrow">Grading rubric</p>
+      <h2 id="h-rub">100 points</h2>
+    </div>
+
+<div class="card crit">
+<div class="crit-head"><h4>Essential Question 1 · Why reconciliation failed</h4><span class="eq-pts">20<small>PTS</small></span></div>
+<div class="levels">
+<div class="level l1"><span class="lv"><i></i>Exceptional · 20</span>A named moment, argued from the record, and a clear account of what was still open the day before it. Explains why raising an army and begging for peace could not hold. Every quotation carries a locator.</div>
+<div class="level l2"><span class="lv"><i></i>Proficient · 17</span>A named moment, argued, with an account of what was still open. The argument leans on assertion in one place, or one locator is missing.</div>
+<div class="level l3"><span class="lv"><i></i>Developing · 12</span>A moment is named but the account of what was still open the day before is thin or absent, or the answer lists several events without choosing one.</div>
+<div class="level l4"><span class="lv"><i></i>Not yet · 5</span>No single moment is named, or the answer restates the question. No locators.</div>
+</div>
+</div>
+<div class="card crit">
+<div class="crit-head"><h4>Essential Question 2 · Events and ideas together</h4><span class="eq-pts">20<small>PTS</small></span></div>
+<div class="levels">
+<div class="level l1"><span class="lv"><i></i>Exceptional · 20</span>One battle and one idea, each shown doing work the other could not do alone. The deletion test is answered, not dodged, with a reason drawn from the evidence.</div>
+<div class="level l2"><span class="lv"><i></i>Proficient · 17</span>One battle and one idea, with a real account of how they depended on each other. The deletion test is answered, but the reason is general.</div>
+<div class="level l3"><span class="lv"><i></i>Developing · 12</span>A battle and an idea are named and described separately, or the deletion test is answered with “both mattered.”</div>
+<div class="level l4"><span class="lv"><i></i>Not yet · 5</span>Only a battle or only an idea is discussed, or the deletion test is missing.</div>
+</div>
+</div>
+<div class="card crit">
+<div class="crit-head"><h4>Essential Question 3 · From Englishmen to all men</h4><span class="eq-pts">20<small>PTS</small></span></div>
+<div class="levels">
+<div class="level l1"><span class="lv"><i></i>Exceptional · 20</span>Names what changed in the claim, from the rights of Englishmen to the rights of all people, and explains why the wider claim served July 1776 better. At least one of the three audiences is accounted for by name.</div>
+<div class="level l2"><span class="lv"><i></i>Proficient · 17</span>Names what changed and explains why the wider claim was more useful, but the audience is mentioned without being used in the argument.</div>
+<div class="level l3"><span class="lv"><i></i>Developing · 12</span>Describes the Declaration’s ideas without saying what changed from the earlier claim, or says the wider claim was better without saying for whom.</div>
+<div class="level l4"><span class="lv"><i></i>Not yet · 5</span>Summarizes the Declaration. The change in the claim and the audience are both missing.</div>
+</div>
+</div>
+<div class="card crit">
+<div class="crit-head"><h4>All Men Created Equal</h4><span class="eq-pts">40<small>PTS</small></span></div>
+<div class="levels">
+<div class="level l1"><span class="lv"><i></i>Exceptional · 40</span>All four moves present and in order. The ruling is argued from evidence, with locators, and the opposing case in move 4 is built as strongly as the one chosen. A reader cannot tell from move 4 alone which answer was picked.</div>
+<div class="level l2"><span class="lv"><i></i>Proficient · 34</span>All four moves present. The ruling is argued from evidence and the opposing case is real, though visibly weaker than the one chosen.</div>
+<div class="level l3"><span class="lv"><i></i>Developing · 24</span>Three of the four moves, or all four with the ledger resolved early. The opposing case is named and dismissed rather than argued.</div>
+<div class="level l4"><span class="lv"><i></i>Not yet · 10</span>One side only, or the answer states an opinion without the room, the cut clause, or the ledger. Move 4 is missing.</div>
+</div>
+</div>
+
+    <div class="source integrity">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+      <div>
+        <p class="eyebrow">A note on academic integrity and AI</p>
+        <p>This assignment isn’t policed by detection software. It is built so that an unrevised AI submission cannot earn credit. The opening vote and the deletion test run live in class, every quotation needs a locator and a reason it helps you, and every piece ends in a harder half, the move an unexamined draft skips.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="foot">
+      <a class="pill" href="#top">Back to top ↑</a>
+      <span class="uvu">Utah Valley University · HIST 1700</span>
+    </div>
+  </footer>
+</main>
+
+<script>
+(function(){
+  var KEY='hist1700-m4-2-pieces';
+  var saved={};
+  try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+  var pieces=[].slice.call(document.querySelectorAll('.piece'));
+  function update(){
+    var done=0,state={};
+    pieces.forEach(function(li){
+      var cb=li.querySelector('input');
+      li.classList.toggle('done',cb.checked);
+      state[cb.id]=cb.checked;
+      if(cb.checked)done+=+li.getAttribute('data-pts');
+    });
+    [].forEach.call(document.querySelectorAll('[data-done]'),function(el){el.textContent=done});
+    var m=document.querySelector('[data-meter]');if(m)m.style.width=done+'%';
+    try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}
+  }
+  pieces.forEach(function(li){
+    var cb=li.querySelector('input');
+    if(saved[cb.id])cb.checked=true;
+    cb.addEventListener('change',update);
+  });
+  update();
+
+  var links=[].slice.call(document.querySelectorAll('.nav-links a'));
+  var targets=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
+  function spy(){
+    var y=window.scrollY+120,idx=-1;
+    targets.forEach(function(t,i){if(t&&t.offsetTop<=y)idx=i});
+    links.forEach(function(a,i){
+      var on=i===idx;a.classList.toggle('active',on);
+      if(on){a.setAttribute('aria-current','true');}else{a.removeAttribute('aria-current');}
+    });
+    if(idx>=0){var a=links[idx],box=a.parentNode;var l=a.offsetLeft-box.offsetLeft;if(l<box.scrollLeft||l+a.offsetWidth>box.scrollLeft+box.clientWidth)box.scrollTo({left:l-16,behavior:'smooth'});}
+  }
+  window.addEventListener('scroll',spy,{passive:true});spy();
+})();
+</script>
+</body>
+</html>
