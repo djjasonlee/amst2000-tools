@@ -213,6 +213,28 @@ footer{margin-top:clamp(64px,9vw,104px);border-top:1px solid var(--rule);padding
 .banner.tall img{width:auto;max-width:100%;max-height:560px;margin:0 auto}
 .banner figcaption{font-family:var(--ui);font-size:12px;line-height:1.6;letter-spacing:.02em;color:var(--muted);margin-top:10px}
 .banner .credit{display:block;font-size:11px;color:var(--faint)}
+/* ---- Layout fixes (even grids, bordered menu) ---- */
+.stats{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+@media (max-width:560px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.grid>:last-child:nth-child(odd){grid-column:1/-1}
+@media (min-width:761px){.grid:has(> :nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))!important}.grid:has(> :nth-child(3):last-child)>:last-child{grid-column:auto}}
+@media (max-width:520px){.grid{grid-template-columns:1fr!important}}
+.submit{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+@media (max-width:760px){.submit{grid-template-columns:1fr!important}}
+.levels{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.level{border-right:0!important;border-top:0!important;border-left:1px solid var(--rule)!important}
+.level:first-child{border-left:0!important}
+@media (max-width:900px){.levels{grid-template-columns:repeat(2,minmax(0,1fr))!important}.level:nth-child(odd){border-left:0!important}.level:nth-child(n+3){border-top:1px solid var(--rule)!important}}
+@media (max-width:480px){.levels{grid-template-columns:1fr!important}.level{border-left:0!important}.level:nth-child(n+2){border-top:1px solid var(--rule)!important}}
+.nav-links{gap:8px}
+.nav-links a{border:1px solid var(--pill-border)!important;color:var(--soft)}
+.nav-links a:hover{color:var(--gold-light);border-color:var(--gold)!important}
+.nav-links a.active{color:var(--ink);background:var(--gold);border-color:var(--gold)!important}
+.nav-links.more-right{-webkit-mask-image:linear-gradient(90deg,#000 80%,transparent);mask-image:linear-gradient(90deg,#000 80%,transparent)}
+.nav-links.more-left{-webkit-mask-image:linear-gradient(90deg,transparent,#000 20%);mask-image:linear-gradient(90deg,transparent,#000 20%)}
+.nav-links.more-left.more-right{-webkit-mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent);mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)}
+@media (max-width:760px){.nav-progress .meter{display:none}.nav-links a{padding:0 11px}}
 </style>
 </head>
 <body>
@@ -315,13 +337,6 @@ footer{margin-top:clamp(64px,9vw,104px);border-top:1px solid var(--rule);padding
 <li>Hold two true things about Thomas Jefferson in view at once without collapsing either. <span class="tag">Piece 4</span></li>
     </ol>
 
-    <h3>Essential questions</h3>
-    <ol class="numlist eqlist">
-<li>Why did reconciliation with Britain fail in 1775?</li>
-<li>How did military events and ideology combine to push colonists toward independence?</li>
-<li>How did the Declaration transform colonial grievances into a universal vision of liberty?</li>
-    </ol>
-
     <h3>Three themes to read for</h3>
     <p class="prose">Each one belongs to a question below. Find the theme and you have most of the answer.</p>
     <div class="grid">
@@ -393,11 +408,7 @@ footer{margin-top:clamp(64px,9vw,104px);border-top:1px solid var(--rule);padding
       </div>
     </div>
     <div class="prose"><p>These activities happen in class. You don’t submit anything for Step 2, but <strong>keep your notes</strong>, because you’ll need them in Step 3.</p></div>
-
-<p class="sub">2A · Lecture and discussion</p>
-<h3 class="subtitle">Fifteen months, in order</h3>
-<div class="prose"><p>Prof. Clark’s lecture runs from the Second Continental Congress to the sentence in Jefferson’s draft and what came after it. You will have guided notes in hand, two discussion stops, a think-pair-share in which you choose one battle and one idea and decide which the Revolution survives without, and a vote on the opening question at the start and again at the end.</p></div>
-<div class="note"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><div><strong>Write down</strong>your first vote, your second vote, and the fact that moved you or held you. The guided notes have a box for the think-pair-share, and you will want it when you write Essential Question 2.</div></div>
+    <div class="go-row"><a class="pill go" href="hist1700-module-4-2-analyze.html" target="_blank" rel="noopener">Open the Step 2 in-class activities →</a></div>
 
 
   </section>
@@ -411,21 +422,18 @@ footer{margin-top:clamp(64px,9vw,104px);border-top:1px solid var(--rule);padding
         <div class="chips"><span class="chip">Four questions, one document</span><span class="chip">100 pts</span><span class="chip">Due by module deadline</span></div>
       </div>
     </div>
-    <div class="prose"><p>Four pieces are the whole of the 100 points. Every claim carries a locator. These are short on purpose. A tight answer that tests something beats a long one that covers everything. There is no discussion post and no separate source analysis in this module.</p></div>
+    <div class="prose"><p>Four pieces are the whole of the 100 points. Every claim carries a locator. These are short on purpose. A tight answer that tests something beats a long one that covers everything. There is no discussion post and no separate source analysis in this module. Quote one line with a locator, such as “Clark, Ch. 7, ‘Pontiac’s War and the Proclamation’” or “Foner, p. 129.”</p></div>
 <article class="card eq" id="eq1">
 <div class="eq-top"><p class="eyebrow">Essential Question 1 · Why did reconciliation with Britain fail in 1775?</p><span class="eq-pts">20<small>PTS</small></span></div>
 <blockquote>Congress raised an army and begged the king for peace in the same session. Explain what made reconciliation impossible anyway.</blockquote>
-<p class="do"><b>Then do this</b>Then do the harder half: name the single moment you think closed the door, and say what was still open the day before it. Candidates worth arguing over: the Olive Branch Petition receiving no answer, the Proclamation of Rebellion of August 1775, Dunmore’s Proclamation in November, the Prohibitory Act in December, or the Hessian treaties. Pick one. Defend it.</p>
 </article>
 <article class="card eq" id="eq2">
 <div class="eq-top"><p class="eyebrow">Essential Question 2 · How did military events and ideology combine to push colonists toward independence?</p><span class="eq-pts">20<small>PTS</small></span></div>
 <blockquote>Choose one battle and one idea. Show how each one needed the other to do its work.</blockquote>
-<p class="do"><b>Then do this</b>Then do the harder half: if you had to delete one of the two from the story, which one does the Revolution survive without, and why? Lexington and Concord proved the militia could fight. Bunker Hill cost the British over a thousand men to take one hill. Common Sense made the unthinkable merely controversial in a matter of months. None of those alone gets you to July 1776.</p>
 </article>
 <article class="card eq" id="eq3">
 <div class="eq-top"><p class="eyebrow">Essential Question 3 · How did the Declaration transform colonial grievances into a universal vision of liberty?</p><span class="eq-pts">20<small>PTS</small></span></div>
 <blockquote>For twelve years the colonists argued they were owed the rights of Englishmen. The Declaration stops making that argument and makes a different one. Explain what changed in the claim.</blockquote>
-<p class="do"><b>Then do this</b>Then do the harder half: why was a claim about all people more useful in July 1776 than a claim about Englishmen? Think about who the document had to persuade. There were three audiences: the undecided at home, the men who would have to fight, and the foreign courts whose help the new nation needed. A charter can be revoked. Ask yourself what cannot be.</p>
 </article>
     <article class="card eq" id="eq4">
       <div class="eq-top"><p class="eyebrow">All Men Created Equal</p><span class="eq-pts">40<small>PTS</small></span></div>
@@ -466,34 +474,15 @@ Every quotation carries a locator: a section heading, a page number, or a clause
       <p class="eyebrow">Grading rubric</p>
       <h2 id="h-rub">100 points</h2>
     </div>
-
-<div class="card crit">
-<div class="crit-head"><h4>Essential Question 1 · Why reconciliation failed</h4><span class="eq-pts">20<small>PTS</small></span></div>
-<div class="levels">
-<div class="level l1"><span class="lv"><i></i>Exceptional · 20</span>A named moment, argued from the record, and a clear account of what was still open the day before it. Explains why raising an army and begging for peace could not hold. Every quotation carries a locator.</div>
-<div class="level l2"><span class="lv"><i></i>Proficient · 17</span>A named moment, argued, with an account of what was still open. The argument leans on assertion in one place, or one locator is missing.</div>
-<div class="level l3"><span class="lv"><i></i>Developing · 12</span>A moment is named but the account of what was still open the day before is thin or absent, or the answer lists several events without choosing one.</div>
-<div class="level l4"><span class="lv"><i></i>Not yet · 5</span>No single moment is named, or the answer restates the question. No locators.</div>
-</div>
-</div>
-<div class="card crit">
-<div class="crit-head"><h4>Essential Question 2 · Events and ideas together</h4><span class="eq-pts">20<small>PTS</small></span></div>
-<div class="levels">
-<div class="level l1"><span class="lv"><i></i>Exceptional · 20</span>One battle and one idea, each shown doing work the other could not do alone. The deletion test is answered, not dodged, with a reason drawn from the evidence.</div>
-<div class="level l2"><span class="lv"><i></i>Proficient · 17</span>One battle and one idea, with a real account of how they depended on each other. The deletion test is answered, but the reason is general.</div>
-<div class="level l3"><span class="lv"><i></i>Developing · 12</span>A battle and an idea are named and described separately, or the deletion test is answered with “both mattered.”</div>
-<div class="level l4"><span class="lv"><i></i>Not yet · 5</span>Only a battle or only an idea is discussed, or the deletion test is missing.</div>
-</div>
-</div>
-<div class="card crit">
-<div class="crit-head"><h4>Essential Question 3 · From Englishmen to all men</h4><span class="eq-pts">20<small>PTS</small></span></div>
-<div class="levels">
-<div class="level l1"><span class="lv"><i></i>Exceptional · 20</span>Names what changed in the claim, from the rights of Englishmen to the rights of all people, and explains why the wider claim served July 1776 better. At least one of the three audiences is accounted for by name.</div>
-<div class="level l2"><span class="lv"><i></i>Proficient · 17</span>Names what changed and explains why the wider claim was more useful, but the audience is mentioned without being used in the argument.</div>
-<div class="level l3"><span class="lv"><i></i>Developing · 12</span>Describes the Declaration’s ideas without saying what changed from the earlier claim, or says the wider claim was better without saying for whom.</div>
-<div class="level l4"><span class="lv"><i></i>Not yet · 5</span>Summarizes the Declaration. The change in the claim and the audience are both missing.</div>
-</div>
-</div>
+    <div class="card crit">
+      <div class="crit-head"><h4>Essential Questions 1–3 · same rubric for each</h4><span class="eq-pts">20<small>PTS EACH</small></span></div>
+      <div class="levels">
+        <div class="level l1"><span class="lv"><i></i>Exceptional · 20</span>Every part of the question is answered. One line is quoted with a clear locator, and the quote does real work. The reasoning is spelled out, not just asserted.</div>
+        <div class="level l2"><span class="lv"><i></i>Proficient · 17</span>Every part is answered. The reasoning is general or asserted, the quote is loosely tied, or the locator is missing.</div>
+        <div class="level l3"><span class="lv"><i></i>Developing · 12</span>Part of the question is missing, the answer summarizes instead of answering, or there is no quote.</div>
+        <div class="level l4"><span class="lv"><i></i>Not yet · 5</span>Restates the question, or uses no source.</div>
+      </div>
+    </div>
 <div class="card crit">
 <div class="crit-head"><h4>All Men Created Equal</h4><span class="eq-pts">40<small>PTS</small></span></div>
 <div class="levels">
@@ -559,6 +548,11 @@ Every quotation carries a locator: a section heading, a page number, or a clause
   }
   window.addEventListener('scroll',spy,{passive:true});spy();
 })();
+</script>
+<script>
+(function(){var bar=document.querySelector('.nav-links');if(!bar)return;
+function edges(){var max=bar.scrollWidth-bar.clientWidth;bar.classList.toggle('more-left',bar.scrollLeft>4);bar.classList.toggle('more-right',bar.scrollLeft<max-4);}
+bar.addEventListener('scroll',edges,{passive:true});window.addEventListener('resize',edges);edges();})();
 </script>
 </body>
 </html>

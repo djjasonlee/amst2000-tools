@@ -213,6 +213,28 @@ footer{margin-top:clamp(64px,9vw,104px);border-top:1px solid var(--rule);padding
 .banner.tall img{width:auto;max-width:100%;max-height:560px;margin:0 auto}
 .banner figcaption{font-family:var(--ui);font-size:12px;line-height:1.6;letter-spacing:.02em;color:var(--muted);margin-top:10px}
 .banner .credit{display:block;font-size:11px;color:var(--faint)}
+/* ---- Layout fixes (even grids, bordered menu) ---- */
+.stats{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+@media (max-width:560px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.grid>:last-child:nth-child(odd){grid-column:1/-1}
+@media (min-width:761px){.grid:has(> :nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))!important}.grid:has(> :nth-child(3):last-child)>:last-child{grid-column:auto}}
+@media (max-width:520px){.grid{grid-template-columns:1fr!important}}
+.submit{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+@media (max-width:760px){.submit{grid-template-columns:1fr!important}}
+.levels{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.level{border-right:0!important;border-top:0!important;border-left:1px solid var(--rule)!important}
+.level:first-child{border-left:0!important}
+@media (max-width:900px){.levels{grid-template-columns:repeat(2,minmax(0,1fr))!important}.level:nth-child(odd){border-left:0!important}.level:nth-child(n+3){border-top:1px solid var(--rule)!important}}
+@media (max-width:480px){.levels{grid-template-columns:1fr!important}.level{border-left:0!important}.level:nth-child(n+2){border-top:1px solid var(--rule)!important}}
+.nav-links{gap:8px}
+.nav-links a{border:1px solid var(--pill-border)!important;color:var(--soft)}
+.nav-links a:hover{color:var(--gold-light);border-color:var(--gold)!important}
+.nav-links a.active{color:var(--ink);background:var(--gold);border-color:var(--gold)!important}
+.nav-links.more-right{-webkit-mask-image:linear-gradient(90deg,#000 80%,transparent);mask-image:linear-gradient(90deg,#000 80%,transparent)}
+.nav-links.more-left{-webkit-mask-image:linear-gradient(90deg,transparent,#000 20%);mask-image:linear-gradient(90deg,transparent,#000 20%)}
+.nav-links.more-left.more-right{-webkit-mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent);mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)}
+@media (max-width:760px){.nav-progress .meter{display:none}.nav-links a{padding:0 11px}}
 </style>
 </head>
 <body>
@@ -317,13 +339,6 @@ footer{margin-top:clamp(64px,9vw,104px);border-top:1px solid var(--rule);padding
 <li>Explain how colonial responses, political, economic, and violent, served as catalysts for revolution. <span class="tag">Pieces 3 and 5</span></li>
     </ol>
 
-    <h3>Essential questions</h3>
-    <ol class="numlist eqlist">
-<li>Why did the French and Indian War change Britain’s approach to governing the colonies?</li>
-<li>How did concepts like “virtual representation” and “natural rights” shape colonial resistance?</li>
-<li>Were colonial protests primarily about economics, politics, or new ideological and religious movements?</li>
-    </ol>
-
     <h3>Three themes to read for</h3>
     <p class="prose">Each one belongs to a question below. Find the theme and you have most of the answer.</p>
     <div class="grid">
@@ -406,12 +421,6 @@ footer{margin-top:clamp(64px,9vw,104px);border-top:1px solid var(--rule);padding
     <h3 class="subtitle">Prior Knowledge Check</h3>
     <div class="card pkc">
       <p style="font-size:18px">Answer these four before you read anything. Two or three sentences each, in the Discussion tab. Do not look anything up. Do not ask an AI. The whole point is what is already in your head on the way in.</p>
-      <ol class="numlist">
-<li><strong>The cause.</strong> Why do you think the American colonies broke from Britain? Guess.</li>
-<li><strong>The slogan.</strong> What does “no taxation without representation” mean to you, and where did you learn it?</li>
-<li><strong>The Tea Party.</strong> What do you think the Boston Tea Party was, and who did it?</li>
-<li><strong>The line.</strong> Was there a moment when the colonies could no longer have stayed in the empire? When, and what made it so? Your gut.</li>
-      </ol>
       <div class="go-row"><a class="pill go" href="https://uvu.instructure.com/courses/651704/discussion_topics/4597865" target="_blank" rel="noopener">Post in Discussion 4.1: What Do You Already Think? →</a></div>
     </div>
     <p class="fineprint">“I don’t know” written honestly is worth full credit. Being wrong costs you nothing. The only way to lose points is to look it up, because a looked-up answer is useless to you later, and later is the whole reason we do this.</p>
@@ -428,23 +437,7 @@ footer{margin-top:clamp(64px,9vw,104px);border-top:1px solid var(--rule);padding
       </div>
     </div>
     <div class="prose"><p>These activities happen in class. You don’t submit anything for Step 2, but <strong>keep your notes</strong>, because you’ll need them in Step 3.</p></div>
-
-<p class="sub">2A · Lecture and discussion</p>
-<h3 class="subtitle">From the bill to the shooting</h3>
-<div class="prose"><p>Prof. Clark’s lecture runs from the peace of 1763 to Lexington and Concord. You will have guided notes in hand, two discussion stops, a think-pair-share at King Street, and a vote on the point of no return at the start and again at the end.</p></div>
-<div class="note"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><div><strong>Write down</strong>your first vote, your second vote, and the fact that moved you or held you.</div></div>
-
-<p class="sub">2B · 19 minutes · Think 4, Talk 9, Share 6</p>
-<h3 class="subtitle">Steelman Whately, live</h3>
-<div class="prose"><p>We run the first written piece live, because a steelman is much harder to fake out loud than on paper. <strong>Think (4 min):</strong> alone, on paper, write Whately’s case in two sentences, in your own words, as strongly as you can put it. No rebuttal yet. If your version sounds ridiculous, you have written it wrong. <strong>Talk (9 min):</strong> in threes, read your Whately aloud. The other two try to break it using F4 and F5, and only those. Then switch. <strong>Share (6 min):</strong> one table gives the best Whately in the room; one gives the answer that actually lands; one says what would have had to be true in 1765 for Whately to win the argument.</p></div>
-<div class="note"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><div><strong>Write down</strong>the line from class that cuts against the answer you came in with, with its locator. The guided notes have space for it, and you will want it when you write.</div></div>
-
-    <h3 class="subtitle" style="margin-top:44px">Then, Now, and the bridge between them</h3>
-    <div class="grid tnb">
-      <div class="card"><div class="label">Then</div><p>Writs of assistance, the Townshend salary clause, the Committees of Correspondence, and the organized boycott are the four cases to choose from in this module. Each is a named thing, in a named year, with a named effect.</p></div>
-      <div class="card"><div class="label">Now</div><p>Yours to name: one specific present-day case, a law, court decision, company, or event, with a date. A category is not a case.</p></div>
-      <div class="card"><div class="label">Bridge</div><p>What does the 1760s case let you see in your case that you would otherwise miss, and where does the parallel break?</p></div>
-    </div>
+    <div class="go-row"><a class="pill go" href="hist1700-module-4-1-analyze.html" target="_blank" rel="noopener">Open the Step 2 in-class activities →</a></div>
 
   </section>
 
@@ -457,36 +450,26 @@ footer{margin-top:clamp(64px,9vw,104px);border-top:1px solid var(--rule);padding
         <div class="chips"><span class="chip">Three questions, one organizer, one post</span><span class="chip">100 pts</span><span class="chip">Due by module deadline</span></div>
       </div>
     </div>
-    <div class="prose"><p>Three questions and the organizer are 80 of the 100 points. Every claim carries a locator, and the packets exist so you have something specific to point at. These are short on purpose. A tight answer that tests something beats a long one that covers everything. The organizer is not prose and does not count against it.</p></div>
+    <div class="prose"><p>Three questions and the organizer are 80 of the 100 points. Every claim carries a locator, and the packets exist so you have something specific to point at. These are short on purpose. A tight answer that tests something beats a long one that covers everything. The organizer is not prose and does not count against it. Quote one line with a locator, such as “Clark, Ch. 7, ‘Pontiac’s War and the Proclamation’” or “Foner, p. 129.”</p></div>
 <article class="card eq">
 <div class="eq-top"><p class="eyebrow">Piece 1 · Virtual representation, argued honestly</p><span class="eq-pts">25<small>PTS</small></span></div>
 <blockquote>Whately says the colonists are represented exactly as Manchester and Birmingham are represented, and neither elects a member (G1 to G3). The Stamp Act Congress answers that the colonies cannot be represented in the Commons (F4).</blockquote>
-<p class="do"><b>Then do this</b>State Whately’s case in its strongest form first, then answer it. An answer that does not take him seriously will not score well.</p>
 </article>
 <article class="card eq">
 <div class="eq-top"><p class="eyebrow">Piece 2 · Resistance, and who made it possible</p><span class="eq-pts">15<small>PTS</small></span></div>
 <blockquote>Compare the Sons and the Daughters of Liberty. Clark argues that the boycott was only as workable as its replacement economy, and that the replacement economy was the women’s.</blockquote>
-<p class="do"><b>Then do this</b>Use that claim: what did each group actually contribute, and which contribution was harder to replace?</p>
 </article>
 <article class="card eq">
 <div class="eq-top"><p class="eyebrow">Piece 3 · The point of no return</p><span class="eq-pts">30<small>PTS</small></span></div>
 <blockquote>Somewhere between 1763 and April 1775, colonial objectives crossed from redress of grievances to independence.</blockquote>
-<p class="do"><b>Then do this</b>Nominate the point of no return, the Tea Party, the Massachusetts Government Act, Lexington and Concord, or a candidate of your own, and convince the reader it was there. Then make the best case you can that a different candidate deserves the title. <strong>The second half is not optional.</strong></p>
 </article>
 <article class="card eq">
 <div class="eq-top"><p class="eyebrow">Piece 4 · Primary source organizer</p><span class="eq-pts">10<small>PTS</small></span></div>
 <blockquote>Use the HISTORY graphic organizer on Packet One, Documents A and B, the two newspaper pieces.</blockquote>
-<p class="do"><b>Then do this</b>Both writers are colonists. Neither is a British official.</p>
 </article>
     <article class="card eq tn" id="then-now">
       <div class="eq-top"><p class="eyebrow">Piece 5 · Then and Now · Discussion tab</p><span class="eq-pts">20<small>PTS</small></span></div>
       <p style="font-size:18px">Pick one of the four below, or bring your own. <strong>A category is not a case.</strong> Name one specific thing: a named law, a named court decision, a named company, a named event, with a date. “Surveillance” is a category. “<em>Carpenter v. United States</em> (2018)” is a case. “Taxes” is a category. “The Townshend duty on glass” is a case.</p>
-      <ol>
-        <li><strong>Writs of assistance and the general warrant.</strong> The 1760–61 writs authorized open-ended searches of private property with no particular target named. That problem produced the Fourth Amendment. Its modern form is the digital search: <em>Riley v. California</em> (2014) on searching a phone incident to arrest, and <em>Carpenter v. United States</em> (2018) on cell-site location records. This is the cleanest parallel in the module.</li>
-        <li><strong>The Townshend salary clause and the power of the purse.</strong> When the people who pay an official’s salary change, so does the person that official answers to. Any current fight over who funds an agency runs on the same logic.</li>
-        <li><strong>Committees of Correspondence and networked coordination.</strong> Clark’s line is that the quiet years did their own work. The committees were infrastructure built before anyone needed it.</li>
-        <li><strong>Non-importation and the organized boycott.</strong> Including the enforcement problem: what the Sons of Liberty did to colonists who kept buying.</li>
-      </ol>
       <div class="callout">Then do all three moves: <strong>name the case, say what the 1760s case lets you see in it that you would otherwise miss, and name one specific way the parallel breaks.</strong> The third move is graded, not decorative. Do not use the online sales tax case here. That one belongs to Module 3.1 and runs on the same structure, enforcement changing without the rate changing, as the Sugar Act.</div>
     <div class="go-row"><a class="pill go" href="https://uvu.instructure.com/courses/651704/discussion_topics/4597865" target="_blank" rel="noopener">Open your Prior Knowledge Check post →</a><a class="pill go" href="https://uvu.instructure.com/courses/651704/discussion_topics/4597866" target="_blank" rel="noopener">Post in Discussion 4.1: Then and Now →</a></div>
     </article>
@@ -621,6 +604,11 @@ Every quotation carries a locator: a code, a section heading, or a page number, 
   }
   window.addEventListener('scroll',spy,{passive:true});spy();
 })();
+</script>
+<script>
+(function(){var bar=document.querySelector('.nav-links');if(!bar)return;
+function edges(){var max=bar.scrollWidth-bar.clientWidth;bar.classList.toggle('more-left',bar.scrollLeft>4);bar.classList.toggle('more-right',bar.scrollLeft<max-4);}
+bar.addEventListener('scroll',edges,{passive:true});window.addEventListener('resize',edges);edges();})();
 </script>
 </body>
 </html>
