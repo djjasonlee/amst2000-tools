@@ -44,7 +44,8 @@ h1,h2,h3,h4{font-family:var(--display);font-weight:500;color:var(--heading);marg
 .pill:hover{color:var(--gold-light);border-color:var(--gold)}
 .pill.primary{background:var(--gold);color:var(--ink);border-color:var(--gold);font-weight:600}
 .pill.primary:hover{background:var(--gold-light);color:var(--ink)}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:14px;margin-top:28px;padding-top:20px;border-top:1px solid rgba(255,255,255,.18)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px;padding-top:20px;border-top:1px solid rgba(255,255,255,.18)}
+@media (max-width:560px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .stat b{display:block;font-family:var(--num);font-weight:300;font-size:30px;line-height:1.1;color:var(--heading)}
 .stat span{font-family:var(--ui);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
 
@@ -53,13 +54,16 @@ h1,h2,h3,h4{font-family:var(--display);font-weight:500;color:var(--heading);marg
 .nav-inner{max-width:900px;margin:0 auto;padding:8px var(--gutter);display:flex;align-items:center;gap:12px}
 .nav-links{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1}
 .nav-links::-webkit-scrollbar{display:none}
+.nav-links.more-right{-webkit-mask-image:linear-gradient(90deg,#000 80%,transparent);mask-image:linear-gradient(90deg,#000 80%,transparent)}
+.nav-links.more-left{-webkit-mask-image:linear-gradient(90deg,transparent,#000 20%);mask-image:linear-gradient(90deg,transparent,#000 20%)}
+.nav-links.more-left.more-right{-webkit-mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent);mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)}
 .nav-links a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;font-family:var(--ui);font-size:12px;color:var(--muted);text-decoration:none;border:1px solid transparent}
 .nav-links a:hover{color:var(--heading)}
 .nav-links a.active{color:var(--ink);background:var(--gold)}
 .nav-progress{flex:none;font-family:var(--ui);font-size:12px;color:var(--muted);display:flex;align-items:center;gap:8px}
 .nav-progress .meter{width:64px;height:6px;border-radius:999px;background:var(--rule);overflow:hidden}
 .nav-progress .meter i{display:block;height:100%;width:0;background:var(--gold);transition:width .5s}
-@media (max-width:600px){.nav-progress .meter{display:none}}
+@media (max-width:760px){.nav-progress .meter{display:none}.nav-links a{padding:0 11px}}
 
 /* Sections */
 section{padding-top:clamp(64px,9vw,104px);scroll-margin-top:60px}
@@ -70,7 +74,10 @@ h3{font-size:clamp(24px,2.6vw,30px);line-height:1.15;margin:44px 0 16px}
 h4{font-size:22px;line-height:1.2}
 
 .card{background:var(--glass);border:1px solid var(--glass-border);border-radius:20px;padding:var(--card)}
-.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){.grid.three{grid-template-columns:1fr}}
+@media (max-width:520px){.grid{grid-template-columns:1fr}}
 
 /* Overview */
 .source{background:linear-gradient(160deg,var(--source-a),var(--source-b));border:1px solid var(--glass-border);border-radius:16px;box-shadow:0 10px 28px rgba(0,0,0,.35);padding:var(--card)}
@@ -173,8 +180,9 @@ h4{font-size:22px;line-height:1.2}
 .callout strong{color:var(--gold)}
 
 /* Submit */
-.submit{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));counter-reset:s;list-style:none;padding:0;margin:0}
+.submit{display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr));counter-reset:s;list-style:none;padding:0;margin:0}
 .submit li{counter-increment:s}
+@media (max-width:760px){.submit{grid-template-columns:1fr}}
 .submit li::before{content:counter(s);display:block;font-family:var(--num);font-weight:300;font-size:40px;line-height:1;color:var(--gold);margin-bottom:12px}
 .submit strong{display:block;font-family:var(--display);font-weight:500;font-size:22px;color:var(--heading);margin-bottom:6px}
 .submit span{font-size:16px;color:var(--muted)}
@@ -184,13 +192,14 @@ h4{font-size:22px;line-height:1.2}
 .crit-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:18px var(--card);border-bottom:1px solid var(--glass-border)}
 .crit-head h4{font-size:21px}
 .crit-head .eq-pts{font-size:24px}
-.levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
-.level{padding:16px 20px;font-size:16px;line-height:1.55;border-right:1px solid var(--rule)}
-.level:last-child{border-right:0}
+.levels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.level{padding:16px 20px;font-size:16px;line-height:1.55;border-left:1px solid var(--rule)}
+.level:first-child{border-left:0}
 .level .lv{display:flex;align-items:center;gap:8px;font-family:var(--ui);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
 .level .lv i{width:8px;height:8px;border-radius:50%;display:inline-block}
 .l1 .lv i{background:var(--gold)}.l2 .lv i{background:var(--slate)}.l3 .lv i{background:var(--rust)}.l4 .lv i{background:var(--faint)}
-@media (max-width:720px){.level{border-right:0;border-top:1px solid var(--rule)}}
+@media (max-width:900px){.levels{grid-template-columns:repeat(2,minmax(0,1fr))}.level:nth-child(odd){border-left:0}.level:nth-child(n+3){border-top:1px solid var(--rule)}}
+@media (max-width:480px){.levels{grid-template-columns:1fr}.level{border-left:0}.level:nth-child(n+2){border-top:1px solid var(--rule)}}
 
 .integrity{display:flex;gap:20px;align-items:flex-start;margin-top:44px}
 .integrity svg{flex:none;color:var(--gold)}
@@ -226,11 +235,11 @@ footer{margin-top:clamp(64px,9vw,104px);border-top:1px solid var(--rule);padding
   <div class="nav-inner">
     <div class="nav-links">
       <a href="#overview">Overview</a>
-      <a href="#pieces">What you do</a>
-      <a href="#objectives">Objectives</a>
-      <a href="#step1">1 · Approach</a>
-      <a href="#step2">2 · Analyze</a>
-      <a href="#step3">3 · Demonstrate</a>
+      <a href="#pieces">Tasks</a>
+      <a href="#objectives">Goals</a>
+      <a href="#step1">Step 1</a>
+      <a href="#step2">Step 2</a>
+      <a href="#step3">Step 3</a>
       <a href="#submit">Submit</a>
       <a href="#rubric">Rubric</a>
     </div>
@@ -311,7 +320,7 @@ footer{margin-top:clamp(64px,9vw,104px);border-top:1px solid var(--rule);padding
 
     <h3>Three themes to read for</h3>
     <p class="prose">Each one belongs to a question below. Find the theme and you have most of the answer.</p>
-    <div class="grid">
+    <div class="grid three">
       <div class="card theme"><h4>The picture and the people</h4><p>The image of an empty, primitive continent was built and then repeated. Ask where each source gets its picture of Native people, and what that picture makes easy to believe.</p><span class="tag" style="margin:0">Goes with 1 and 2</span></div>
       <div class="card theme"><h4>Who decided</h4><p>The Haudenosaunee Confederacy nominated its chiefs from below, required consensus, and could remove a leader who failed, and women held the authority to do it. Ask which of those checks does the most work.</p><span class="tag" style="margin:0">Goes with 3</span></div>
       <div class="card theme"><h4>Where the agreement ends</h4><p>The argument that remains is over power after 1492. Ask whether Native nations kept setting terms after the epidemics, and what evidence would decide it.</p><span class="tag" style="margin:0">Goes with 4</span></div>
@@ -396,7 +405,7 @@ footer{margin-top:clamp(64px,9vw,104px);border-top:1px solid var(--rule);padding
     <div class="note"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><div><strong>Write down</strong>your group’s two examples of democratic practice in the Iroquois Constitution, and the role your group identified for women in the Confederacy.</div></div>
 
     <h3 class="subtitle" style="margin-top:44px">Then, Now, and the bridge between them</h3>
-    <div class="grid tnb">
+    <div class="grid three tnb">
       <div class="card"><div class="label">Then</div><p>For five centuries much of the story told about this continent began with an empty wilderness, a “pristine” land in the geographer William Denevan’s phrase. The noble savage and the uncivilized savage came from the same error. Both turned Indigenous people into characters in someone else’s story.</p></div>
       <div class="card"><div class="label">Now</div><p>The Land Back movement challenges that inheritance by placing Indigenous nations, their histories, and their claims to the land back at the center of the discussion.</p></div>
       <div class="card"><div class="label">Bridge</div><p>What follows when the people once written out of the story begin telling it themselves?</p></div>
@@ -574,7 +583,10 @@ footer{margin-top:clamp(64px,9vw,104px);border-top:1px solid var(--rule);padding
     });
     if(idx>=0){var a=links[idx],box=a.parentNode;var l=a.offsetLeft-box.offsetLeft;if(l<box.scrollLeft||l+a.offsetWidth>box.scrollLeft+box.clientWidth)box.scrollTo({left:l-16,behavior:'smooth'});}
   }
-  window.addEventListener('scroll',spy,{passive:true});spy();
+  var bar=document.querySelector('.nav-links');
+  function edges(){var max=bar.scrollWidth-bar.clientWidth;bar.classList.toggle('more-left',bar.scrollLeft>4);bar.classList.toggle('more-right',bar.scrollLeft<max-4);}
+  bar.addEventListener('scroll',edges,{passive:true});window.addEventListener('resize',edges);
+  window.addEventListener('scroll',spy,{passive:true});spy();edges();
 })();
 </script>
 </body>
