@@ -53,17 +53,23 @@ h1,h2,h3,h4{font-family:var(--display);font-weight:500;color:var(--heading);marg
 .stat b{display:block;font-family:var(--num);font-weight:300;font-size:30px;line-height:1.1;color:var(--heading)}
 .stat span{font-family:var(--ui);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
 
+/* Banner figure */
+.banner{max-width:900px;margin:8px auto 0;padding:0 var(--gutter)}
+.banner img{display:block;width:100%;height:auto;border-radius:20px;border:1px solid var(--glass-border)}
+.banner figcaption{font-family:var(--ui);font-size:12px;line-height:1.6;letter-spacing:.02em;color:var(--muted);margin-top:10px}
+.banner .credit{display:block;font-size:11px;color:var(--faint)}
+
 /* Sticky nav */
 .nav{position:sticky;top:0;z-index:20;background:rgba(16,22,32,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
 .nav-inner{max-width:900px;margin:0 auto;padding:8px var(--gutter);display:flex;align-items:center;gap:12px}
-.nav-links{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1}
+.nav-links{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;flex:1}
 .nav-links::-webkit-scrollbar{display:none}
 .nav-links.more-right{-webkit-mask-image:linear-gradient(90deg,#000 80%,transparent);mask-image:linear-gradient(90deg,#000 80%,transparent)}
 .nav-links.more-left{-webkit-mask-image:linear-gradient(90deg,transparent,#000 20%);mask-image:linear-gradient(90deg,transparent,#000 20%)}
 .nav-links.more-left.more-right{-webkit-mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent);mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)}
-.nav-links a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;font-family:var(--ui);font-size:12px;color:var(--muted);text-decoration:none;border:1px solid transparent}
-.nav-links a:hover{color:var(--heading)}
-.nav-links a.active{color:var(--ink);background:var(--gold)}
+.nav-links a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;font-family:var(--ui);font-size:12px;color:var(--soft);text-decoration:none;border:1px solid var(--pill-border)}
+.nav-links a:hover{color:var(--gold-light);border-color:var(--gold)}
+.nav-links a.active{color:var(--ink);background:var(--gold);border-color:var(--gold)}
 .nav-progress{flex:none;font-family:var(--ui);font-size:12px;color:var(--muted);display:flex;align-items:center;gap:8px}
 .nav-progress .meter{width:64px;height:6px;border-radius:999px;background:var(--rule);overflow:hidden}
 .nav-progress .meter i{display:block;height:100%;width:0;background:var(--gold);transition:width .5s}
@@ -234,6 +240,11 @@ footer{margin-top:clamp(64px,9vw,104px);border-top:1px solid var(--rule);padding
     </div>
   </div>
 </header>
+
+<figure class="banner" id="banner" role="img" aria-label="Figure 1.1 · Their sitting at meate. Engraving by Theodor de Bry after John White, 1590.">
+  <img src="Powhatan%20man%20%26%20woman%20eating.jpg" alt="" width="1555" height="1144" loading="eager" onerror="document.getElementById('banner').style.display='none'">
+  <figcaption>Figure 1.1 · <em>Their sitting at meate.</em> Engraving by Theodor de Bry after John White, 1590.<span class="credit">Credit: not yet confirmed</span></figcaption>
+</figure>
 
 <nav class="nav" aria-label="Module sections">
   <div class="nav-inner">
