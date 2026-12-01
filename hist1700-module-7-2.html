@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 7.2 · Who Is an American? · HIST 1700</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400;1,500;1,700&amp;family=Inter+Tight:wght@300;400;500&amp;family=Inter:wght@400;500;600;700&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;family=Playfair+Display:wght@500;600&amp;display=swap">
+<style>
+:root{
+  --ink:#16171a;--night:#121a26;--deep:#0a121c;
+  --heading:#f2efe9;--body:#dcd8d1;--soft:#c8c4bc;--muted:#a3a7ae;--faint:#80858d;
+  --gold:#efcf98;--gold-light:#fff1d2;--rust:#c2653f;--slate:#8ea4bb;
+  --rule:#2c2f36;--glass:rgba(255,255,255,.045);--glass-border:rgba(255,255,255,.12);--pill-border:rgba(255,255,255,.25);
+  --source-a:rgba(26,42,60,.92);--source-b:rgba(14,23,34,.92);--source-label:#93a1b3;
+  --sky:#707e92;--sun:#d9a55c;--earth:#3a3029;
+  --display:"Playfair Display",Georgia,serif;--serif:"Newsreader",Georgia,serif;--quote:"Cormorant Garamond",Georgia,serif;--ui:"Inter",system-ui,sans-serif;--num:"Inter Tight","Inter",system-ui,sans-serif;
+  --gutter:clamp(16px,4vw,48px);--card:clamp(20px,3vw,32px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:linear-gradient(180deg,var(--ink) 0%,var(--night) 40%,var(--deep) 100%);background-attachment:fixed;color:var(--body);font-family:var(--serif);font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--gold);text-underline-offset:3px}
+a:hover{color:var(--gold-light)}
+p{margin:0 0 18px}
+h1,h2,h3,h4{font-family:var(--display);font-weight:500;color:var(--heading);margin:0}
+.wrap{max-width:900px;margin:0 auto;padding:0 var(--gutter)}
+.eyebrow{font-family:var(--ui);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:0 0 10px}
+.muted{color:var(--muted)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Hero */
+.hero{margin:16px;border-radius:28px;overflow:hidden;position:relative;color:var(--ink);
+  background:
+   radial-gradient(ellipse 38% 26% at 72% 63%,rgba(255,236,196,.95) 0%,rgba(244,196,120,.55) 38%,rgba(217,165,92,0) 72%),
+   linear-gradient(180deg,var(--sky) 0%,#9b9a92 34%,#c9a676 52%,var(--sun) 62%,#6a5340 63.2%,var(--earth) 78%,#241e1a 100%)}
+.hero-inner{max-width:900px;margin:0 auto;padding:clamp(40px,7vw,88px) var(--gutter) clamp(28px,4vw,44px)}
+.hero .eyebrow{color:var(--ink);font-weight:600}
+.hero h1{font-weight:600;font-size:clamp(46px,8vw,104px);line-height:.92;letter-spacing:-.02em;color:var(--ink);max-width:11ch}
+.hero-sub{font-family:var(--quote);font-style:italic;font-weight:700;font-size:clamp(24px,2.6vw,32px);line-height:1.2;margin:16px 0 0;color:var(--ink)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(120px,16vw,190px)}
+.pill{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;font-family:var(--ui);font-size:14px;text-decoration:none;border:1px solid var(--pill-border);color:var(--heading);background:rgba(10,18,28,.35);backdrop-filter:blur(6px);cursor:pointer}
+.pill:hover{color:var(--gold-light);border-color:var(--gold)}
+.pill.primary{background:var(--gold);color:var(--ink);border-color:var(--gold);font-weight:600}
+.pill.primary:hover{background:var(--gold-light);color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:14px;margin-top:28px;padding-top:20px;border-top:1px solid rgba(255,255,255,.18)}
+.stat b{display:block;font-family:var(--num);font-weight:300;font-size:30px;line-height:1.1;color:var(--heading)}
+.stat span{font-family:var(--ui);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+
+/* Sticky nav */
+.nav{position:sticky;top:0;z-index:20;background:rgba(16,22,32,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+.nav-inner{max-width:900px;margin:0 auto;padding:8px var(--gutter);display:flex;align-items:center;gap:12px}
+.nav-links{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;font-family:var(--ui);font-size:12px;color:var(--muted);text-decoration:none;border:1px solid transparent}
+.nav-links a:hover{color:var(--heading)}
+.nav-links a.active{color:var(--ink);background:var(--gold)}
+.nav-progress{flex:none;font-family:var(--ui);font-size:12px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.nav-progress .meter{width:64px;height:6px;border-radius:999px;background:var(--rule);overflow:hidden}
+.nav-progress .meter i{display:block;height:100%;width:0;background:var(--gold);transition:width .5s}
+@media (max-width:600px){.nav-progress .meter{display:none}}
+
+/* Sections */
+section{padding-top:clamp(64px,9vw,104px);scroll-margin-top:60px}
+.sec-head{margin-bottom:28px;max-width:680px}
+.sec-head h2{font-size:clamp(32px,4vw,48px);line-height:1.08}
+.sec-head .lede{font-family:var(--quote);font-style:italic;font-size:22px;line-height:1.3;color:var(--soft);margin:12px 0 0}
+h3{font-size:clamp(24px,2.6vw,30px);line-height:1.15;margin:44px 0 16px}
+h4{font-size:22px;line-height:1.2}
+
+.card{background:var(--glass);border:1px solid var(--glass-border);border-radius:20px;padding:var(--card)}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+
+/* Overview */
+.source{background:linear-gradient(160deg,var(--source-a),var(--source-b));border:1px solid var(--glass-border);border-radius:16px;box-shadow:0 10px 28px rgba(0,0,0,.35);padding:var(--card)}
+.overview-part{display:grid;grid-template-columns:120px 1fr;gap:20px;padding:22px 0;border-top:1px solid var(--rule)}
+.overview-part:first-child{border-top:0;padding-top:0}
+.overview-part:last-child{padding-bottom:0}
+.overview-part p{margin:0;font-size:19px;line-height:1.72}
+.overview-part .label{font-family:var(--ui);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);padding-top:6px}
+@media (max-width:640px){.overview-part{grid-template-columns:1fr;gap:6px}}
+
+/* Sequence */
+.sequence{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:28px;position:relative}
+.sequence::before{content:"";position:absolute;left:12%;right:12%;top:27px;height:1px;background:linear-gradient(90deg,var(--gold),var(--rule))}
+.seq{display:flex;flex-direction:column;align-items:center;text-align:center;text-decoration:none;padding:0 6px;position:relative}
+.seq .dot{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--num);font-weight:300;font-size:22px;color:var(--gold);background:var(--night);border:1px solid var(--gold);transition:background .2s}
+.seq:hover .dot{background:var(--gold);color:var(--ink)}
+.seq strong{font-family:var(--ui);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--heading);margin-top:12px;font-weight:500}
+.seq span{font-family:var(--ui);font-size:13px;color:var(--muted);margin-top:4px}
+@media (max-width:560px){.sequence{grid-template-columns:1fr 1fr;row-gap:24px}.sequence::before{display:none}}
+
+/* Pieces tracker */
+.pieces{list-style:none;margin:0;padding:0}
+.piece{display:grid;grid-template-columns:44px 1fr 150px 48px;align-items:center;gap:14px;padding:12px 0;border-top:1px solid var(--rule)}
+.piece:first-child{border-top:0}
+.piece input{appearance:none;-webkit-appearance:none;width:26px;height:26px;margin:9px;border-radius:8px;border:1.5px solid var(--pill-border);background:transparent;cursor:pointer;display:grid;place-content:center}
+.piece input::after{content:"";width:12px;height:7px;border:2px solid var(--ink);border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px);opacity:0}
+.piece input:checked{background:var(--gold);border-color:var(--gold)}
+.piece input:checked::after{opacity:1}
+.piece input:focus-visible{outline:2px solid var(--gold-light);outline-offset:2px}
+.piece label{cursor:pointer}
+.piece .name{font-size:18px;color:var(--heading);display:block}
+.piece .meta{font-family:var(--ui);font-size:12px;color:var(--muted)}
+.piece.done .name{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--gold)}
+.bar{height:8px;border-radius:999px;background:var(--rule);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold);transition:width .5s}
+.piece .pts{font-family:var(--num);font-size:22px;font-weight:300;color:var(--heading);text-align:right}
+.tracker-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:18px;padding-top:16px;border-top:1px solid var(--glass-border);font-family:var(--ui);font-size:13px;color:var(--muted)}
+.tracker-foot b{color:var(--gold);font-weight:500}
+@media (max-width:640px){.piece{grid-template-columns:44px 1fr 44px}.piece .bar{display:none}}
+
+/* Lists */
+.numlist{list-style:none;counter-reset:n;margin:0;padding:0}
+.numlist li{counter-increment:n;position:relative;padding:16px 0 16px 52px;border-top:1px solid var(--rule);font-size:18px;line-height:1.6}
+.numlist li:first-child{border-top:0}
+.numlist li::before{content:counter(n,decimal-leading-zero);position:absolute;left:0;top:18px;font-family:var(--ui);font-size:12px;letter-spacing:.14em;color:var(--gold)}
+.tag{display:inline-block;font-family:var(--ui);font-size:11px;letter-spacing:.06em;color:var(--gold);border:1px solid rgba(239,207,152,.4);border-radius:999px;padding:2px 10px;margin-left:6px;white-space:nowrap;vertical-align:2px}
+.eqlist li{font-family:var(--quote);font-style:italic;font-size:23px;line-height:1.3;color:var(--heading)}
+.eqlist li::before{font-style:normal;top:22px}
+
+.theme h4{margin-bottom:10px}
+.theme p{font-size:17px;line-height:1.6;margin:0 0 16px}
+
+/* Step blocks */
+.step-head{display:flex;align-items:flex-end;gap:20px;padding-bottom:20px;margin-bottom:28px;border-bottom:1px solid var(--rule)}
+.step-num{font-family:var(--num);font-weight:300;font-size:clamp(64px,9vw,104px);line-height:.8;color:var(--gold)}
+.step-head h2{font-size:clamp(32px,4vw,48px);line-height:1.05}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{font-family:var(--ui);font-size:12px;color:var(--soft);border:1px solid var(--glass-border);border-radius:999px;padding:4px 12px}
+.prose{max-width:680px}
+.prose p{font-size:19px;line-height:1.72}
+.sub{font-family:var(--ui);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:44px 0 6px}
+.subtitle{font-family:var(--display);font-size:26px;color:var(--heading);margin:0 0 12px;line-height:1.2}
+
+.src{display:flex;flex-direction:column;gap:10px}
+.src .kind{align-self:flex-start;font-family:var(--ui);font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:3px 10px;border-radius:999px;border:1px solid var(--glass-border);color:var(--slate)}
+.src .kind.primary{color:var(--gold);border-color:rgba(239,207,152,.45)}
+.src h4{font-family:var(--serif);font-size:19px;line-height:1.35;font-weight:500}
+.src .q{font-size:17px;line-height:1.55;color:var(--body);margin:0}
+.src .time{margin-top:auto;padding-top:10px;border-top:1px solid var(--rule);font-family:var(--ui);font-size:12px;color:var(--muted)}
+.src.optional{border-style:dashed}
+
+.context{margin-top:20px;border-left:0;font-size:17px;line-height:1.65}
+.context strong{color:var(--heading)}
+
+.pkc{border:1px solid rgba(239,207,152,.55);background:linear-gradient(160deg,rgba(239,207,152,.09),rgba(239,207,152,.02))}
+.pkc .numlist li{font-size:18px}
+.pkc .numlist strong{color:var(--gold)}
+.fineprint{font-family:var(--quote);font-style:italic;font-size:21px;line-height:1.35;color:var(--soft);margin:20px 0 0;max-width:680px}
+
+.note{display:flex;gap:14px;align-items:flex-start;margin:4px 0 28px;padding:16px 20px;border-radius:14px;background:rgba(142,164,187,.08);border:1px solid rgba(142,164,187,.28);font-size:17px;line-height:1.55}
+.note svg{flex:none;margin-top:3px;color:var(--gold)}
+.note strong{color:var(--gold);font-family:var(--ui);font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;margin-right:6px}
+
+.tnb .card p{margin:0;font-size:17px;line-height:1.6}
+.tnb .label{font-family:var(--display);font-size:28px;color:var(--gold);margin-bottom:8px}
+
+/* Essential question cards */
+.eq{margin-bottom:20px}
+.eq-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.eq-top .eyebrow{margin:0}
+.eq-pts{font-family:var(--num);font-weight:300;font-size:28px;color:var(--heading)}
+.eq-pts small{font-family:var(--ui);font-size:11px;letter-spacing:.12em;color:var(--muted);margin-left:4px}
+.eq blockquote{margin:0 0 18px;font-family:var(--quote);font-style:italic;font-weight:500;font-size:clamp(24px,2.6vw,30px);line-height:1.25;color:var(--heading)}
+.eq .do{font-size:18px;line-height:1.65;margin:0}
+.eq .do b{font-family:var(--ui);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-right:6px}
+.tn ol{margin:0 0 20px;padding-left:22px;font-size:18px;line-height:1.65}
+.tn ol li{margin-bottom:12px;padding-left:6px}
+.tn ol li::marker{color:var(--gold);font-family:var(--ui)}
+.callout{border-radius:14px;padding:16px 20px;border:1px solid rgba(239,207,152,.45);background:rgba(239,207,152,.06);font-size:17px;line-height:1.6;margin-top:12px}
+.callout strong{color:var(--gold)}
+
+/* Submit */
+.submit{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));counter-reset:s;list-style:none;padding:0;margin:0}
+.submit li{counter-increment:s}
+.submit li::before{content:counter(s);display:block;font-family:var(--num);font-weight:300;font-size:40px;line-height:1;color:var(--gold);margin-bottom:12px}
+.submit strong{display:block;font-family:var(--display);font-weight:500;font-size:22px;color:var(--heading);margin-bottom:6px}
+.submit span{font-size:16px;color:var(--muted)}
+
+/* Rubric */
+.crit{margin-bottom:16px;padding:0;overflow:hidden}
+.crit-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:18px var(--card);border-bottom:1px solid var(--glass-border)}
+.crit-head h4{font-size:21px}
+.crit-head .eq-pts{font-size:24px}
+.levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.level{padding:16px 20px;font-size:16px;line-height:1.55;border-right:1px solid var(--rule)}
+.level:last-child{border-right:0}
+.level .lv{display:flex;align-items:center;gap:8px;font-family:var(--ui);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.level .lv i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.l1 .lv i{background:var(--gold)}.l2 .lv i{background:var(--slate)}.l3 .lv i{background:var(--rust)}.l4 .lv i{background:var(--faint)}
+@media (max-width:720px){.level{border-right:0;border-top:1px solid var(--rule)}}
+
+.integrity{display:flex;gap:20px;align-items:flex-start;margin-top:44px}
+.integrity svg{flex:none;color:var(--gold)}
+.integrity p{margin:0;font-size:18px;line-height:1.65}
+
+footer{margin-top:clamp(64px,9vw,104px);border-top:1px solid var(--rule);padding:28px 0 56px}
+.foot{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+.foot .uvu{font-family:var(--ui);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+
+/* long-title override */
+.hero h1{max-width:15ch;font-size:clamp(40px,6.4vw,84px)}
+
+/* revisions carried from the edited 1.1 page */
+.pill.go{background:transparent;border-color:var(--gold);color:var(--gold);font-weight:500}
+.pill.go:hover{background:var(--gold);color:var(--ink)}
+.go-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.submit .pill{margin-top:14px;min-height:40px;font-size:13px;padding:0 16px}
+.banner{max-width:900px;margin:8px auto 0;padding:0 var(--gutter)}
+.banner img{display:block;width:100%;height:auto;border-radius:20px;border:1px solid var(--glass-border)}
+.banner.tall img{width:auto;max-width:100%;max-height:560px;margin:0 auto}
+.banner figcaption{font-family:var(--ui);font-size:12px;line-height:1.6;letter-spacing:.02em;color:var(--muted);margin-top:10px}
+.banner .credit{display:block;font-size:11px;color:var(--faint)}
+/* v5: even grids, bordered nav pills, rubric levels, analyze page */
+.g{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:820px){
+ .g2,.g4,.g8,.g10{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .g3,.g6,.g9{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .g5{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .g5>*:nth-child(-n+3){grid-column:span 2}.g5>*:nth-child(n+4){grid-column:span 3}
+ .g7{grid-template-columns:repeat(12,minmax(0,1fr))}
+ .g7>*:nth-child(-n+4){grid-column:span 3}.g7>*:nth-child(n+5){grid-column:span 4}
+}
+.nav-links a{border-color:rgba(255,255,255,.22)}
+.nav-links a:hover{border-color:var(--gold)}
+.nav-links a.active{border-color:var(--gold)}
+.levels{grid-template-columns:repeat(2,minmax(0,1fr))}
+.level{border-right:0;border-top:1px solid var(--rule);border-left:1px solid var(--rule)}
+.level:nth-child(odd){border-left:0}
+.level:nth-child(-n+2){border-top:0}
+@media (min-width:1000px){
+ .levels{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .level:nth-child(odd){border-left:1px solid var(--rule)}
+ .level:first-child{border-left:0}
+ .level:nth-child(-n+4){border-top:0}
+}
+@media (max-width:480px){
+ .levels{grid-template-columns:minmax(0,1fr)}
+ .level{border-left:0}
+ .level:nth-child(n+2){border-top:1px solid var(--rule)}
+}
+.hero-sub{max-width:34ch}
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <div class="hero-inner">
+    <p class="eyebrow">HIST 1700 · Module 7.2 · 100 points</p>
+    <h1>Who Is an American? Fear and Exclusion, 1917 to 1924</h1>
+    <p class="hero-sub">Approach. Analyze. Demonstrate.</p>
+    <div class="hero-actions">
+      <a class="pill primary" href="#step1">Start Step 1 →</a>
+      <a class="pill" href="#pkc">Prior Knowledge Check</a>
+      <a class="pill" href="#rubric">See the rubric</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>100</b><span>Points</span></div>
+      <div class="stat"><b>6</b><span>Pieces</span></div>
+      <div class="stat"><b>2</b><span>Discussion posts</span></div>
+    </div>
+  </div>
+</header>
+
+<figure class="banner" id="banner" role="img" aria-label="Figure 7.2 · Eugene V. Debs speaking. Photograph, Prints and Photographs Division.">
+  <img src="hist1700-module-7-2-banner.jpg" alt="" width="800" height="632" loading="eager" onerror="document.getElementById('banner').style.display='none'">
+  <figcaption>Figure 7.2 · <em>Eugene V. Debs speaking.</em> Photograph, Prints and Photographs Division.<span class="credit">Credit: Library of Congress.</span></figcaption>
+</figure>
+
+<nav class="nav" aria-label="Module sections">
+  <div class="nav-inner">
+    <div class="nav-links">
+      <a href="#overview">Overview</a>
+      <a href="#pieces">Tasks</a>
+      <a href="#objectives">Goals</a>
+      <a href="#step1">Step 1</a>
+      <a href="#step2">Step 2</a>
+      <a href="#step3">Step 3</a>
+      <a href="#submit">Submit</a>
+      <a href="#rubric">Rubric</a>
+    </div>
+    <div class="nav-progress" aria-live="polite"><span class="meter" aria-hidden="true"><i data-meter></i></span><span><span data-done>0</span>/100</span></div>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <section id="overview" aria-labelledby="h-overview">
+    <div class="sec-head">
+      <p class="eyebrow">Module 7.2 · Overview</p>
+      <h2 id="h-overview">The fear, the migration, the wall</h2>
+    </div>
+    <div class="source">
+<div class="overview-part">
+<div class="label">The fear</div>
+<p>The United States came out of World War I as the world’s leading military and economic power, and almost at once it turned on itself. Revolution in Russia frightened Americans who feared radicalism would cross the Atlantic. The Espionage Act (1917) and the Sedition Act (1918) criminalized dissent, and the Palmer Raids of 1919 and 1920 arrested and deported thousands of immigrants and suspected radicals without trial.</p>
+</div>
+<div class="overview-part">
+<div class="label">The migration</div>
+<p>Millions of Black Americans were leaving the rural South for northern cities in the Great Migration, and their growing visibility provoked a violent response. In the Red Summer of 1919, white mobs attacked Black communities in more than two dozen cities, from Chicago to Washington, D.C. The question was whose safety the government actually guaranteed.</p>
+</div>
+<div class="overview-part">
+<div class="label">The wall</div>
+<p>Nativism tried to settle who counted as American by law. The Emergency Quota Act (1921) and the National Origins Act (1924) restricted immigration from Southern and Eastern Europe and virtually shut the door on Asia, with the pseudoscience of eugenics supplying the cover. Read your sources for who the government says counts, then decide: was it defining what it meant to be American, or deciding who was allowed to become one?</p>
+</div>
+    </div>
+
+    <h3 id="sequence">Module sequence</h3>
+    <div class="sequence">
+      <a class="seq" href="#step1"><span class="dot">1</span><strong>Approach</strong><span>Before class</span></a>
+      <a class="seq" href="#step2"><span class="dot">2</span><strong>Analyze</strong><span>In class</span></a>
+      <a class="seq" href="#step3"><span class="dot">3</span><strong>Demonstrate</strong><span>After class</span></a>
+      <a class="seq" href="#submit"><span class="dot">→</span><strong>Submit</strong><span>Canvas by deadline</span></a>
+    </div>
+  </section>
+
+  <section id="pieces" aria-labelledby="h-pieces">
+    <div class="sec-head">
+      <p class="eyebrow">Interactive · Track your progress</p>
+      <h2 id="h-pieces">What you do · Six pieces, 100 points</h2>
+    </div>
+    <div class="card">
+      <ul class="pieces">
+<li class="piece" data-pts="10"><input type="checkbox" id="p1" aria-label="Mark Prior Knowledge Check done"><label for="p1"><span class="name">Prior Knowledge Check</span><span class="meta">No reading · Discussion tab · Before class</span></label><span class="bar" aria-hidden="true"><i style="width:34%"></i></span><span class="pts">10</span></li>
+<li class="piece" data-pts="15"><input type="checkbox" id="p2" aria-label="Mark Essential Question 1 · Americanism by fear done"><label for="p2"><span class="name">Essential Question 1 · Americanism by fear</span><span class="meta">At home</span></label><span class="bar" aria-hidden="true"><i style="width:51%"></i></span><span class="pts">15</span></li>
+<li class="piece" data-pts="15"><input type="checkbox" id="p3" aria-label="Mark Essential Question 2 · War and freedom done"><label for="p3"><span class="name">Essential Question 2 · War and freedom</span><span class="meta">At home</span></label><span class="bar" aria-hidden="true"><i style="width:51%"></i></span><span class="pts">15</span></li>
+<li class="piece" data-pts="15"><input type="checkbox" id="p4" aria-label="Mark Essential Question 3 · The quota laws done"><label for="p4"><span class="name">Essential Question 3 · The quota laws</span><span class="meta">At home</span></label><span class="bar" aria-hidden="true"><i style="width:51%"></i></span><span class="pts">15</span></li>
+<li class="piece" data-pts="15"><input type="checkbox" id="p5" aria-label="Mark Essential Question 4 · Speech in wartime done"><label for="p5"><span class="name">Essential Question 4 · Speech in wartime</span><span class="meta">At home</span></label><span class="bar" aria-hidden="true"><i style="width:51%"></i></span><span class="pts">15</span></li>
+<li class="piece" data-pts="30"><input type="checkbox" id="p6" aria-label="Mark Then and Now done"><label for="p6"><span class="name">Then and Now</span><span class="meta">Discussion tab · At home</span></label><span class="bar" aria-hidden="true"><i style="width:100%"></i></span><span class="pts">30</span></li>
+      </ul>
+      <div class="tracker-foot"><span>Checked off: <b><span data-done>0</span> of 100 points</b></span><span>Your checkmarks save in this browser only.</span></div>
+    </div>
+    <div class="prose" style="margin-top:24px"><p>Each piece is graded on whether it answers every part of the prompt, not on how long it is. The four Essential Questions go in one document. The other two are Discussion posts.</p></div>
+  </section>
+
+  <section id="objectives" aria-labelledby="h-obj">
+    <div class="sec-head">
+      <p class="eyebrow">Learning objectives</p>
+      <h2 id="h-obj">Upon successful completion of this module students will be able to</h2>
+    </div>
+    <ol class="numlist">
+<li>Explain why 1919 was a transformative and violent turning point for the United States and the world. <span class="tag">Questions 1 and 2</span></li>
+<li>Analyze the causes and effects of the Red Scare and nativism in shaping immigration policy and civil liberties law. <span class="tag">Questions 1 and 3</span></li>
+<li>Evaluate how the Great Migration redefined race, culture, and political power in ways the federal government did not anticipate. <span class="tag">Question 2</span></li>
+<li>Compare <em>Debs v. United States</em> (1919) to earlier debates about freedom, dissent, and government power, and assess what the case reveals about the limits of constitutional protection. <span class="tag">Question 4</span></li>
+    </ol>
+
+    <h3>Three themes to read for</h3>
+    <p class="prose">Each one belongs to a question below. Find the theme and you have most of the answer.</p>
+    <div class="g g3">
+<div class="card theme"><h4>Fear writes law</h4><p>The Espionage Act, the Sedition Act, and the Palmer Raids turned anxiety about radicalism into statute and arrest. Ask who was afraid, who wrote the law, and who paid for it.</p><span class="tag" style="margin:0">Goes with 1 and 4</span></div>
+<div class="card theme"><h4>Whose safety?</h4><p>The government jailed people in 1917 and 1918 for opposing a war fought for democracy, then did almost nothing in 1919 while white mobs burned Black neighborhoods. Ask what that gap says about who the government protected.</p><span class="tag" style="margin:0">Goes with 2</span></div>
+<div class="card theme"><h4>Science as cover</h4><p>Eugenics and economic anxiety dressed exclusion up as fact. Ask what argument the cartoon is making, and what happened at Ellis Island to the person who failed the inspection.</p><span class="tag" style="margin:0">Goes with 3</span></div>
+    </div>
+  </section>
+
+  <section id="step1" aria-labelledby="h-s1">
+    <div class="step-head">
+      <span class="step-num" aria-hidden="true">01</span>
+      <div>
+        <p class="eyebrow">Step 1</p>
+        <h2 id="h-s1">Approach</h2>
+        <div class="chips"><span class="chip">Complete before the class session</span><span class="chip">Reading before class</span></div>
+      </div>
+    </div>
+    <div class="prose"><p>Do the reading before the class session. Post your Prior Knowledge Check first, before you read anything, because what you already think is what the whole module tests. The video and the three primary sources come to about 40 minutes in all. Watch the video first. You do not need detailed notes on any of it. For each source, find the main argument and one sentence or detail that surprises or troubles you. That detail is what you carry into class and into the questions. In class you will take a position on the quota laws in a pair, and Question 3 asks you to name your partner and answer their objection.</p></div>
+
+    <p class="sub">1A</p>
+    <h3 class="subtitle">Watch, read, and find one detail</h3>
+    <div class="prose"><p>You don’t need to read every word. Find each source’s central claim and <strong>one sentence you could quote from memory in class.</strong></p></div>
+    <div class="g g7">
+<article class="card src">
+<span class="kind">Watch first</span>
+<h4><a href="https://www.youtube.com/watch?v=LwT-VrQVlOU" target="_blank" rel="noopener">The Red Summer of 1919</a></h4>
+<p class="q">About 10 minutes. As you watch, ask what it means that the government jailed dissenters in 1917 and 1918, then did almost nothing in 1919 while white mobs burned Black neighborhoods. Keep a minute mark for the moment that stays with you.</p>
+<span class="time">About 10 minutes</span>
+</article>
+<article class="card src">
+<span class="kind primary">Primary source</span>
+<h4><em>Debs v. The United States</em>, courtroom transcript (1918)</h4>
+<p class="q">Ask how someone justifies openly breaking the law, and what Debs thought the law was protecting. Posted in Canvas.</p>
+<span class="time">Required</span>
+</article>
+<article class="card src">
+<span class="kind primary">Primary source</span>
+<h4><a href="https://immigrationhistory.org/item/%E2%80%8B1921-emergency-quota-law/" target="_blank" rel="noopener">“Emergency Quota Act,” political cartoon (1921)</a></h4>
+<p class="q">Ask what argument the cartoon makes, whose perspective it carries, and who is drawn sympathetically.</p>
+<span class="time">Required</span>
+</article>
+<article class="card src">
+<span class="kind primary">Primary source</span>
+<h4><a href="https://journalofethics.ama-assn.org/article/medical-examination-immigrants-ellis-island/2008-04" target="_blank" rel="noopener">Ellis Island, <em>AMA Journal of Ethics</em></a></h4>
+<p class="q">Ask what “medically certified” meant, who decided, and what happened to the people turned away.</p>
+<span class="time">Required</span>
+</article>
+<article class="card src">
+<span class="kind">Secondary source</span>
+<h4>Eric Foner, <em>Give Me Liberty!</em>, Chapter 19, pp. 584–611</h4>
+<p class="q">Required text. Background for the whole module. Quote whichever source actually gives you the sentence you need.</p>
+<span class="time">Background</span>
+</article>
+<article class="card src">
+<span class="kind">Background reading</span>
+<h4><a href="https://www.migrationpolicy.org/article/1924-us-immigration-act-history" target="_blank" rel="noopener">“Immigration Act of 1924,” Migration Policy Institute</a></h4>
+<p class="q">Background on the second quota law. Cite by section heading.</p>
+<span class="time">Background</span>
+</article>
+<article class="card src optional">
+<span class="kind">Background reading</span>
+<h4>Jason L. Clark, <em>The Roaring Twenties</em> (2020)</h4>
+<p class="q">Optional background on the decade. Cite by section heading. Posted in Canvas.</p>
+<span class="time">Optional</span>
+</article>
+    </div>
+<div class="card context"><strong>About the locators:</strong> every quotation carries one. A page number, a line and the name of who wrote it, or a minute mark for the video all count. For the cartoon, describe one specific detail you can point to. “The reading says” does not count.</div>
+
+    <p class="sub" id="pkc" style="scroll-margin-top:70px">1B · 10 points · Discussion tab · about 10 minutes · before you read</p>
+    <h3 class="subtitle">Prior Knowledge Check</h3>
+    <div class="card pkc">
+      <p style="font-size:18px">Answer these four before you read anything. Two or three sentences each, in the Discussion tab. Do not look anything up. Do not ask an AI. The whole point is what is already in your head on the way in.</p>
+      <div class="go-row"><a class="pill go" href="https://uvu.instructure.com/courses/651704/discussion_topics/4599098" target="_blank" rel="noopener">Post in Discussion 7.2: What Do You Already Think? →</a></div>
+    </div>
+    <p class="fineprint">“I don’t know” written honestly is worth full credit. Being wrong costs you nothing. The only way to lose points is to look it up, because a looked-up answer is useless to you later, and later is the whole reason we do this.</p>
+
+  </section>
+
+  <section id="step2" aria-labelledby="h-s2">
+    <div class="step-head">
+      <span class="step-num" aria-hidden="true">02</span>
+      <div>
+        <p class="eyebrow">Step 2</p>
+        <h2 id="h-s2">Analyze</h2>
+        <div class="chips"><span class="chip">In-class activities</span><span class="chip">Pairs draw a position on the quota laws, then groups argue an anchor</span><span class="chip">Nothing to turn in</span></div>
+      </div>
+    </div>
+    <div class="prose"><p>These activities happen in class. You don’t submit anything for Step 2, but <strong>keep your notes</strong>, because you’ll need them in Step 3.</p></div>
+    <div class="go-row"><a class="pill go" href="hist1700-module-7-2-analyze.html" target="_blank" rel="noopener">Open the Step 2 in-class activities →</a></div>
+  </section>
+
+  <section id="step3" aria-labelledby="h-s3">
+    <div class="step-head">
+      <span class="step-num" aria-hidden="true">03</span>
+      <div>
+        <p class="eyebrow">Step 3</p>
+        <h2 id="h-s3">Demonstrate</h2>
+        <div class="chips"><span class="chip">Four questions, one post</span><span class="chip">90 pts + 10 for the check</span><span class="chip">Due by module deadline</span></div>
+      </div>
+    </div>
+    <div class="prose"><p>The four Essential Questions go in one document, uploaded to this assignment. Quote a source in each one and give a locator: a page number, a line and the name of who wrote it, or a minute mark for the video. Quote one line with a locator, such as “Clark, Ch. 7, ‘Pontiac’s War and the Proclamation’” or “Foner, p. 129.” These are short on purpose. Each piece is graded on whether it answers every part of the prompt, not on how long it is.</p></div>
+<article class="card eq" id="eq1">
+<div class="eq-top"><p class="eyebrow">Essential Question 1 · Americanism by fear</p><span class="eq-pts">15<small>PTS</small></span></div>
+<blockquote>To what extent did the Red Scare laws redefine “Americanism” through fear and exclusion, and was that redefinition successful?</blockquote>
+</article>
+<article class="card eq" id="eq2">
+<div class="eq-top"><p class="eyebrow">Essential Question 2 · War and freedom</p><span class="eq-pts">15<small>PTS</small></span></div>
+<blockquote>How did World War I simultaneously expand and contract freedom for Americans, depending on who you were?</blockquote>
+</article>
+<article class="card eq" id="eq3">
+<div class="eq-top"><p class="eyebrow">Essential Question 3 · The quota laws</p><span class="eq-pts">15<small>PTS</small></span></div>
+<blockquote>What do the Emergency Quota Act and the Immigration Act of 1924 reveal about popular beliefs regarding ethnicity, belonging, and the boundaries of American identity?</blockquote>
+</article>
+<article class="card eq" id="eq4">
+<div class="eq-top"><p class="eyebrow">Essential Question 4 · Speech in wartime</p><span class="eq-pts">15<small>PTS</small></span></div>
+<blockquote>Can a government committed to free speech and due process also be justified in restricting both during wartime, and who gets to draw that line?</blockquote>
+</article>
+    <article class="card eq tn" id="then-now">
+      <div class="eq-top"><p class="eyebrow">Then and Now · Discussion tab</p><span class="eq-pts">30<small>PTS</small></span></div>
+      <p style="font-size:18px">Post this last, after the four questions are done. Go back and open your own Prior Knowledge Check post from before class. Then write three paragraphs.</p>
+      <div class="callout"><strong>Paragraph three is the one I am actually reading.</strong> Done right, I should not be able to tell from it alone whether you got it right on day one. Anyone can report that they learned something. Naming what a wrong idea was holding up, or what a right answer still costs you, is a different skill, and it is the one this course is for.</div>
+    <div class="go-row"><a class="pill go" href="https://uvu.instructure.com/courses/651704/discussion_topics/4599098" target="_blank" rel="noopener">Open your Prior Knowledge Check post →</a><a class="pill go" href="https://uvu.instructure.com/courses/651704/discussion_topics/4599099" target="_blank" rel="noopener">Post in Discussion 7.2: Then and Now →</a></div>
+    </article>
+  </section>
+
+  <section id="submit" aria-labelledby="h-sub">
+    <div class="sec-head">
+      <p class="eyebrow">Submit</p>
+      <h2 id="h-sub">Three things, in this order</h2>
+    </div>
+    <ol class="submit">
+      <li class="card"><strong>Prior Knowledge Check</strong><span>Discussion tab, before class, before you read</span><br><a class="pill go" href="https://uvu.instructure.com/courses/651704/discussion_topics/4599098" target="_blank" rel="noopener">Discussion 7.2 →</a></li>
+      <li class="card"><strong>The four Essential Questions</strong><span>One upload to this assignment, .docx or .pdf, each question under its own heading in the order above</span></li>
+      <li class="card"><strong>Then and Now</strong><span>Discussion tab, after the questions</span><br><a class="pill go" href="https://uvu.instructure.com/courses/651704/discussion_topics/4599099" target="_blank" rel="noopener">Discussion 7.2 →</a></li>
+    </ol>
+    <div class="prose" style="margin-top:24px"><p>Headings are how the rubric rows get matched to your work. Late work, AI use, and the grading scale are in the syllabus. The Prior Knowledge Check closes when class begins, because a position you take after hearing the lecture is not the thing being measured. If your week is going sideways, tell me before the deadline and we will work something out.</p></div>
+  </section>
+
+  <section id="rubric" aria-labelledby="h-rub">
+    <div class="sec-head">
+      <p class="eyebrow">Grading rubric</p>
+      <h2 id="h-rub">100 points</h2>
+    </div>
+
+<div class="card crit">
+<div class="crit-head"><h4>Prior Knowledge Check</h4><span class="eq-pts">10<small>PTS</small></span></div>
+<div class="levels">
+<div class="level l1"><span class="lv"><i></i>Exceptional · 10</span>All four answered honestly, before any reading. On time.</div>
+<div class="level l2"><span class="lv"><i></i>Proficient · 8</span>Three answered.</div>
+<div class="level l3"><span class="lv"><i></i>Developing · 6</span>Two answered, or the answers read as looked up.</div>
+<div class="level l4"><span class="lv"><i></i>Not yet · 2</span>One answer or none.</div>
+</div>
+</div>
+<div class="card crit">
+<div class="crit-head"><h4>Essential Questions 1–4 · same rubric for each</h4><span class="eq-pts">15<small>PTS EACH</small></span></div>
+<div class="levels">
+<div class="level l1"><span class="lv"><i></i>Exceptional · 15</span>Every part of the question is answered. One line is quoted with a clear locator, and the quote does real work. The reasoning is spelled out, not just asserted.</div>
+<div class="level l2"><span class="lv"><i></i>Proficient · 13</span>Every part is answered. The reasoning is general or asserted, the quote is loosely tied, or the locator is missing.</div>
+<div class="level l3"><span class="lv"><i></i>Developing · 9</span>Part of the question is missing, the answer summarizes instead of answering, or there is no quote.</div>
+<div class="level l4"><span class="lv"><i></i>Not yet · 4</span>Restates the question, or uses no source.</div>
+</div>
+</div>
+<div class="card crit">
+<div class="crit-head"><h4>Then and Now</h4><span class="eq-pts">30<small>PTS</small></span></div>
+<div class="levels">
+<div class="level l1"><span class="lv"><i></i>Exceptional · 30</span>Your own sentence quoted verbatim. The cause is a named source with a locator. Paragraph three does the hard move and does not give away which way you came out.</div>
+<div class="level l2"><span class="lv"><i></i>Proficient · 26</span>All three moves present. Paragraph three leans on the answer you liked.</div>
+<div class="level l3"><span class="lv"><i></i>Developing · 18</span>Two moves, or you paraphrase your own post.</div>
+<div class="level l4"><span class="lv"><i></i>Not yet · 7</span>A module summary with no before-and-after.</div>
+</div>
+</div>
+
+    <div class="source integrity">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+      <div>
+        <p class="eyebrow">A note on academic integrity and AI</p>
+        <p>This assignment isn’t policed by detection software. It is built so that an unrevised AI submission cannot earn credit. The Prior Knowledge Check is posted before you read and quoted back to you in Then and Now, the pair happens in the room and the partner you name and the objection you answer can be checked against what was actually said, and every quotation needs a locator and a reason it helps you.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="foot">
+      <a class="pill" href="#top">Back to top ↑</a>
+      <span class="uvu">Utah Valley University · HIST 1700</span>
+    </div>
+  </footer>
+</main>
+
+<script>
+(function(){
+  var KEY='hist1700-m7-2-pieces';
+  var saved={};
+  try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+  var pieces=[].slice.call(document.querySelectorAll('.piece'));
+  function update(){
+    var done=0,state={};
+    pieces.forEach(function(li){
+      var cb=li.querySelector('input');
+      li.classList.toggle('done',cb.checked);
+      state[cb.id]=cb.checked;
+      if(cb.checked)done+=+li.getAttribute('data-pts');
+    });
+    [].forEach.call(document.querySelectorAll('[data-done]'),function(el){el.textContent=done});
+    var m=document.querySelector('[data-meter]');if(m)m.style.width=done+'%';
+    try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}
+  }
+  pieces.forEach(function(li){
+    var cb=li.querySelector('input');
+    if(saved[cb.id])cb.checked=true;
+    cb.addEventListener('change',update);
+  });
+  update();
+
+  var links=[].slice.call(document.querySelectorAll('.nav-links a'));
+  var targets=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
+  function spy(){
+    var y=window.scrollY+120,idx=-1;
+    targets.forEach(function(t,i){if(t&&t.offsetTop<=y)idx=i});
+    links.forEach(function(a,i){
+      var on=i===idx;a.classList.toggle('active',on);
+      if(on){a.setAttribute('aria-current','true');}else{a.removeAttribute('aria-current');}
+    });
+    if(idx>=0){var a=links[idx],box=a.parentNode;var l=a.offsetLeft-box.offsetLeft;if(l<box.scrollLeft||l+a.offsetWidth>box.scrollLeft+box.clientWidth)box.scrollTo({left:l-16,behavior:'smooth'});}
+  }
+  window.addEventListener('scroll',spy,{passive:true});spy();
+})();
+</script>
+</body>
+</html>
